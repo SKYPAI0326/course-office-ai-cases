@@ -641,13 +641,20 @@ figure[data-kind="示意"] #gate,figure[data-kind="互動"] #gate{position:fixed
 <div class="persona-role">29 歲 · 電商營運經理（蝦皮 + 自架網店）</div>
 <div class="persona-pain">每月月底要產商品分析報告給主管，但 500 筆訂單資料用 Excel 手動拉樞紐至少 3 小時。她知道有 ABC 分析法，但搞不清楚「A 類標準要怎麼設才合理」，也沒時間每次從頭算。她最想要的是：<strong>一份可以直接傳給主管的分析摘要，不需要再花時間美化格式。</strong></div>
 </div>
-</div></figure><p>今天要用的素材：</p><section data-kind="讀完之後"><section data-kind="讀完之後"><p>CSV
+</div></figure><p>今天要用的素材：</p><section data-kind="讀完之後"><p>CSV
 <strong><a href="assets/datasets/ecom-orders-500.csv">ecom-orders-500.csv ↓下載</a></strong>：2026 年 4–5 月，500 筆訂單，含 SKU、商品名稱、數量、金額、下單日期。80/20 ABC 分布已預埋，母親節週（5/8–5/14）刻意拉高訂單密度。
-</p></section><section data-kind="讀完之後"><p>CSV
+
+
+CSV
 <strong><a href="assets/datasets/sku-50.csv">sku-50.csv ↓下載</a></strong>：50 個 SKU 主檔，含類別、成本、售價、上架日、庫存。資料設計極端集中：Top 5 SKU 佔 96.5% 銷售額、8 個 SKU 整月零銷售（待清倉）。ABC 實際分布需依資料計算。
-</p></section><section data-kind="讀完之後"><p>7 P
+
+
+7 P
 P2-1-1 ～ P2-1-7，7 套 prompt，含基礎版、進階版、三個變奏版、風險檢查和投影片素材整理。
-</p></section></section><section data-kind="重點"><section data-kind="重點"><p>📌</p></section><section data-kind="重點"><p><strong>教學刻意安排：</strong>這份資料有三個「埋點」——跑 ABC 分析會發現 Top 5 SKU 佔 96.5% 銷售額（極端集中，不是普通 80/20）；做季節性分析會看到母親節週 5/8–5/14 訂單暴增；長尾段含 8 個整月零銷售 SKU 與多個 1–3 筆 SKU（長尾現象）。這三個發現都是真實電商日常會碰到的，怡君自己的 Excel 裡也有。<br/><strong>Truth check 三個錨點：</strong>總筆數 500、總銷售額 NT$2,227,470、Top 1 SKU = SKU-1003 Sony WH-1000XM5（佔 72.1%）。學員跑完 AI 一定要對這三個數字，數字錯就是 AI 算錯。</p></section></section><p data-kind="眉標">(02) 示範操作 · 15 min</p><h2>跑出三個發現：ABC + Top SKU + 長尾</h2><p data-kind="導言">觀察任務</p><p data-kind="導言">先用 P2-1-1 跑基礎 ABC 分類，觀察 AI 產出的結果樣式；再換 P2-1-2 一次拿三個分析，最後比較兩個平台跑同一份 CSV 的差異——不指定哪個比較好，自己判斷。</p><section data-kind="步驟" data-label="1"><h3>上傳 ecom-orders-500.csv，貼 P2-1-1（基礎 ABC）</h3><p>500 筆 CSV 約 35,000 字元，超過多數免費版的安全貼文字範圍——直接上傳檔案。跑完後觀察 AI 輸出的表格：A 類會是幾個 SKU？</p><p>觀察重點：Top 5 SKU 佔 96.5% 銷售額（高度集中）。AI 通常算出 A=3 / B=2 / C=37（依銷售額累計門檻；50 SKU 全分類含 8 個零銷售時 C=45）</p></section><section data-kind="步驟" data-label="2"><h3>加入 sku-50.csv，換 P2-1-2（進階三合一）</h3><p>同時上傳兩份 CSV，讓 AI 做 ABC + Top 10 + 長尾三個分析。重點：AI 跑完後，問它「你一共分析了幾筆訂單、涵蓋幾個 SKU」——這是驗證數字的第一步。</p><p>觀察重點：長尾段 8 個 SKU 整月零銷售、多個 C 類 SKU 只有 1–3 筆。清倉決策不要簡化為「清/不清」，應分四類：清倉 / 保留觀察 / 補曝光 / 停止採購</p></section><section data-kind="步驟" data-label="3"><h3>換另一個平台跑同樣的 P2-1-2</h3><p>觀察兩個平台的輸出差異：表格格式一樣嗎？A 類 SKU 數量一致嗎？哪個平台的「長尾說明」比較清楚？</p><p>自行比較兩個平台的輸出</p></section><section data-kind="步驟" data-label="4"><h3>加碼跑 P2-1-4（母親節季節性）</h3><p>用同一份 CSV 問 AI 季節性分析。母親節週（5/8–5/14）訂單密度明顯拉高，觀察 AI 是否主動指出這個規律。</p><p>觀察重點：母親節週訂單暴增</p></section><figure data-kind="示意"><div class="finding-grid">
+
+</p></section><section data-kind="重點"><p>📌
+<strong>教學刻意安排：</strong>這份資料有三個「埋點」——跑 ABC 分析會發現 Top 5 SKU 佔 96.5% 銷售額（極端集中，不是普通 80/20）；做季節性分析會看到母親節週 5/8–5/14 訂單暴增；長尾段含 8 個整月零銷售 SKU 與多個 1–3 筆 SKU（長尾現象）。這三個發現都是真實電商日常會碰到的，怡君自己的 Excel 裡也有。<br/><strong>Truth check 三個錨點：</strong>總筆數 500、總銷售額 NT$2,227,470、Top 1 SKU = SKU-1003 Sony WH-1000XM5（佔 72.1%）。學員跑完 AI 一定要對這三個數字，數字錯就是 AI 算錯。
+</p></section><p data-kind="眉標">(02) 示範操作 · 15 min</p><h2>跑出三個發現：ABC + Top SKU + 長尾</h2><p data-kind="導言">觀察任務</p><p data-kind="導言">先用 P2-1-1 跑基礎 ABC 分類，觀察 AI 產出的結果樣式；再換 P2-1-2 一次拿三個分析，最後比較兩個平台跑同一份 CSV 的差異——不指定哪個比較好，自己判斷。</p><section data-kind="步驟" data-label="1"><h3>上傳 ecom-orders-500.csv，貼 P2-1-1（基礎 ABC）</h3><p>500 筆 CSV 約 35,000 字元，超過多數免費版的安全貼文字範圍——直接上傳檔案。跑完後觀察 AI 輸出的表格：A 類會是幾個 SKU？</p><p>觀察重點：Top 5 SKU 佔 96.5% 銷售額（高度集中）。AI 通常算出 A=3 / B=2 / C=37（依銷售額累計門檻；50 SKU 全分類含 8 個零銷售時 C=45）</p></section><section data-kind="步驟" data-label="2"><h3>加入 sku-50.csv，換 P2-1-2（進階三合一）</h3><p>同時上傳兩份 CSV，讓 AI 做 ABC + Top 10 + 長尾三個分析。重點：AI 跑完後，問它「你一共分析了幾筆訂單、涵蓋幾個 SKU」——這是驗證數字的第一步。</p><p>觀察重點：長尾段 8 個 SKU 整月零銷售、多個 C 類 SKU 只有 1–3 筆。清倉決策不要簡化為「清/不清」，應分四類：清倉 / 保留觀察 / 補曝光 / 停止採購</p></section><section data-kind="步驟" data-label="3"><h3>換另一個平台跑同樣的 P2-1-2</h3><p>觀察兩個平台的輸出差異：表格格式一樣嗎？A 類 SKU 數量一致嗎？哪個平台的「長尾說明」比較清楚？</p><p>自行比較兩個平台的輸出</p></section><section data-kind="步驟" data-label="4"><h3>加碼跑 P2-1-4（母親節季節性）</h3><p>用同一份 CSV 問 AI 季節性分析。母親節週（5/8–5/14）訂單密度明顯拉高，觀察 AI 是否主動指出這個規律。</p><p>觀察重點：母親節週訂單暴增</p></section><figure data-kind="示意"><div class="finding-grid">
 <div class="finding-card">
 <div class="finding-num">5</div>
 <div class="finding-label">A 類 SKU</div>
@@ -663,7 +670,9 @@ P2-1-1 ～ P2-1-7，7 套 prompt，含基礎版、進階版、三個變奏版、
 <div class="finding-label">C 類長尾 SKU</div>
 <div class="finding-sub">各只有 1–3 筆<br/>清倉評估對象</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>記下來：</strong>執行結束後，記下 AI 回報的「總筆數」和「總銷售額」——這是結果驗證卡要核對的兩個關鍵數字，上機演練後自己跑完也要比對。</p></section></section><p data-kind="眉標">(03) Prompt 拆解 · 10 min</p><h2>7 套 Prompt 完整解析</h2><p data-kind="導言">五骨架對照</p><p data-kind="導言">每套 prompt 都可以拆成：角色 / 資料 / 任務 / 輸出格式 / 驗證要求。找到每個部分在哪裡，就知道下次怎麼改成自己公司的版本。</p><figure data-kind="示意"><div class="prompt-card">
+</div></figure><section data-kind="重點"><p>⚠️
+<strong>記下來：</strong>執行結束後，記下 AI 回報的「總筆數」和「總銷售額」——這是結果驗證卡要核對的兩個關鍵數字，上機演練後自己跑完也要比對。
+</p></section><p data-kind="眉標">(03) Prompt 拆解 · 10 min</p><h2>7 套 Prompt 完整解析</h2><p data-kind="導言">五骨架對照</p><p data-kind="導言">每套 prompt 都可以拆成：角色 / 資料 / 任務 / 輸出格式 / 驗證要求。找到每個部分在哪裡，就知道下次怎麼改成自己公司的版本。</p><figure data-kind="示意"><div class="prompt-card">
 <div class="prompt-header">
 <span class="prompt-id">P2-1-1</span>
 <span class="prompt-title">基礎版：ABC 分類</span>
@@ -906,7 +915,9 @@ P2-1-1 ～ P2-1-7，7 套 prompt，含基礎版、進階版、三個變奏版、
 <span class="bone-tag">輸出：標題 + 數字摘要 + 圖表建議</span>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>Wrapper 加在哪：</strong>P2-1-1 和 P2-1-2 的「輸出格式」那一段就是 wrapper——指定 Markdown 表格格式，讓結果在任何平台都能直接貼到 Notion、Google Docs 或聊天室。有平台不支援上傳 CSV 時，改用「我把資料貼在下方，格式是：[欄位說明]」當替代 wrapper。</p></section></section><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>自己跑一遍，帶走完整輸出</h2><p data-kind="導言">演練原則</p><p data-kind="導言">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。講師走場答疑，遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</p><figure data-kind="示意"><div class="practice-grid">
+</div></figure><section data-kind="重點"><p>💡
+<strong>Wrapper 加在哪：</strong>P2-1-1 和 P2-1-2 的「輸出格式」那一段就是 wrapper——指定 Markdown 表格格式，讓結果在任何平台都能直接貼到 Notion、Google Docs 或聊天室。有平台不支援上傳 CSV 時，改用「我把資料貼在下方，格式是：[欄位說明]」當替代 wrapper。
+</p></section><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>自己跑一遍，帶走完整輸出</h2><p data-kind="導言">演練原則</p><p data-kind="導言">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。講師走場答疑，遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</p><figure data-kind="示意"><div class="practice-grid">
 <div class="practice-item">
 <div class="practice-item-header">
 <div aria-hidden="true" class="practice-order">1</div>
@@ -947,7 +958,9 @@ P2-1-1 ～ P2-1-7，7 套 prompt，含基礎版、進階版、三個變奏版、
 <div class="practice-desc">如果你帶了自己的訂單 CSV，試著套 P2-1-1 跑看看。注意：欄位名稱不一樣時，在 prompt 開頭加一行「欄位說明：SKU 欄是 product_id、金額欄是 revenue...」。</div>
 <div class="practice-time">選做</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔍</p></section><section data-kind="重點"><p><strong>自我檢查：</strong>確認 AI 回報的「總筆數」是否為 500 筆。若顯示較少數字（例如 450 筆），代表部分列被跳過——執行 P2-1-6 查原因，常見是空值列或日期格式不一致。</p></section></section><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>離場前打勾，確認 AI 沒有算錯</h2><p>每次電商分析結束，30 秒走過這張驗證卡。這 4 個問題都是 AI 在電商資料分析時最容易出錯的地方。</p><p data-kind="看到">結果驗證卡（離場前 30 秒打勾）</p><p data-kind="看到"><strong>總筆數：</strong>AI 說分析了幾筆 vs 你的 CSV 實際幾行（ecom-orders-500.csv = 500 筆）——一致嗎？
+</div></figure><section data-kind="重點"><p>🔍
+<strong>自我檢查：</strong>確認 AI 回報的「總筆數」是否為 500 筆。若顯示較少數字（例如 450 筆），代表部分列被跳過——執行 P2-1-6 查原因，常見是空值列或日期格式不一致。
+</p></section><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>離場前打勾，確認 AI 沒有算錯</h2><p>每次電商分析結束，30 秒走過這張驗證卡。這 4 個問題都是 AI 在電商資料分析時最容易出錯的地方。</p><p data-kind="看到">結果驗證卡（離場前 30 秒打勾）</p><p data-kind="看到"><strong>總筆數：</strong>AI 說分析了幾筆 vs 你的 CSV 實際幾行（ecom-orders-500.csv = 500 筆）——一致嗎？
 
 </p><p data-kind="看到"><strong>加總金額：</strong>AI 給的總銷售額 vs 你在 Excel / Google Sheets 用 SUM 算出來的——差距在合理範圍嗎？
 
@@ -956,13 +969,20 @@ P2-1-1 ～ P2-1-7，7 套 prompt，含基礎版、進階版、三個變奏版、
 </p><p data-kind="看到"><strong>ABC 分類門檻：</strong>AI 是用「銷售額佔比」還是「訂單數量」來分 A 類？這個標準你認可嗎？（用 P2-1-6 問清楚）
 
 
-</p><p><strong>變奏方向：</strong></p><section data-kind="讀完之後"><section data-kind="讀完之後"><p>對象
+</p><p><strong>變奏方向：</strong></p><section data-kind="讀完之後"><p>對象
 把「電商訂單」換成「實體門市銷售記錄」或「B2B 採購單」——ABC 分析的 prompt 骨架完全通用。
-</p></section><section data-kind="讀完之後"><p>時段
+
+
+時段
 把「母親節週」換成你的淡旺季（例：年末清倉週、雙 11）——只需改 P2-1-4 的日期區間。
-</p></section><section data-kind="讀完之後"><p>平台
+
+
+平台
 ChatGPT free 可上傳 CSV（部分限制）；Gemini free 支援 32K context 可貼文字；Copilot Edge 適合在 Excel Online 直接操作。
-</p></section></section><section data-kind="重點"><section data-kind="重點"><p>⚠️</p></section><section data-kind="重點"><p><strong>風險提醒：</strong>把公司真實訂單 CSV 貼進免費版 AI 工具前，請先和主管確認資料分級。包含客戶姓名、電話、地址的訂單資料屬於個資——建議先移除個資欄位，只留 SKU、金額、數量、日期再上傳。</p></section></section><p data-kind="眉標">(06) 投影片素材 · 帶走用</p><h2>3 張投影片素材（CH2-2 壓軸案例使用）</h2><p>用前述分析 prompt 整理好的結果，對應以下三張素材格式：素材① → P2-1-7 輸出（商品矩陣圖）、素材② → P2-1-2 中 Top 10 分析段、素材③ → P2-1-5 輸出（推薦清單）。這三張是 CH2-2「AI 數據簡報組裝」的輸入材料——現在做好，待會直接用。</p><figure data-kind="示意"><div class="slide-grid">
+
+</p></section><section data-kind="重點"><p>⚠️
+<strong>風險提醒：</strong>把公司真實訂單 CSV 貼進免費版 AI 工具前，請先和主管確認資料分級。包含客戶姓名、電話、地址的訂單資料屬於個資——建議先移除個資欄位，只留 SKU、金額、數量、日期再上傳。
+</p></section><p data-kind="眉標">(06) 投影片素材 · 帶走用</p><h2>3 張投影片素材（CH2-2 壓軸案例使用）</h2><p>用前述分析 prompt 整理好的結果，對應以下三張素材格式：素材① → P2-1-7 輸出（商品矩陣圖）、素材② → P2-1-2 中 Top 10 分析段、素材③ → P2-1-5 輸出（推薦清單）。這三張是 CH2-2「AI 數據簡報組裝」的輸入材料——現在做好，待會直接用。</p><figure data-kind="示意"><div class="slide-grid">
 <div class="slide-card">
 <div class="slide-num">素材 ① · 商品矩陣</div>
 <div class="slide-title">商品四象限矩陣</div>
@@ -993,7 +1013,9 @@ ChatGPT free 可上傳 CSV（部分限制）；Gemini free 支援 32K context �
 <div class="slide-bullet"><span aria-hidden="true" class="slide-dot">▸</span><span>來源：P2-1-5 輸出</span></div>
 </div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>📎</p></section><section data-kind="重點"><p><strong>承諾邊界：</strong>這三張是「6-8 頁可貼進簡報的內容包」，不是直接下載的漂亮 .pptx。把這些素材丟給 Gamma、Canva 或 Google Slides 的 AI 功能，可以快速長出視覺。</p></section></section><p data-kind="眉標">(07) 常見錯誤 + 平台備註</p><h2>跑不出來？先看這裡</h2><figure data-kind="示意"><div class="error-list">
+</div></figure><section data-kind="重點"><p>📎
+<strong>承諾邊界：</strong>這三張是「6-8 頁可貼進簡報的內容包」，不是直接下載的漂亮 .pptx。把這些素材丟給 Gamma、Canva 或 Google Slides 的 AI 功能，可以快速長出視覺。
+</p></section><p data-kind="眉標">(07) 常見錯誤 + 平台備註</p><h2>跑不出來？先看這裡</h2><figure data-kind="示意"><div class="error-list">
 <div class="error-item">
 <div class="error-q">「500 筆超過限制，AI 說無法處理完整資料」</div>
 <div class="error-a">500 筆 CSV 約 35,000 字元，<strong>超過多數免費版的安全貼文字上限</strong>（ChatGPT free 約 16K tokens（約 2 萬中文字），Gemini free 約 32K token）。解法：直接上傳 CSV 檔案（Gemini free 支援）；或先貼前 50 筆做示範，確認 ABC 邏輯正確後，再告知學員完整分析需上傳全量。如果你的工作版本有付費授權，上傳大型 CSV 更穩定。💰 ChatGPT Plus（US$20/月）/ Google AI Pro：大型 CSV 分析最佳選擇。</div>
@@ -1002,17 +1024,30 @@ ChatGPT free 可上傳 CSV（部分限制）；Gemini free 支援 32K context �
 <div class="error-q">「AI 的 ABC 分類結果和我 Excel 算的不一樣，A 類多了兩個 SKU」</div>
 <div class="error-a">最常見原因：<strong>AI 用「訂單數量」做 ABC，你的 Excel 是用「銷售金額」</strong>——這兩個算法的 A 類 SKU 清單會不一樣。先跑 P2-1-6 問 AI「你用哪個欄位計算 ABC 分類？」確認後，在 P2-1-1 的 prompt 明確加上「請用金額欄（或數量欄）計算銷售額」，重跑一次。ABC 門檻（80% / 95%）也可以依公司慣例調整。</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>平台差異備註（3 行）</p></section><section data-kind="重點"><p>▸<strong>檔案處理：</strong>500 筆訂單 CSV 直接上傳——Gemini free 和 ChatGPT free 都支援，但 Gemini 對大型 CSV 的解析較穩定（依 2026-05 實測，各平台持續更新）；Copilot Edge 建議貼文字片段，CSV 上傳功能依 Edge 版本而異。💰 ChatGPT Plus / Google AI Pro 對多檔案合併（訂單 + SKU 主檔）分析更穩定。</p></section><section data-kind="重點"><p>▸<strong>常見限制：</strong>免費版最可能在「兩份 CSV 合併分析」時混淆欄位（把 sku-50.csv 的 SKU 和 ecom-orders-500.csv 的 SKU 對不上）——發生時在 prompt 開頭加「這是兩份不同的 CSV，欄位對應如下：訂單 CSV 的 SKU 欄 = SKU 主檔的 SKU 欄（兩邊欄位名都是 SKU）」。</p></section><section data-kind="重點"><p>▸<strong>跑不出時：</strong>換成只貼前 100 筆訂單確認 ABC 邏輯正確，再換平台跑全量；或把任務拆成兩步（先跑 P2-1-1 確認 A 類清單，再跑 P2-1-2 加 Top SKU + 長尾）。</p></section></section><p data-kind="眉標">(08) 本課帶走清單</p><h2>確認這些都在你手上</h2><p>完成 CH2-1 後，你手邊應該有：</p><section data-kind="讀完之後"><section data-kind="讀完之後"><p>素材
+</div></figure><section data-kind="重點"><p>平台差異備註（3 行）
+▸<strong>檔案處理：</strong>500 筆訂單 CSV 直接上傳——Gemini free 和 ChatGPT free 都支援，但 Gemini 對大型 CSV 的解析較穩定（依 2026-05 實測，各平台持續更新）；Copilot Edge 建議貼文字片段，CSV 上傳功能依 Edge 版本而異。💰 ChatGPT Plus / Google AI Pro 對多檔案合併（訂單 + SKU 主檔）分析更穩定。
+▸<strong>常見限制：</strong>免費版最可能在「兩份 CSV 合併分析」時混淆欄位（把 sku-50.csv 的 SKU 和 ecom-orders-500.csv 的 SKU 對不上）——發生時在 prompt 開頭加「這是兩份不同的 CSV，欄位對應如下：訂單 CSV 的 SKU 欄 = SKU 主檔的 SKU 欄（兩邊欄位名都是 SKU）」。
+▸<strong>跑不出時：</strong>換成只貼前 100 筆訂單確認 ABC 邏輯正確，再換平台跑全量；或把任務拆成兩步（先跑 P2-1-1 確認 A 類清單，再跑 P2-1-2 加 Top SKU + 長尾）。
+</p></section><p data-kind="眉標">(08) 本課帶走清單</p><h2>確認這些都在你手上</h2><p>完成 CH2-1 後，你手邊應該有：</p><section data-kind="讀完之後"><p>素材
 <strong>ecom-orders-500.csv</strong>（500 筆電商訂單）—— <a href="assets/datasets/ecom-orders-500.csv">↓ 下載</a>
-</p></section><section data-kind="讀完之後"><p>素材
+
+
+素材
 <strong>sku-50.csv</strong>（50 個 SKU 主檔，含成本售價）—— <a href="assets/datasets/sku-50.csv">↓ 下載</a>
-</p></section><section data-kind="讀完之後"><p>Prompts
+
+
+Prompts
 <strong>7 套 P2-1-x 提示詞</strong>（＋P2-1-1b 邊界修正版），本頁全部有 code fence，可直接複製
-</p></section><section data-kind="讀完之後"><p>輸出
+
+
+輸出
 <strong>完整 ABC 分類報告</strong>（P2-1-2 輸出），含 Top SKU、長尾決策建議、Truth check 三錨點核對結果
-</p></section><section data-kind="讀完之後"><p>素材
+
+
+素材
 <strong>3 張投影片素材</strong>（P2-1-7 輸出），CH2-2 壓軸課會和其他案例素材合併，組裝成完整簡報
-</p></section></section></main>
+
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="module2.html">← 第二章目錄</a><a class="primary" href="CH2-2.html">下一節：AI 數據簡報組裝（壓軸） →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 辦公室 AI 工具案例應用</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div><div class="prompt-copy-btn"></div></div>

@@ -634,7 +634,9 @@ figure[data-kind="示意"] .paid-body,figure[data-kind="互動"] .paid-body{font
 <div class="skeleton-key">⑤ 驗證</div>
 <div class="skeleton-body">要求 AI 列出「計算依據」+「不確定的地方」。<br/>例：<code>請列出 ABC 分類的閾值規則（百分比）+ 你最不確定的 3 個 SKU。</code><br/><em>為何重要</em>：降低亂編機率並留下人工核對線索、給你可驗證的線索。</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>★</p></section><section data-kind="重點"><p><strong>口訣記法</strong>：<em>「我是誰 → 給什麼 → 做什麼 → 要什麼格式 → 怎麼驗證」</em><br/>5 個骨架不必每個 prompt 都寫到、但<strong>進階版 prompt（200 字以上的長 prompt）必須 5 個都含</strong>。</p></section></section><p data-kind="眉標">(02)</p><h2>4 套 Wrapper — 平台適配補強</h2><p>當你的「通用 prompt」遇到平台限制，加 1-2 句 wrapper 補強。這 4 套覆蓋本課所有案例會遇到的限制。</p><p>檔案太大 / 行數太多 / Context 不夠
+</div></figure><section data-kind="重點"><p>★
+<strong>口訣記法</strong>：<em>「我是誰 → 給什麼 → 做什麼 → 要什麼格式 → 怎麼驗證」</em><br/>5 個骨架不必每個 prompt 都寫到、但<strong>進階版 prompt（200 字以上的長 prompt）必須 5 個都含</strong>。
+</p></section><p data-kind="眉標">(02)</p><h2>4 套 Wrapper — 平台適配補強</h2><p>當你的「通用 prompt」遇到平台限制，加 1-2 句 wrapper 補強。這 4 套覆蓋本課所有案例會遇到的限制。</p><p>檔案太大 / 行數太多 / Context 不夠
 </p><pre data-kind="複製">我會分批貼資料給你，先確認你準備好接收第 1 批。
 第 1 批：前 100 筆（[貼資料]）
 分析完先給我這批的初步結論，等我貼第 2 批再繼續。</pre><p>加在 prompt 開頭。適用情境：CSV &gt; 200 筆、ChatGPT 免費版 context 16K 不夠。
@@ -661,7 +663,9 @@ figure[data-kind="示意"] .paid-body,figure[data-kind="互動"] .paid-body{font
 如果你不確定某個欄位的計算方式，直接回「我不確定」，不要猜。</pre><p>加在 prompt 結尾。讓不同平台跑出來的結果落差變小、可比較。
 
 
-</p><section data-kind="重點"><section data-kind="重點"><p>◎</p></section><section data-kind="重點"><p><strong>Wrapper 使用原則</strong>：不是每個 prompt 都要加 wrapper。只在你「<strong>跑出結果發現有問題</strong>」時，回頭加對應的 wrapper 再跑一次。Wrapper 多加會稀釋主任務、結果反而變差。</p></section></section><h3>資料型任務的「驗證 wrapper」（Codex L4b 升級）</h3><p>L4b 抽樣驗證發現：純文字案例（① 週報、④ 簡報）4 家平台都很穩；CSV/雙檔/強格式案例（②C 費用、③ 電商）落差明顯。針對這類資料型任務，在主 prompt 之外**強制加下方驗證 wrapper**，可拉平各家表現。</p><p>案例 ②C 費用偵測（Block A/B 分欄、①-⑦ 規則）
+</p><section data-kind="重點"><p>◎
+<strong>Wrapper 使用原則</strong>：不是每個 prompt 都要加 wrapper。只在你「<strong>跑出結果發現有問題</strong>」時，回頭加對應的 wrapper 再跑一次。Wrapper 多加會稀釋主任務、結果反而變差。
+</p></section><h3>資料型任務的「驗證 wrapper」（Codex L4b 升級）</h3><p>L4b 抽樣驗證發現：純文字案例（① 週報、④ 簡報）4 家平台都很穩；CSV/雙檔/強格式案例（②C 費用、③ 電商）落差明顯。針對這類資料型任務，在主 prompt 之外**強制加下方驗證 wrapper**，可拉平各家表現。</p><p>案例 ②C 費用偵測（Block A/B 分欄、①-⑦ 規則）
 </p><pre data-kind="複製">請先輸出「我將使用哪些欄位、哪些規則、總筆數」三行確認，再產出結果。
 若無法完整遵守 Block A/B 與 ①-⑦ 格式，請停止並說明缺哪一項，不要改用自由摘要。</pre><p>加在 P1-2C-2 開頭。任一平台跑出破格式時建議加。
 
@@ -685,14 +689,18 @@ figure[data-kind="示意"] .paid-body,figure[data-kind="互動"] .paid-body{font
 沒有出現在素材中的數字不可新增；若需要估算，請標「估算」並放在備註，不得放入主結論。</pre><p>加在 P2-2-2 結尾。任一平台跑簡報組裝都建議加。
 
 
-</p><section data-kind="重點"><section data-kind="重點"><p>▣</p></section><section data-kind="重點"><p><strong>跑不出來時的通用處理流程</strong>（不分平台）：
+</p><section data-kind="重點"><p>▣
+<strong>跑不出來時的通用處理流程</strong>（不分平台）：
       </p><ol>
 <li>先確認是「格式問題」還是「能力問題」——前者加對應 wrapper、後者換工具</li>
 <li>純文字任務（週報 / 摘要 / 改寫）：多數工具都跑得起來，直接換另一家試</li>
 <li>CSV / 雙檔 / 強格式任務：先加上方驗證 wrapper、未改善再換工具</li>
 <li>多素材組裝（簡報）：每頁要求 AI 列「使用素材來源」，發現幻覺就回頭縮小素材範圍</li>
 </ol><p><strong>不點名平台</strong>是因為各家強弱每月都在變——同一個任務上個月最強的工具，這個月可能被超車。<strong>學員自己跑 2-3 家對比、不要記哪家最強</strong>。
-    </p></section></section><section data-kind="重點"><section data-kind="重點"><p>!</p></section><section data-kind="重點"><p><strong>驗收標準鬆綁</strong>：學員跑同一 prompt 在不同平台會有落差。<strong>不以「答案完全相同」為通過標準</strong>，改以「是否能列出依據（公式 / 欄位 / 樣本）+ 是否能回查素材」為通過標準。</p></section></section><p data-kind="眉標">(03)</p><h2>附錄：2026-05 各家免費版能力 snapshot</h2><p><strong>⚠ 以下表格是 2026-05 製作當下的 snapshot，僅作骨架參考。</strong>各家額度 / context / 付費條件每週都在變，課堂<strong>不講解此表</strong>，僅作學員課後自查比對的起點。實際使用前請直接打開該家官網查當下版本。
+    
+</p></section><section data-kind="重點"><p>!
+<strong>驗收標準鬆綁</strong>：學員跑同一 prompt 在不同平台會有落差。<strong>不以「答案完全相同」為通過標準</strong>，改以「是否能列出依據（公式 / 欄位 / 樣本）+ 是否能回查素材」為通過標準。
+</p></section><p data-kind="眉標">(03)</p><h2>附錄：2026-05 各家免費版能力 snapshot</h2><p><strong>⚠ 以下表格是 2026-05 製作當下的 snapshot，僅作骨架參考。</strong>各家額度 / context / 付費條件每週都在變，課堂<strong>不講解此表</strong>，僅作學員課後自查比對的起點。實際使用前請直接打開該家官網查當下版本。
 </p><p>這張表只回答「<strong>2026-05 時這些家大致長什麼樣</strong>」——讀的時候請當作「歷史對照」而非「現況指南」。</p><table>
 <thead>
 <tr>
@@ -752,7 +760,9 @@ figure[data-kind="示意"] .paid-body,figure[data-kind="互動"] .paid-body{font
 </div></figure><figure data-kind="示意"><div class="risk-case">
 <div class="risk-case-title">實例 3：把未公開財報貼進 AI 寫摘要 → 被視為內線交易</div>
 <div class="risk-case-body">某上市公司中階主管把未公開 Q3 財報草稿貼到 AI 寫主管簡報摘要。雖然 AI 沒洩漏資料，但<strong>公司內控查到「未公開資料外傳行為」</strong>，視同內線交易未遂處理。<br/><strong>避免做法</strong>：上市公司、敏感行業、政府機關員工<strong>任何未公開資料禁止上傳免費版 AI</strong>。改用公司部署的私有 AI / Copilot for M365 Compliance 版本。</div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>⚠</p></section><section data-kind="重點"><p><strong>本課所有 dataset 都是虛構假資料</strong>（人名 / 公司 / 金額皆編造）。學員回去套自己工作場景時，<strong>務必先去識別化</strong>。如果你的工作涉及客戶 / 員工 / 財務敏感資料，本課的免費版玩法只能用「練習」、不能用「實戰」——實戰請走公司 IT 核可的工具路徑。</p></section></section><p data-kind="眉標">(06)</p><h2>付費版必要情境 — 什麼時候真的該付 US$20</h2><p>課堂上「我可以不付費嗎」是高頻問題。這 3 個情境是「真的該付」的判準。其他情境免費版都夠用。</p><figure data-kind="示意"><div class="paid-grid">
+</div></figure><section data-kind="重點"><p>⚠
+<strong>本課所有 dataset 都是虛構假資料</strong>（人名 / 公司 / 金額皆編造）。學員回去套自己工作場景時，<strong>務必先去識別化</strong>。如果你的工作涉及客戶 / 員工 / 財務敏感資料，本課的免費版玩法只能用「練習」、不能用「實戰」——實戰請走公司 IT 核可的工具路徑。
+</p></section><p data-kind="眉標">(06)</p><h2>付費版必要情境 — 什麼時候真的該付 US$20</h2><p>課堂上「我可以不付費嗎」是高頻問題。這 3 個情境是「真的該付」的判準。其他情境免費版都夠用。</p><figure data-kind="示意"><div class="paid-grid">
 <div class="paid-card">
 <div class="paid-when">情境 1：每週使用 AI &gt; 20 次、且常因訊息額度被擋</div>
 <div class="paid-cost">💰 ChatGPT Plus US$20 / 月　or　Google AI Pro US$20 / 月</div>
@@ -768,7 +778,9 @@ figure[data-kind="示意"] .paid-body,figure[data-kind="互動"] .paid-body{font
 <div class="paid-cost">💰 ChatGPT Team / Enterprise　or　Gemini for Workspace　or　Copilot for M365（Compliance 版）</div>
 <div class="paid-body">客戶名單、員工資料、未公開財報——這些<strong>不能上傳免費版</strong>。需要付費版「enterprise / business / team」方案，這類方案明確承諾「你的資料不會用於模型訓練」。</div>
 </div>
-</div></figure><section data-kind="重點"><section data-kind="重點"><p>💡</p></section><section data-kind="重點"><p><strong>本課所有 4 個案例都用免費版可完成</strong>。如果你剛開始學 AI、且工作場景符合「練習 / 學習 / 非敏感資料」範圍——免費版就夠。等你發現自己每週撞限制 20 次以上，那就是「該付」的訊號。</p></section></section></main>
+</div></figure><section data-kind="重點"><p>💡
+<strong>本課所有 4 個案例都用免費版可完成</strong>。如果你剛開始學 AI、且工作場景符合「練習 / 學習 / 非敏感資料」範圍——免費版就夠。等你發現自己每週撞限制 20 次以上，那就是「該付」的訊號。
+</p></section></main>
 <nav class="nav" aria-label="上一節與下一節"><a href="index.html">← 課程總目錄</a><a class="primary" href="index.html">這一章做完了，回到課程總目錄 →</a></nav>
 <footer class="footer"><span>弄一下工作室 · 辦公室 AI 工具案例應用</span></footer>
 <div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
