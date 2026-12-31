@@ -1,164 +1,613 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CH 1-2 · 業務+財務雙合：行程 + 業績 + 費用｜辦公室 AI 工具案例應用</title>
 <meta name="description" content="3 子場景 21 prompts 完整案例：行程規劃優化、業績報表分析（含 4 月斷崖觀察重點）、費用異常偵測（7 個觀察重點）。小李業務財務雙合情境，上機帶走完整素材包。">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="弄一下工作室">
-<meta property="og:title" content="CH 1-2 · 業務+財務雙合：行程 + 業績 + 費用｜辦公室 AI 工具案例應用">
-<meta property="og:description" content="3 子場景 21 prompts：行程規劃 / 業績分析 / 費用異常偵測。含 4 月業績斷崖 + 7 異常埋點教學示範，75 min 上機帶走素材包。">
-<meta property="og:url" content="https://skypai0326.github.io/course-office-ai-cases/CH1-2.html">
-<meta property="og:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="CH 1-2 · 業務+財務雙合｜辦公室 AI 工具案例應用">
-<meta name="twitter:description" content="3 子場景 21 prompts：行程規劃 / 業績分析（4 月斷崖）/ 費用異常偵測（7 埋點）。75 min 上機帶走。">
-<meta name="twitter:image" content="https://skypai0326.github.io/courses/素材/og-default.png">
 <link rel="canonical" href="https://skypai0326.github.io/course-office-ai-cases/CH1-2.html">
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#245e8c;--radius:4px;--radius-sm:3px;--content-w:780px}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Noto Sans TC',sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.8}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--c-text);color:#fff;padding:10px 16px;border-radius:0 0 var(--radius) 0;font-size:.85rem;text-decoration:none}
-.skip-link:focus{left:0}
-a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
-.topbar{position:sticky;top:0;z-index:50;height:56px;background:rgba(247,250,252,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-border);display:flex;align-items:center;padding:0 48px;gap:16px}
-.logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1.05rem;color:var(--c-text);letter-spacing:.05em;text-decoration:none}
-.topbar-divider{width:1px;height:18px;background:var(--c-border)}
-.topbar-sub{font-size:.8rem;color:var(--c-muted)}
-.spacer{flex:1}
-.topbar-tag{font-size:.72rem;color:var(--c-main);border:1px solid rgba(36,94,140,.3);background:transparent;padding:3px 12px;border-radius:99px;font-weight:500;letter-spacing:.06em}
-.progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
-.progress-fill{height:100%;background:var(--c-text);opacity:.75;width:0%;transition:width .1s}
-.page-hero{max-width:var(--content-w);margin:0 auto;padding:64px 48px 48px}
-.back-link{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--c-muted);text-decoration:none;margin-bottom:28px}
-.back-link:hover{color:var(--c-text)}
-.hero-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:12px;font-variant-numeric:tabular-nums}
-.lesson-title{font-family:'Shippori Mincho',serif;font-size:2rem;font-weight:700;line-height:1.3;color:var(--c-text);margin-bottom:20px;letter-spacing:-.005em;max-width:22ch}
-.lesson-tagline{font-size:.95rem;color:var(--c-muted);line-height:1.9;margin-bottom:36px}
-.outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
-.outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
-.outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
-.lesson-section{max-width:var(--content-w);margin:0 auto;padding:32px 48px}
-.section-eyebrow{font-family:'Shippori Mincho',serif;font-size:.82rem;color:var(--c-faint);letter-spacing:.1em;font-weight:500;margin-bottom:10px;font-variant-numeric:tabular-nums}
-.section-heading{font-family:'Shippori Mincho',serif;font-size:1.45rem;font-weight:700;color:var(--c-text);margin-bottom:20px;line-height:1.4;letter-spacing:-.005em}
-.section-heading em{font-style:normal;color:var(--c-text)}
-.section-rule{border:0;border-top:1px solid var(--c-border-soft);margin:40px auto;max-width:var(--content-w)}
-.body-text{font-size:.92rem;color:var(--c-text);line-height:1.9;margin-bottom:16px}
-.intro-band{padding:4px 0 4px 24px;margin:0 0 32px;border-left:1px solid var(--c-text)}
-.intro-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:10px}
-.intro-text{font-size:.92rem;color:var(--c-muted);line-height:1.9}
-.practice-grid{display:flex;flex-direction:column;gap:16px;margin:20px 0}
-.practice-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
-.practice-item-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.practice-order{width:24px;height:24px;border-radius:50%;background:var(--c-surface);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--c-text);flex-shrink:0}
-.practice-task{font-size:.9rem;font-weight:500;color:var(--c-text)}
-.practice-desc{font-size:.85rem;color:var(--c-muted);line-height:1.8}
-.practice-time{font-size:.72rem;color:var(--c-main);font-weight:500;letter-spacing:.04em;margin-top:6px}
-.callout{display:flex;gap:16px;padding:18px 22px;border-radius:var(--radius);margin:24px 0;background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout.info,.callout.tip,.callout.key{background:var(--c-surface);border-left:2px solid var(--c-text)}
-.callout-icon{flex-shrink:0;font-size:1.1rem}
-.callout-body{font-size:.9rem;line-height:1.85}
-/* 子場景標頭 */
-.subscene-header{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:0 0 28px;display:flex;align-items:flex-start;gap:20px}
-.subscene-badge{flex-shrink:0;font-family:'Shippori Mincho',serif;font-size:.72rem;font-weight:700;color:var(--c-main);border:1px solid rgba(36,94,140,.3);padding:3px 12px;border-radius:99px;white-space:nowrap;letter-spacing:.08em;margin-top:2px}
-.subscene-info{flex:1}
-.subscene-title{font-family:'Shippori Mincho',serif;font-size:1.15rem;font-weight:700;color:var(--c-text);margin-bottom:4px}
-.subscene-meta{font-size:.82rem;color:var(--c-muted);line-height:1.7}
-/* 5 段微結構 */
-.micro-steps{display:flex;flex-direction:column;gap:0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
-.micro-step{display:grid;grid-template-columns:120px 1fr;gap:0;border-bottom:1px solid var(--c-border-soft)}
-.micro-step:last-child{border-bottom:0}
-.ms-label{padding:14px 16px;font-size:.8rem;font-weight:500;color:var(--c-text);background:var(--c-surface);border-right:1px solid var(--c-border-soft);line-height:1.6}
-.ms-label small{display:block;font-size:.7rem;color:var(--c-faint);margin-top:2px;font-weight:400}
-.ms-content{padding:14px 18px;font-size:.88rem;color:var(--c-text);line-height:1.75}
-/* CSV 預覽 */
-.csv-preview{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
-.csv-preview-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border)}
-.csv-preview-label{font-size:.72rem;font-weight:500;color:var(--c-text);letter-spacing:.1em}
-.csv-preview-meta{font-size:.72rem;color:var(--c-muted)}
-.csv-table{width:100%;border-collapse:collapse;font-size:.78rem}
-.csv-table th{padding:8px 10px;font-weight:500;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-border);text-align:left;white-space:nowrap}
-.csv-table td{padding:7px 10px;color:var(--c-text);border:1px solid var(--c-border-soft);line-height:1.5}
-.csv-table tr:nth-child(even) td{background:var(--c-surface)}
-.csv-scroll{overflow-x:auto}
-.csv-more{padding:8px 16px;font-size:.75rem;color:var(--c-muted);text-align:center;border-top:1px solid var(--c-border-soft);background:var(--c-surface)}
-/* prompt 區塊 */
-.prompts-grid{display:flex;flex-direction:column;gap:16px;margin:20px 0}
-.prompt-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
-.prompt-card-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border-soft)}
-.prompt-id{font-family:'Shippori Mincho',serif;font-size:.72rem;font-weight:700;color:var(--c-main);letter-spacing:.08em;white-space:nowrap}
-.prompt-purpose{font-size:.82rem;color:var(--c-text);flex:1;line-height:1.5}
-.prompt-tag{font-size:.68rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 8px;border-radius:99px;white-space:nowrap}
-.prompt-body{padding:14px 16px}
-.prompt-code{background:var(--c-bg);border:1px solid var(--c-border-soft);border-radius:var(--radius-sm);padding:12px 14px;font-family:'Noto Sans TC',monospace;font-size:.78rem;color:var(--c-text);line-height:1.75;white-space:pre-wrap;word-break:break-all;margin-bottom:10px;position:relative;padding-right:72px;}
-.prompt-copy-btn{position:absolute;top:8px;right:8px;font-size:.68rem;color:var(--c-muted);background:var(--c-surface);border:1px solid var(--c-border);padding:3px 10px;border-radius:var(--radius-sm);cursor:pointer;font-family:'Noto Sans TC',sans-serif;transition:background .15s}
-.prompt-copy-btn:hover{background:var(--c-border)}
-.prompt-note{font-size:.82rem;color:var(--c-muted);line-height:1.8}
-.prompt-note strong{color:var(--c-text)}
-/* 投影片素材框 */
-.slide-asset{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:20px 0}
-.slide-asset-label{font-size:.72rem;color:var(--c-main);letter-spacing:.12em;font-weight:500;margin-bottom:12px;border-left:2px solid var(--c-main);padding-left:10px}
-.slide-asset-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
-.slide-asset-body ul{padding-left:18px;margin-top:8px}
-.slide-asset-body li{margin-bottom:6px}
-/* 結果驗證卡 */
-.verify-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:22px 26px;margin:24px 0}
-.verify-card-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:14px;border-left:2px solid var(--c-text);padding-left:10px}
-.verify-list{display:flex;flex-direction:column;gap:8px}
-.verify-item{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--c-text);line-height:1.75}
-.verify-check{flex-shrink:0;width:16px;height:16px;border:1.5px solid var(--c-border);border-radius:2px;margin-top:3px}
-/* 觀察重點高亮 */
-.teaching-point{background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-text);border-radius:var(--radius);padding:16px 20px;margin:20px 0}
-.teaching-point-label{font-size:.7rem;font-weight:700;color:var(--c-text);letter-spacing:.15em;margin-bottom:8px}
-.teaching-point-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
-/* 平台備註 */
-.platform-notes{border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
-.platform-notes-head{padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border-soft);font-size:.72rem;font-weight:500;color:var(--c-text);letter-spacing:.1em}
-.platform-row{display:grid;grid-template-columns:100px 1fr;border-bottom:1px solid var(--c-border-soft)}
-.platform-row:last-child{border-bottom:0}
-.pf-key{padding:12px 14px;font-size:.82rem;font-weight:500;color:var(--c-text);background:var(--c-surface);border-right:1px solid var(--c-border-soft);line-height:1.6}
-.pf-val{padding:12px 14px;font-size:.82rem;color:var(--c-text);line-height:1.75}
-/* 常見錯誤 */
-.troubleshoot{border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
-.ts-item{border-bottom:1px solid var(--c-border-soft)}
-.ts-item:last-child{border-bottom:0}
-.ts-q{padding:12px 16px;font-size:.88rem;font-weight:500;color:var(--c-text);background:var(--c-surface)}
-.ts-a{padding:12px 16px;font-size:.88rem;color:var(--c-muted);line-height:1.8}
-/* 時間軸 */
-.timeline-bar{display:flex;gap:0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:24px 0}
-.tl-block{flex:1;padding:14px 16px;text-align:center;border-right:1px solid var(--c-border-soft)}
-.tl-block:last-child{border-right:0}
-.tl-label{font-size:.72rem;color:var(--c-main);font-weight:500;letter-spacing:.08em;margin-bottom:4px}
-.tl-title{font-size:.82rem;color:var(--c-text);font-weight:500;line-height:1.5}
-.tl-min{font-size:.7rem;color:var(--c-muted)}
-/* nav */
-.nav-footer{max-width:var(--content-w);margin:0 auto;padding:32px 48px 64px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.nav-btn{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--c-main);text-decoration:none;padding:10px 20px;border:1px solid rgba(36,94,140,.3);border-radius:var(--radius);transition:background .2s,border-color .2s}
-.nav-btn:hover{background:rgba(36,94,140,.07);border-color:var(--c-main)}
-.nav-btn.primary{background:var(--c-main);color:#fff;border-color:var(--c-main)}
-.nav-btn.primary:hover{filter:brightness(.92)}
-.footer{border-top:1px solid var(--c-border);padding:24px 48px;display:flex;align-items:center;gap:16px}
-.footer-logo{font-family:'Shippori Mincho',serif;font-size:.9rem;font-weight:700;color:var(--c-muted)}
-.footer-div{width:1px;height:14px;background:var(--c-border)}
-.footer-note{font-size:.75rem;color:var(--c-muted)}
-.footer-meta{font-size:.7rem;color:var(--c-faint);margin-left:auto;letter-spacing:.05em}
-/* 密碼 gate */
-.gate-box{max-width:360px;width:90%;text-align:center;padding:40px 36px;background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius)}
-.gate-logo{font-family:'Shippori Mincho',serif;font-weight:700;font-size:1rem;color:var(--c-muted);margin-bottom:24px;letter-spacing:.1em}
-.gate-title{font-family:'Shippori Mincho',serif;font-size:1.1rem;font-weight:700;color:var(--c-text);margin-bottom:8px}
-.gate-sub{font-size:.82rem;color:var(--c-muted);margin-bottom:24px;line-height:1.7}
-.gate-input{width:100%;padding:10px 14px;border:1px solid var(--c-border);border-radius:var(--radius);font-size:.92rem;font-family:'Noto Sans TC',sans-serif;color:var(--c-text);background:var(--c-bg);margin-bottom:12px;outline:none;text-align:center;letter-spacing:.1em}
-.gate-input:focus{border-color:var(--c-main)}
-.gate-btn{width:100%;padding:10px;background:var(--c-main);color:#fff;border:0;border-radius:var(--radius);font-size:.92rem;font-family:'Noto Sans TC',sans-serif;font-weight:500;cursor:pointer;transition:filter .15s}
-.gate-btn:hover{filter:brightness(.92)}
-.gate-err{font-size:.78rem;color:#c0392b;margin-top:8px;min-height:1.2em}
-@media(prefers-reduced-motion:reduce){.reveal,.section-rule{opacity:1!important;transform:none!important;transition:none!important}*{animation:none!important}}
-@media(max-width:600px){.topbar,.page-hero,.lesson-section,.nav-footer,.footer{padding-left:24px;padding-right:24px}.lesson-title{max-width:100%}.micro-step{grid-template-columns:1fr}.ms-label{border-right:0;border-bottom:1px solid var(--c-border-soft)}.timeline-bar{flex-direction:column}.tl-block{border-right:0;border-bottom:1px solid var(--c-border-soft)}.tl-block:last-child{border-bottom:0}.subscene-header{flex-direction:column;gap:10px}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>/* UI/UX 共學講義外殼：冷色系編輯風格，支援亮色／柔和暖白／深色主題與閱讀操作增強。
+   只管頁面外觀；講義示意圖畫的是學員在 Figma 做的設計，顏色由各頁自己的 CSS 決定，不在這裡改。
+   規範：無 box-shadow、無 gradient、無 repeat(auto-fit)、圓角上限 8px（膠囊 99px / 圓 50% 除外）。 */
+
+:root{
+  --bg:#F7FAFC;--surface:#EEF3F9;--card:#FCFDFE;--line:#DEE7EF;--line-strong:#C2D2E0;
+  --ink:#344552;--muted:#52667A;--faint:#5B6E82;
+  --accent:#1e736b;--accent-dark:#155953;--on-accent:#FCFDFE;--visited:#2e5e5a;
+  --tint:rgba(30,115,107,.07);--tint-line:rgba(30,115,107,.42);
+  --bad:#B42318;
+  --warn-bg:#FDF7ED;--warn-line:#C9822B;--warn-ink:#8A5212;
+  --ux-bg:#F2F5FA;--ux-line:#4F6D8A;--ux-ink:#2C4762;
+  --kbd-bg:#FCFDFE;--kbd-line:#BFCFD9;--kbd-ink:#243440;
+  --topbar-bg:rgba(247,250,252,.97);
+  --overlay-bg:rgba(15,23,32,.84);
+  --topbar-h:56px;
+  --w:780px;
+  --serif:'Shippori Mincho',serif;
+  --sans:'Noto Sans TC',-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  /* 講義原始 CSS 用的變數名稱，對到色票，讓各頁示意圖的 var(--line) 等照常運作 */
+  --text:var(--ink);--primary:var(--accent);--soft:var(--surface);
+}
+html[data-theme="warm"]{
+  --bg:#FAF7F1;--surface:#F1ECE2;--card:#FFFDF9;--line:#E1D9CB;--line-strong:#C8BEA9;
+  --ink:#2E3840;--muted:#525F6A;--faint:#5D6A74;
+  --accent:#1B6B63;--accent-dark:#134E48;--on-accent:#FFFDF9;--visited:#2A5853;
+  --tint:rgba(27,107,99,.07);--tint-line:rgba(27,107,99,.42);
+  --warn-bg:#FCF3E3;--warn-line:#BD7A26;--warn-ink:#7F4A0E;
+  --ux-bg:#F3F0EA;--ux-line:#4E6984;--ux-ink:#2A435C;
+  --kbd-bg:#FFFDF9;--kbd-line:#C8BEA9;--kbd-ink:#26323A;
+  --topbar-bg:rgba(250,247,241,.97);
+}
+html[data-theme="dark"]{
+  --bg:#131920;--surface:#1B232D;--card:#202A35;--line:#313E4D;--line-strong:#46576B;
+  --ink:#E6EDF3;--muted:#AEBCC9;--faint:#94A5B5;
+  --accent:#38B2A6;--accent-dark:#5BCBC0;--on-accent:#0D1C1B;--visited:#6AC3BA;
+  --tint:rgba(56,178,166,.13);--tint-line:rgba(56,178,166,.48);
+  --bad:#F87171;
+  --warn-bg:rgba(217,145,54,.12);--warn-line:#D99136;--warn-ink:#F2B86B;
+  --ux-bg:rgba(104,142,184,.12);--ux-line:#7BA1C7;--ux-ink:#B5D0EA;
+  --kbd-bg:#161E26;--kbd-line:#46576B;--kbd-ink:#E6EDF3;
+  --topbar-bg:rgba(19,25,32,.97);
+  --overlay-bg:rgba(7,11,16,.9);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:106.25%}
+html[data-font="sm"]{font-size:97%}
+html[data-font="lg"]{font-size:116%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.9}
+a{color:var(--accent);text-decoration-color:currentColor;text-underline-offset:3px}
+a:where(:visited){color:var(--visited)}
+a:where(:hover,:active){color:var(--accent-dark)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[id]{scroll-margin-top:calc(var(--topbar-h,56px) + 18px)}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:0;z-index:100;background:var(--ink);color:var(--card);padding:8px 14px}
+
+/* 頂部列 */
+.topbar{min-height:52px;background:var(--topbar-bg);border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;padding:8px clamp(16px,3.5vw,48px);gap:6px 12px;position:sticky;top:0;z-index:30}
+.topbar .logo{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.topbar .sub{font-size:.82rem;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;text-decoration:none;white-space:nowrap}
+.topbar a.sub:hover{color:var(--accent-dark);text-decoration:underline}
+.topbar .tag{margin-left:auto;color:var(--accent-dark);font-size:.75rem;border:1px solid var(--tint-line);padding:4px 12px;border-radius:99px;line-height:1.45;white-space:nowrap;background:transparent}
+button.tag.ux-tag-btn{font:inherit;font-size:.75rem;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px;background:var(--card)}
+button.tag.ux-tag-btn:hover{border-color:var(--accent);background:var(--tint)}
+.ux-top-tools{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ux-top-tools .tag{margin-left:0}
+.ux-top-prog-track{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;pointer-events:none}
+.ux-top-prog-fill{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
+
+/* 內容欄 */
+main{max-width:var(--w);margin:0 auto;padding:38px clamp(16px,4vw,48px) 40px;overflow-wrap:anywhere}
+main>.cap:first-child{margin:0 0 22px}
+main>.cap:first-child a{font-size:.82rem;color:var(--muted);text-decoration:none}
+main>.cap:first-child a:hover{color:var(--accent-dark);text-decoration:underline}
+h1{font-family:var(--serif);font-size:2rem;line-height:1.4;font-weight:700;margin:0 0 18px;max-width:24ch}
+.lead{font-size:.98rem;color:var(--muted);line-height:1.9;margin:0 0 30px}
+h2{font-family:var(--serif);font-size:1.45rem;line-height:1.5;font-weight:700;margin:0 0 18px}
+h2.sub{margin-top:52px}
+h3{font-size:1.1rem;line-height:1.6;margin:28px 0 10px}
+p{margin:0 0 1.2em}
+ul,ol{padding-left:1.45rem;margin:14px 0 18px}
+li{margin:8px 0}
+.cap{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* 段落標籤：開始前／跟著做／做完之後／第一段… */
+.part{display:block;margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;line-height:1.6}
+.part[style*="margin-top:0"]{border-top:0;padding-top:0}
+
+/* 資訊框 */
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+
+/* 故事、比喻 */
+.eg{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+.eg p:last-child{margin-bottom:0}
+
+/* 步驟卡（第一章 .step） */
+.step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+.step h3{display:flex;align-items:flex-start;gap:10px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+.step .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:var(--sans);font-size:.9rem;font-weight:700;margin-top:-1px}
+.step img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:14px 0}
+
+/* 做完會看到 */
+.see{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+.see b{color:var(--accent-dark)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.75;margin:18px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px}
+th,td{vertical-align:top;text-align:left;border-bottom:1px solid var(--line);padding:10px 12px}
+th{background:var(--surface);color:var(--ink);font-weight:700}
+@media (max-width:620px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:7em}}
+/* 決定 41-2：正文元件樣式原本只寫給 main[data-正文]（講義、附錄）；舊課首頁、章目錄頁也放了原內容，
+   所以改成每個 main 都套。寫成 main:is([data-正文],:not([data-正文])) 是為了權重和原本的 main[data-正文] 一樣 */
+/* 舊課轉來的頁：正文裡的圖片不超出版面（原課 CSS 多寫全域 img{max-width:100%}，轉換後不帶）；
+   整塊照原樣保留的示意、互動在手機寬太寬時在區塊內左右捲動，不撐寬整頁（同上面表格的做法） */
+main img:not(figure[data-kind] img){max-width:100%;height:auto}
+@media (max-width:620px){figure[data-kind="示意"],figure[data-kind="互動"]{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+code{background:var(--surface);padding:1px 6px;border-radius:4px;font-size:.92em}
+
+/* 複製框 */
+main .copy{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 14px;margin:8px 0 14px;font-size:.95rem;line-height:1.8;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+
+/* 常見問題 */
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 18px;margin:10px 0}
+details:hover{border-color:var(--line-strong)}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;color:var(--accent-dark);font-size:1.1rem;font-weight:700;line-height:1.3}
+details[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+details[open] summary::after{content:"−"}
+details p:last-child{margin-bottom:0}
+
+/* 按鈕式連結 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent) !important;text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+.btn:hover{background:var(--accent-dark)}
+.btn:active{background:var(--visited)}
+.btn::after{content:"↗";font-weight:400}
+.btn.go::after{content:"→"}
+
+/* 章目錄 */
+.stage{font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em;margin:34px 0 4px}
+.toc{list-style:none;padding:0;margin:6px 0 16px;border-top:1px solid var(--line)}
+.toc li{margin:0;border-bottom:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:14px 10px;text-decoration:none;color:var(--ink);border-radius:4px}
+.toc a:hover{background:var(--card)}
+.toc a:hover .t{color:var(--accent-dark)}
+.toc .no{font-family:var(--serif);font-size:.92rem;font-weight:700;color:var(--accent-dark);padding-top:2px}
+.toc .t{font-size:1.05rem;font-weight:700;display:block;line-height:1.6}
+.toc .d{font-size:.88rem;color:var(--muted);display:block;margin-top:3px;line-height:1.7}
+
+/* 對比檢查器 */
+.checker{background:var(--card);border:1px solid var(--accent);border-radius:8px;padding:16px 18px;margin:14px 0}
+.checker .row{display:flex;flex-wrap:wrap;gap:12px}
+.checker label{display:flex;flex-direction:column;font-size:.9rem;color:var(--muted);flex:1 1 180px;line-height:1.5}
+.checker input{font:inherit;font-family:var(--mono);font-size:1.1rem;color:var(--ink);background:var(--bg);padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:6px;letter-spacing:1px;text-transform:uppercase}
+.checker input:hover{border-color:var(--faint)}
+.checker input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checker .preview{margin-top:12px;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:#fff;color:#1E293B}
+.checker .preview .p1{font-size:16px;line-height:24px}
+.checker .preview .p2{font-size:14px;line-height:22px}
+.checker .out{margin-top:12px;font-size:1rem;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.checker .ratio{font-size:1.45rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.checker .pass,.checker .fail{color:var(--on-accent);padding:2px 10px;border-radius:4px;font-size:.92rem;font-weight:700}
+.checker .pass{background:var(--accent)}
+.checker .fail{background:var(--bad);color:#fff}
+.checker .err{color:var(--bad);font-size:1rem}
+
+/* 上一節／下一節 */
+.nav{max-width:var(--w);margin:0 auto;padding:10px clamp(16px,4vw,48px) 60px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.nav a{color:var(--accent-dark);text-decoration:none;border:1px solid var(--tint-line);background:var(--card);padding:10px 16px;border-radius:4px;font-size:.88rem;line-height:1.5;max-width:100%;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{border-color:var(--accent-dark);background:var(--tint)}
+.nav .nav-right{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}
+.nav a.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);margin-left:auto}
+.nav .nav-right a.primary{margin-left:0}
+.nav a.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+
+/* 頁尾 */
+.footer{border-top:1px solid var(--line);padding:24px clamp(16px,4vw,48px);color:var(--muted);font-size:.75rem;display:flex;gap:16px;flex-wrap:wrap}
+.footer small{margin-left:auto;color:var(--faint)}
+
+/* 課程首頁 */
+.home{max-width:980px;padding-top:0}
+.home .hero{padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.home .kicker{color:var(--accent-dark);font-family:var(--serif);letter-spacing:.1em;font-size:.85rem}
+.home .hero h1{font-size:2.4rem;line-height:1.3;max-width:22ch;margin:14px 0 20px;text-wrap:balance}
+.home .hero-lead{max-width:720px;color:var(--muted);font-size:1.05rem;margin:0}
+.home .section{padding:48px 0;border-bottom:1px solid var(--line)}
+.home .section:last-child{border-bottom:0}
+.home .section h2{font-size:1.45rem;line-height:1.4;margin:0 0 14px}
+.home .section-lead{max-width:720px;color:var(--muted);margin:0 0 22px}
+.start-panel{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:28px 30px}
+.start-kicker{color:var(--accent-dark);font-size:.8rem;letter-spacing:.08em;margin-bottom:10px;font-weight:700}
+.start-title{font-family:var(--serif);font-size:1.45rem;line-height:1.45;margin:0 0 10px}
+.start-copy{max-width:720px;color:var(--muted);margin:0}
+.start-list{margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--line);list-style:none}
+.start-list li{margin:4px 0;font-size:.9rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 18px;border-radius:4px;text-decoration:none;font-size:.88rem;font-weight:500}
+.primary-action,.primary-action:visited{background:var(--accent);color:var(--on-accent)}
+.primary-action:hover{background:var(--accent-dark);color:var(--on-accent)}
+.secondary-action,.secondary-action:visited{border:1px solid var(--line-strong);color:var(--ink);background:var(--bg)}
+.secondary-action:hover{border-color:var(--accent);color:var(--accent-dark)}
+.overview-table{width:100%;border-collapse:collapse;background:var(--card);margin:18px 0 0;font-size:.9rem;border:1px solid var(--line);border-radius:8px}
+.overview-table th,.overview-table td{text-align:left;vertical-align:top;border:0;border-top:1px solid var(--line);padding:14px 12px}
+.overview-table thead th{font-size:.75rem;color:var(--muted);font-weight:500;background:var(--surface)}
+.overview-table td{color:var(--muted);line-height:1.7}
+.overview-table .unit-no{width:12%;font-family:var(--serif);font-size:.95rem;color:var(--ink);white-space:nowrap}
+.overview-table .unit-name{color:var(--ink);font-family:var(--serif);font-size:1rem}
+.overview-table .unit-status{width:16%;white-space:nowrap}
+.overview-table .phase-heading{padding:20px 12px 10px;border-top:2px solid var(--accent);font-family:var(--serif);font-size:1.05rem;color:var(--ink);font-weight:700;background:var(--surface)}
+.overview-table tbody tr:first-child .phase-heading{border-top:0;padding-top:14px}
+.overview-table tr.is-soon .unit-name,.overview-table tr.is-soon .unit-no{color:var(--faint)}
+.unit-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.unit-parts{list-style:none;margin:10px 0 2px;padding:0;font-family:var(--sans);font-size:.88rem;line-height:1.75;columns:2;column-gap:24px}
+.unit-parts li{margin:0 0 4px;break-inside:avoid}
+.unit-parts .pn{color:var(--accent-dark);margin-right:6px;font-weight:500}
+.status-open,.status-soon{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:4px;font-size:.75rem;line-height:1.4}
+.status-open{border-color:var(--accent);color:var(--accent-dark)}
+.status-soon{color:var(--muted);background:var(--surface)}
+.overview-note{margin:18px 0 0;color:var(--muted);font-size:.88rem}
+
+/* 講義示意圖 */
+.pair figure{flex:1 1 0;min-width:0}
+.pair img{max-width:100%;height:auto}
+@media (max-width:520px){.ba{gap:4px;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.ba figure{min-width:0;margin:0;display:flex;flex-direction:column;align-items:center}.ba .ph{zoom:.7;margin:0}.ba .arrow{font-size:22px}}
+
+/* ── 定稿頁（第二章起，main 帶 data-正文） ── */
+main:is([data-正文],:not([data-正文])) [data-kind="位置"]{font-size:.82rem;color:var(--muted);margin:0 0 20px}
+main:is([data-正文],:not([data-正文])) [data-kind="導言"]{font-size:.95rem;color:var(--muted);line-height:1.9;margin:0 0 28px}
+main:is([data-正文],:not([data-正文])) [data-kind="段"]{margin:52px 0 12px;padding-top:28px;border-top:1px solid var(--line);font-family:var(--serif);color:var(--accent-dark);font-size:.9rem;font-weight:700;letter-spacing:.08em;line-height:1.6}
+main:is([data-正文],:not([data-正文])) [data-kind="眉標"]{margin:40px 0 4px;font-family:var(--serif);color:var(--accent-dark);font-size:.88rem;font-weight:700;letter-spacing:.1em}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:8px;padding:22px 24px 12px;margin:22px 0;transition:border-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
+main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
+main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
+main:is([data-正文],:not([data-正文])) blockquote p:last-of-type{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) cite{display:block;margin-top:8px;font-style:normal;font-size:.85rem;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="圖說"],main:is([data-正文],:not([data-正文])) [data-kind="註"],main:is([data-正文],:not([data-正文])) figcaption{font-size:.85rem;color:var(--muted);line-height:1.7}
+main:is([data-正文],:not([data-正文])) figure{margin:16px 0}
+main:is([data-正文],:not([data-正文])) figure>img,main:is([data-正文],:not([data-正文])) figure .ux-zoom-img,.step .ux-zoom-img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+main:is([data-正文],:not([data-正文])) figcaption{margin-top:6px}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-size:.92rem;font-weight:500;line-height:1.4;border-radius:4px;margin:4px 0 14px;transition:background-color .15s ease-out}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:hover{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:active{background:var(--visited)}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]::after{content:"↗";font-weight:400}
+main:is([data-正文],:not([data-正文])) a[data-kind="按鈕"]:not([href^="http"])::after{content:"→"}
+main:is([data-正文],:not([data-正文])) span[data-kind="色票"]{display:inline-block;width:1em;height:1em;border:1px solid var(--line);border-radius:2px;vertical-align:-.12em;margin-right:4px}
+main pre[data-kind="複製"],main code[data-kind="複製"]{background:var(--surface);border:1px solid var(--line);border-radius:4px;color:var(--ink);user-select:all;-webkit-user-select:all;cursor:pointer}
+main pre[data-kind="複製"]{padding:10px 14px;margin:8px 0 14px;font-family:var(--mono);font-size:.9rem;line-height:1.75;white-space:pre-wrap}
+
+/* 定稿頁的示意圖 */
+figure[data-kind="示意"]{margin:20px 0}
+figure[data-kind="示意"] .swatches{list-style:none;padding:0;margin:0}
+figure[data-kind="示意"] .swatches li{display:grid;grid-template-columns:26px 34px 1fr;gap:10px;align-items:center;background:#fff;color:#1E293B;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:8px}
+figure[data-kind="示意"] .swatches .n{width:24px;height:24px;border-radius:50%;background:#DC2626;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+figure[data-kind="示意"] .swatches .c{width:34px;height:34px;border-radius:6px;border:1px solid var(--line)}
+figure[data-kind="示意"] .swatches b{display:block;line-height:1.3}
+figure[data-kind="示意"] .swatches span{font-size:14px;color:#52667A;line-height:1.4;display:block}
+
+/* ── 語意區塊視覺分化（由 course-ux.js 加上 class，不動靜態正文） ── */
+main [data-kind="段"].ux-sec-action,.part.ux-sec-action{margin-top:48px;padding:12px 16px;border-top:2px solid var(--accent);border-bottom:1px solid var(--tint-line);border-radius:6px;background:var(--tint);color:var(--accent-dark);font-size:1rem;letter-spacing:.08em}
+main [data-kind="段"].ux-sec-rescue,.part.ux-sec-rescue{padding:11px 16px;border-top:0;border:1px solid var(--warn-line);border-left:4px solid var(--warn-line);border-radius:6px;background:var(--warn-bg);color:var(--warn-ink);font-size:.95rem}
+/* 概念段與步驟對照（concept-map.json）、回來時收合概念段 */
+.ux-uses{display:block;margin-top:4px;font-family:var(--sans);font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.ux-uses a,.ux-why a{color:var(--accent-dark);text-underline-offset:3px}
+.ux-why{margin:-2px 0 14px;font-size:.84rem;line-height:1.7;color:var(--muted)}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-sec-handson{border-top:2px solid var(--accent)}
+.ux-concept-toggle{margin-left:10px;vertical-align:middle;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:0;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-concept-toggle:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-concept-note{margin:40px 0 0;padding:10px 14px;border:1px dashed var(--line-strong);border-radius:6px;font-size:.86rem;color:var(--muted)}
+.ux-concept-body[hidden]{display:none}
+main:is([data-正文],:not([data-正文])) [data-kind="段"].ux-folded{margin:18px 0 0;padding-top:14px}
+
+main section[data-kind="重點"].ux-box-principle,.box.ux-box-principle{background:var(--ux-bg);border-color:var(--ux-line);border-left:4px solid var(--ux-line)}
+main section[data-kind="重點"].ux-box-check,.box.ux-box-check{background:var(--card);border-color:var(--tint-line);border-left:4px solid var(--accent)}
+main section[data-kind="讀完之後"]{background:var(--surface);border-left:4px solid var(--muted)}
+
+/* ── 外殼互動增強（course-ux.js 執行時繪製） ── */
+.ux-meta-bar{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:-4px 0 24px}
+.ux-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:.85rem;color:var(--muted)}
+.ux-meta-item{font-variant-numeric:tabular-nums}
+.ux-meta-prog{color:var(--accent-dark);font-weight:700}
+.ux-meta-time{color:var(--muted)}
+.ux-meta-sep{color:var(--faint)}
+.ux-resume-step{background:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:700;color:var(--on-accent);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-resume-step:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+.ux-resume-step[hidden]{display:none}
+.ux-meta-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.ux-prog-track{height:6px;background:var(--line);border-radius:99px;margin-top:10px;overflow:hidden}
+.ux-prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s ease-out}
+.ux-jump-toggle,.ux-ctrl-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:5px 11px;min-height:32px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.ux-jump-toggle:hover,.ux-ctrl-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-ctrl-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+.ux-jump-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.ux-jump-group-title{font-family:var(--serif);font-size:.78rem;font-weight:700;color:var(--muted);margin:10px 0 4px;letter-spacing:.06em}
+.ux-jump-group-title:first-child{margin-top:0}
+.ux-jump-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+.ux-jump-list li{margin:0}
+.ux-jump-link{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.85rem;line-height:1.45}
+.ux-jump-link:hover{background:var(--card);color:var(--accent-dark)}
+.ux-jump-link.is-done .ux-jn{background:var(--accent);color:var(--on-accent)}
+.ux-jump-link.is-done .ux-jt{color:var(--muted)}
+.ux-jump-link.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+.ux-jn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:99px;background:var(--line);color:var(--ink);font-size:.75rem;font-weight:700}
+.ux-jt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ux-jump-mid,.ux-jump-extra{grid-column:1/-1}
+.ux-jump-break{color:var(--accent-dark);font-weight:500}
+.ux-jump-rescue{color:var(--warn-ink);font-weight:700}
+
+/* 頂部列工具（步驟快跳＋顯示設定） */
+.ux-pop-wrap{position:relative}
+.ux-tool-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;color:var(--ink);cursor:pointer;line-height:1.4;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.ux-tool-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-popover{position:absolute;right:0;top:calc(100% + 8px);width:min(360px,calc(100vw - 24px));max-height:72vh;overflow-y:auto;background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:14px 16px;z-index:40}
+.ux-popover .ux-jump-list{grid-template-columns:1fr}
+.ux-pop-head{font-family:var(--serif);font-size:.85rem;font-weight:700;color:var(--accent-dark);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ux-quick-pins{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.ux-pin-link{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:.78rem;text-decoration:none}
+.ux-pin-link:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-pin-link.is-warn{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn-ink)}
+
+/* 顯示設定彈窗（主題／字級／作業系統快捷鍵） */
+.ux-prefs-pop{width:min(310px,calc(100vw - 24px))}
+.ux-pref-group{margin-bottom:12px}
+.ux-pref-group:last-child{margin-bottom:0}
+.ux-pref-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:block}
+.ux-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ux-seg button{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:6px 8px;min-height:34px;font:inherit;font-size:.8rem;color:var(--ink);cursor:pointer}
+.ux-seg button:hover{border-color:var(--accent)}
+.ux-seg button.is-active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.ux-pref-hint{font-size:.75rem;color:var(--muted);margin:6px 0 0;line-height:1.5}
+
+/* 寬螢幕可展開收合側邊大綱（≥1240px，預設收合避免影響閱讀） */
+.ux-side-rail{display:none}
+@media (min-width:1240px){
+  .ux-side-rail{display:flex;flex-direction:column;position:fixed;left:calc(50% + 412px);top:calc(var(--topbar-h,56px) + 20px);width:min(264px,calc(50vw - 428px));max-height:calc(100vh - var(--topbar-h,56px) - 36px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;z-index:10}
+  .ux-side-rail.is-collapsed{width:auto;max-width:calc(50vw - 428px);background:transparent;border:0;border-radius:99px;overflow:visible}
+  .ux-side-toggle{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);padding:10px 14px;min-height:36px;font:inherit;color:var(--accent-dark);cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;flex:none}
+  .ux-side-toggle:hover{background:var(--tint);color:var(--accent-dark)}
+  .ux-side-rail:not(.is-collapsed) .ux-side-toggle:focus-visible{outline-offset:-3px}
+  .ux-side-rail.is-collapsed .ux-side-toggle{width:auto;border:1px solid var(--line);border-radius:99px;background:var(--card);padding:6px 14px;min-height:34px;color:var(--muted)}
+  .ux-side-rail.is-collapsed .ux-side-toggle:hover{border-color:var(--accent);background:var(--card);color:var(--accent-dark)}
+  .ux-side-title{font-family:var(--serif);font-size:.85rem;font-weight:700;white-space:nowrap}
+  .ux-side-rail.is-collapsed .ux-side-title{font-family:var(--sans);font-size:.8rem;font-weight:500}
+  .ux-side-chevron{font-size:.75rem;color:var(--muted);white-space:nowrap}
+  .ux-side-toggle:hover .ux-side-chevron{color:var(--accent-dark)}
+  .ux-side-body{flex:1;min-height:0;overflow-y:auto;padding:12px 14px 16px}
+  .ux-side-body[hidden]{display:none}
+  .ux-side-rail .ux-jump-list{grid-template-columns:1fr}
+  .ux-side-rail .ux-jump-link{font-size:.8rem;padding:4px 6px}
+  .ux-side-prog{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:8px}
+  .ux-side-actions{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+}
+
+/* 步驟卡：進行中焦點、勾選、收合、底部動作列 */
+.ux-step-head-actions{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.ux-step-now{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:.72rem;font-weight:700;line-height:1.5;white-space:nowrap}
+.ux-step-now[hidden]{display:none}
+.ux-step-done,.ux-step-fold{flex:none;background:var(--bg);border:1px solid var(--line-strong);border-radius:99px;padding:4px 12px;min-height:32px;font:inherit;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-step-done:hover,.ux-step-fold:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-step-done.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-step-active,.step.ux-step-active{border-color:var(--accent);border-left:4px solid var(--accent)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done,.step.ux-done{border-left:4px solid var(--accent);background:var(--surface)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-done::before,.step.ux-done .num{background:var(--accent-dark)}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed,.step.ux-collapsed{padding:12px 20px}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>h3,.step.ux-collapsed>h3{margin-bottom:0}
+main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:none !important}
+.ux-step-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:14px 0 4px;padding-top:12px;border-top:1px dashed var(--line)}
+.ux-step-next-btn{background:var(--card);border:1px solid var(--tint-line);border-radius:4px;padding:6px 14px;min-height:36px;font:inherit;font-size:.84rem;font-weight:500;color:var(--accent-dark);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-step-next-btn:hover{background:var(--tint);border-color:var(--accent)}
+.ux-step-next-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* 步驟內子項目可點擊打勾 & 檢查清單可勾選 */
+.ux-sub-li{list-style:none;position:relative;padding-left:28px;margin-left:-1.45rem;cursor:pointer;border-radius:4px;padding-top:2px;padding-bottom:2px}
+.ux-sub-li:hover{background:var(--tint)}
+.ux-sub-box{position:absolute;left:4px;top:6px;width:18px;height:18px;border:1.5px solid var(--line-strong);border-radius:4px;background:var(--card);display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--on-accent);line-height:1;pointer-events:none}
+.ux-sub-li.is-checked{color:var(--muted)}
+.ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
+.ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
+.ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+
+/* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
+kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
+html[data-os="mac"] .ux-kbd-mac,html[data-os="win"] .ux-kbd-win{border-color:var(--accent);background:var(--tint);color:var(--accent-dark);font-weight:700}
+html[data-os="mac"] .ux-os-win-note,html[data-os="win"] .ux-os-mac-note{opacity:.52;font-size:.92em}
+
+/* 截圖放大檢視（Lightbox） */
+.ux-zoom-wrap{position:relative;margin:14px 0}
+.ux-zoom-wrap>img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;margin:0}
+.ux-zoom-img{cursor:zoom-in}
+.ux-zoom-hint{position:absolute;right:10px;bottom:10px;background:var(--overlay-bg);color:#fff;font-size:.75rem;padding:3px 9px;border-radius:4px;pointer-events:none;opacity:.82}
+.ux-lightbox{position:fixed;inset:0;z-index:9000;background:var(--overlay-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ux-lightbox[hidden]{display:none}
+.ux-lb-bar{width:100%;max-width:1280px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;color:#fff;font-size:.85rem}
+.ux-lb-actions{display:flex;align-items:center;gap:8px}
+.ux-lb-btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:4px;padding:6px 12px;min-height:36px;font:inherit;font-size:.82rem;cursor:pointer}
+.ux-lb-btn:hover{background:rgba(255,255,255,.26)}
+.ux-lb-stage{flex:1;width:100%;max-width:1280px;overflow:auto;display:flex;align-items:center;justify-content:center}
+.ux-lb-stage img{max-width:100%;max-height:76vh;width:auto;height:auto;border-radius:6px;border:1px solid rgba(255,255,255,.2);background:#fff;cursor:zoom-in}
+.ux-lb-stage.is-actual{align-items:flex-start;justify-content:flex-start}
+.ux-lb-stage.is-actual img{max-width:none;max-height:none;cursor:zoom-out}
+.ux-lb-cap{width:100%;max-width:1040px;margin-top:10px;padding:10px 14px;border-radius:6px;background:rgba(15,23,32,.78);border:1px solid rgba(255,255,255,.18);color:#EEF3F9;font-size:.85rem;line-height:1.65;max-height:18vh;overflow-y:auto}
+
+/* 中場暫停點 */
+.ux-break{background:var(--tint);border:1px solid var(--tint-line);border-left:4px solid var(--accent);border-radius:6px;padding:16px 20px;margin:28px 0}
+.ux-break-eyebrow{font-family:var(--serif);font-size:.88rem;font-weight:700;color:var(--accent-dark);margin-bottom:6px}
+.ux-break p{margin:0;font-size:.9rem;color:var(--ink);line-height:1.75}
+
+/* 一鍵複製與緊湊複製盤 */
+.ux-copy-block{display:flex;align-items:flex-start;gap:8px;margin:8px 0 14px}
+.ux-copy-block>pre,.ux-copy-block>.copy,.ux-copy-block>code{flex:1;min-width:0;margin:0}
+.ux-copy-p{align-items:center}
+.ux-copy-p>code{padding:6px 10px}
+.ux-copy-tray{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.ux-copy-tray-label{flex:1 0 100%;font-size:.75rem;color:var(--muted);line-height:1.4;margin-bottom:2px}
+.ux-copy-tray .ux-copy-p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:3px 4px 3px 8px;display:inline-flex;align-items:center;gap:6px;max-width:100%}
+.ux-copy-tray .ux-copy-p>code{border:0;background:transparent;padding:2px 4px;flex:0 1 auto}
+.ux-copy-inline-wrap{display:inline-flex;align-items:center;gap:5px;max-width:100%;flex-wrap:wrap}
+.ux-copy-btn{flex:none;background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:4px 10px;min-height:32px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;line-height:1.4;white-space:nowrap}
+.ux-copy-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-copy-btn.is-copied{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ux-copy-inline{padding:2px 8px;min-height:26px;font-size:.75rem}
+code.ux-cli-copy{cursor:pointer;border:1px dashed var(--tint-line)}
+code.ux-cli-copy:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 跨章節引用連結 */
+a.ux-ref{color:var(--accent-dark);text-decoration:underline;text-decoration-style:dashed;text-underline-offset:3px}
+a.ux-ref:hover{color:var(--accent)}
+a.ux-ref-ext::after{content:"→";font-size:.78em;margin-left:2px;display:inline-block}
+
+/* 常見問題全部展開列 */
+.ux-faq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* 頁尾完成切換列 */
+.ux-finish-bar{max-width:var(--w);margin:0 auto 14px;padding:0 clamp(16px,4vw,48px);display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ux-finish-btn{background:var(--card);border:1px solid var(--line-strong);border-radius:4px;padding:9px 18px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer;min-height:44px}
+.ux-finish-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+.ux-finish-btn.is-on{background:var(--tint);border-color:var(--accent);color:var(--accent-dark);font-weight:700}
+
+/* 目錄與首頁進度標籤、篩選與速查 */
+.ux-toc-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.5}
+.ux-badge-done,.ux-badge-wip{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.75rem;font-weight:700;line-height:1.4;white-space:nowrap}
+.ux-badge-done{background:var(--tint);border:1px solid var(--accent);color:var(--accent-dark)}
+.ux-badge-wip{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
+.ux-mini-done{display:inline-block;margin-left:5px;color:var(--accent-dark);font-weight:700;font-size:.82rem}
+
+.ux-home-bar{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:20px 0 0}
+.ux-home-bar-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-home-bar-title{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--ink)}
+.ux-home-bar-stat{font-size:.88rem;color:var(--accent-dark);font-weight:700;font-variant-numeric:tabular-nums}
+.ux-filter-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 12px}
+.ux-filter-input{flex:1 1 240px;min-height:42px;padding:8px 12px;border:1px solid var(--line-strong);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.9rem}
+.ux-filter-input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ux-filter-count{font-size:.82rem;color:var(--muted)}
+.ux-hidden{display:none !important}
+.ux-appendix-banner{margin-top:16px;padding:14px 18px;border-radius:8px;border:1px solid var(--ux-line);border-left:4px solid var(--ux-line);background:var(--ux-bg);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.ux-appendix-banner p{margin:0;font-size:.9rem;color:var(--ink)}
+.ux-appendix-pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 18px}
+.ux-appendix-pill{display:inline-flex;align-items:center;padding:5px 11px;min-height:32px;border-radius:99px;border:1px solid var(--line-strong);background:var(--card);color:var(--ink);font-size:.8rem;text-decoration:none}
+.ux-appendix-pill:hover{border-color:var(--accent);color:var(--accent-dark)}
+
+/* 全課程章節切換抽屜 */
+.ux-drawer-backdrop{position:fixed;inset:0;z-index:8000;background:var(--overlay-bg);display:flex;justify-content:flex-end}
+.ux-drawer-backdrop[hidden]{display:none}
+.ux-drawer{width:min(400px,92vw);height:100%;background:var(--card);border-left:1px solid var(--line);display:flex;flex-direction:column}
+.ux-drawer-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ux-drawer-title{font-family:var(--serif);font-size:1.05rem;font-weight:700;color:var(--ink)}
+.ux-drawer-body{flex:1;overflow-y:auto;padding:12px 16px 24px}
+.ux-drawer-ch{margin-bottom:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 12px}
+.ux-drawer-ch summary{font-size:.88rem;padding:2px 0}
+.ux-drawer-ch[open] summary{margin-bottom:6px;padding-bottom:6px}
+.ux-drawer-lessons{list-style:none;margin:0;padding:0}
+.ux-drawer-lessons li{margin:2px 0}
+.ux-drawer-lessons a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:4px;text-decoration:none;color:var(--ink);font-size:.84rem;line-height:1.45}
+.ux-drawer-lessons a:hover{background:var(--card);color:var(--accent-dark)}
+.ux-drawer-lessons a.is-current{background:var(--tint);color:var(--accent-dark);font-weight:700}
+
+/* 進度匯出／匯入彈窗 */
+.ux-modal-backdrop{position:fixed;inset:0;z-index:8500;background:var(--overlay-bg);display:flex;align-items:center;justify-content:center;padding:16px}
+.ux-modal-backdrop[hidden]{display:none}
+.ux-modal{width:min(460px,100%);background:var(--card);border:1px solid var(--line-strong);border-radius:8px;padding:20px 22px}
+.ux-modal h3{margin:0 0 8px;font-family:var(--serif);font-size:1.1rem}
+.ux-modal p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+.ux-modal textarea{width:100%;min-height:92px;padding:10px;border:1px solid var(--line-strong);border-radius:4px;background:var(--bg);color:var(--ink);font-family:var(--mono);font-size:.8rem;resize:vertical}
+.ux-modal-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* 浮動返回原步驟膠囊 & 複製提示 Toast */
+.ux-return-pill{position:fixed;right:20px;bottom:20px;z-index:60;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent-dark);border-radius:99px;padding:9px 16px;min-height:40px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ux-return-pill:hover{background:var(--accent-dark)}
+.ux-return-pill[hidden]{display:none}
+.ux-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9500;background:var(--ink);color:var(--card);border-radius:6px;padding:9px 16px;font-size:.85rem;font-weight:500;pointer-events:none;opacity:0;transition:opacity .15s ease-out}
+.ux-toast.is-show{opacity:1}
+
+@media (max-width:720px){
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{padding:18px 16px 8px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{width:28px;height:28px;font-size:.88rem;margin-right:10px}
+  main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{font-size:1.05rem;min-height:28px;flex-wrap:wrap}
+  main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{padding:16px 18px}
+  .footer{display:block;padding:22px 20px}
+  .footer small{display:block;margin:6px 0 0}
+  h1{font-size:1.7rem;max-width:none}
+  h2{font-size:1.3rem}
+  .step{padding:18px 16px 8px}
+  .step h3{font-size:1.05rem;gap:10px;flex-wrap:wrap}
+  .step .num{width:28px;height:28px;font-size:.88rem}
+  .box{padding:16px 18px}
+  .toc a{grid-template-columns:64px 1fr;padding:12px 4px}
+  .home .hero{padding:40px 0 34px}
+  .home .hero h1{font-size:1.95rem}
+  .home .section{padding:40px 0}
+  .start-panel{padding:22px 18px}
+  .unit-parts{columns:1}
+  .overview-table,.overview-table thead,.overview-table tbody,.overview-table tr,.overview-table th,.overview-table td{display:block}
+  .overview-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .overview-table tr{border-top:1px solid var(--line);padding:12px 0}
+  .overview-table td{border:0;padding:3px 12px;width:auto !important}
+  .overview-table tr:has(.phase-heading){border-top:0;padding:0}
+  .overview-table .phase-heading{border-top:2px solid var(--accent)}
+  .ux-jump-list{grid-template-columns:1fr}
+  .ux-top-tools{margin-left:0;width:100%}
+  .ux-return-pill{right:14px;bottom:14px}
+}
+@media (pointer:coarse){
+  .ux-step-done,.ux-step-fold,.ux-concept-toggle,.ux-copy-btn,.ux-tool-btn,.ux-jump-toggle,.ux-ctrl-btn,.ux-side-toggle,button.tag.ux-tag-btn{min-height:44px;padding-left:14px;padding-right:14px}
+  .ux-copy-inline{min-height:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+@media print{
+  .topbar,.nav,.footer,.skip-link,.ux-meta-bar,.ux-pop-wrap,.ux-step-head-actions,.ux-step-foot,.ux-copy-btn,.ux-finish-bar,.ux-break,.ux-side-rail,.ux-return-pill,.ux-toast,.ux-lightbox,.ux-drawer-backdrop,.ux-modal-backdrop,.ux-zoom-hint,.ux-home-bar,.ux-filter-row,.ux-appendix-pills{display:none !important}
+  body{background:#fff;color:#000}
+  .ux-concept-body[hidden]{display:block !important}.ux-concept-toggle,.ux-concept-note{display:none !important}main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collapsed>:not(h3),.step.ux-collapsed>:not(h3){display:block !important}
+}
+
+figure[data-kind="示意"],figure[data-kind="互動"]{--c-bg:#f7fafc;--c-surface:#eef3f9;--c-card:#fcfdfe;--c-border:#dee7ef;--c-border-soft:#e8eef4;--c-text:#344552;--c-muted:#586c80;--c-faint:#5d7083;--c-main:#245e8c;--radius:4px;--radius-sm:3px;--content-w:780px}
+figure[data-kind="示意"] *,figure[data-kind="互動"] *,figure[data-kind="示意"] *::before,figure[data-kind="互動"] *::before,figure[data-kind="示意"] *::after,figure[data-kind="互動"] *::after{box-sizing:border-box;margin:0;padding:0}
+figure[data-kind="示意"],figure[data-kind="互動"]{font-family:'Noto Sans TC',sans-serif;color:var(--c-text);line-height:1.8}
+figure[data-kind="示意"] a:focus-visible,figure[data-kind="互動"] a:focus-visible,figure[data-kind="示意"] button:focus-visible,figure[data-kind="互動"] button:focus-visible,figure[data-kind="示意"] input:focus-visible,figure[data-kind="互動"] input:focus-visible,figure[data-kind="示意"] [tabindex]:focus-visible,figure[data-kind="互動"] [tabindex]:focus-visible{outline:2px solid var(--c-text);outline-offset:2px;border-radius:4px}
+figure[data-kind="示意"] .progress-strip,figure[data-kind="互動"] .progress-strip{height:2px;background:transparent;position:sticky;top:56px;z-index:49}
+figure[data-kind="示意"] .outcomes,figure[data-kind="互動"] .outcomes{display:flex;flex-direction:column;gap:10px;padding:4px 0 4px 24px;border-left:1px solid var(--c-text);margin-top:28px}
+figure[data-kind="示意"] .outcomes-label,figure[data-kind="互動"] .outcomes-label{font-size:.72rem;color:var(--c-text);letter-spacing:.15em;font-weight:500;margin-bottom:4px}
+figure[data-kind="示意"] .outcome-item,figure[data-kind="互動"] .outcome-item{font-size:.88rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] em,figure[data-kind="互動"] em{font-style:normal;color:var(--c-text)}
+figure[data-kind="示意"] .practice-grid,figure[data-kind="互動"] .practice-grid{display:flex;flex-direction:column;gap:16px;margin:20px 0}
+figure[data-kind="示意"] .practice-item,figure[data-kind="互動"] .practice-item{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px 20px}
+figure[data-kind="示意"] .practice-item-header,figure[data-kind="互動"] .practice-item-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+figure[data-kind="示意"] .practice-order,figure[data-kind="互動"] .practice-order{width:24px;height:24px;border-radius:50%;background:var(--c-surface);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--c-text);flex-shrink:0}
+figure[data-kind="示意"] .practice-task,figure[data-kind="互動"] .practice-task{font-size:.9rem;font-weight:500;color:var(--c-text)}
+figure[data-kind="示意"] .practice-desc,figure[data-kind="互動"] .practice-desc{font-size:.85rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .practice-time,figure[data-kind="互動"] .practice-time{font-size:.72rem;color:var(--c-main);font-weight:500;letter-spacing:.04em;margin-top:6px}
+figure[data-kind="示意"] .subscene-header,figure[data-kind="互動"] .subscene-header{background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:0 0 28px;display:flex;align-items:flex-start;gap:20px}
+figure[data-kind="示意"] .subscene-badge,figure[data-kind="互動"] .subscene-badge{flex-shrink:0;font-family:'Shippori Mincho',serif;font-size:.72rem;font-weight:700;color:var(--c-main);border:1px solid rgba(36,94,140,.3);padding:3px 12px;border-radius:99px;white-space:nowrap;letter-spacing:.08em;margin-top:2px}
+figure[data-kind="示意"] .subscene-info,figure[data-kind="互動"] .subscene-info{flex:1}
+figure[data-kind="示意"] .subscene-title,figure[data-kind="互動"] .subscene-title{font-family:'Shippori Mincho',serif;font-size:1.15rem;font-weight:700;color:var(--c-text);margin-bottom:4px}
+figure[data-kind="示意"] .subscene-meta,figure[data-kind="互動"] .subscene-meta{font-size:.82rem;color:var(--c-muted);line-height:1.7}
+figure[data-kind="示意"] small,figure[data-kind="互動"] small{display:block;font-size:.7rem;color:var(--c-faint);margin-top:2px;font-weight:400}
+figure[data-kind="示意"] .csv-preview,figure[data-kind="互動"] .csv-preview{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:20px 0}
+figure[data-kind="示意"] .csv-preview-header,figure[data-kind="互動"] .csv-preview-header{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border)}
+figure[data-kind="示意"] .csv-preview-label,figure[data-kind="互動"] .csv-preview-label{font-size:.72rem;font-weight:500;color:var(--c-text);letter-spacing:.1em}
+figure[data-kind="示意"] .csv-preview-meta,figure[data-kind="互動"] .csv-preview-meta{font-size:.72rem;color:var(--c-muted)}
+figure[data-kind="示意"] .csv-table,figure[data-kind="互動"] .csv-table{width:100%;border-collapse:collapse;font-size:.78rem}
+figure[data-kind="示意"] .csv-table th,figure[data-kind="互動"] .csv-table th{padding:8px 10px;font-weight:500;color:var(--c-text);background:var(--c-surface);border:1px solid var(--c-border);text-align:left;white-space:nowrap}
+figure[data-kind="示意"] .csv-table td,figure[data-kind="互動"] .csv-table td{padding:7px 10px;color:var(--c-text);border:1px solid var(--c-border-soft);line-height:1.5}
+figure[data-kind="示意"] .csv-table tr:nth-child(even) td,figure[data-kind="互動"] .csv-table tr:nth-child(even) td{background:var(--c-surface)}
+figure[data-kind="示意"] .csv-scroll,figure[data-kind="互動"] .csv-scroll{overflow-x:auto}
+figure[data-kind="示意"] .csv-more,figure[data-kind="互動"] .csv-more{padding:8px 16px;font-size:.75rem;color:var(--c-muted);text-align:center;border-top:1px solid var(--c-border-soft);background:var(--c-surface)}
+figure[data-kind="示意"] .prompts-grid,figure[data-kind="互動"] .prompts-grid{display:flex;flex-direction:column;gap:16px;margin:20px 0}
+figure[data-kind="示意"] .prompt-card,figure[data-kind="互動"] .prompt-card{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden}
+figure[data-kind="示意"] .prompt-card-head,figure[data-kind="互動"] .prompt-card-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--c-surface);border-bottom:1px solid var(--c-border-soft)}
+figure[data-kind="示意"] .prompt-id,figure[data-kind="互動"] .prompt-id{font-family:'Shippori Mincho',serif;font-size:.72rem;font-weight:700;color:var(--c-main);letter-spacing:.08em;white-space:nowrap}
+figure[data-kind="示意"] .prompt-purpose,figure[data-kind="互動"] .prompt-purpose{font-size:.82rem;color:var(--c-text);flex:1;line-height:1.5}
+figure[data-kind="示意"] .prompt-tag,figure[data-kind="互動"] .prompt-tag{font-size:.68rem;color:var(--c-muted);border:1px solid var(--c-border);padding:2px 8px;border-radius:99px;white-space:nowrap}
+figure[data-kind="示意"] .prompt-body,figure[data-kind="互動"] .prompt-body{padding:14px 16px}
+figure[data-kind="示意"] .prompt-code,figure[data-kind="互動"] .prompt-code{background:var(--c-bg);border:1px solid var(--c-border-soft);border-radius:var(--radius-sm);padding:12px 14px;font-family:'Noto Sans TC',monospace;font-size:.78rem;color:var(--c-text);line-height:1.75;white-space:pre-wrap;word-break:break-all;margin-bottom:10px;position:relative;padding-right:72px;}
+figure[data-kind="示意"] .prompt-note,figure[data-kind="互動"] .prompt-note{font-size:.82rem;color:var(--c-muted);line-height:1.8}
+figure[data-kind="示意"] .prompt-note strong,figure[data-kind="互動"] .prompt-note strong{color:var(--c-text)}
+figure[data-kind="示意"] .slide-asset,figure[data-kind="互動"] .slide-asset{background:var(--c-card);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px 24px;margin:20px 0}
+figure[data-kind="示意"] .slide-asset-label,figure[data-kind="互動"] .slide-asset-label{font-size:.72rem;color:var(--c-main);letter-spacing:.12em;font-weight:500;margin-bottom:12px;border-left:2px solid var(--c-main);padding-left:10px}
+figure[data-kind="示意"] .slide-asset-body,figure[data-kind="互動"] .slide-asset-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
+figure[data-kind="示意"] .slide-asset-body ul,figure[data-kind="互動"] .slide-asset-body ul{padding-left:18px;margin-top:8px}
+figure[data-kind="示意"] .slide-asset-body li,figure[data-kind="互動"] .slide-asset-body li{margin-bottom:6px}
+figure[data-kind="示意"] .teaching-point,figure[data-kind="互動"] .teaching-point{background:var(--c-surface);border:1px solid var(--c-border);border-left:3px solid var(--c-text);border-radius:var(--radius);padding:16px 20px;margin:20px 0}
+figure[data-kind="示意"] .teaching-point-label,figure[data-kind="互動"] .teaching-point-label{font-size:.7rem;font-weight:700;color:var(--c-text);letter-spacing:.15em;margin-bottom:8px}
+figure[data-kind="示意"] .teaching-point-body,figure[data-kind="互動"] .teaching-point-body{font-size:.88rem;color:var(--c-text);line-height:1.85}
+figure[data-kind="示意"] .timeline-bar,figure[data-kind="互動"] .timeline-bar{display:flex;gap:0;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;margin:24px 0}
+figure[data-kind="示意"] .tl-block,figure[data-kind="互動"] .tl-block{flex:1;padding:14px 16px;text-align:center;border-right:1px solid var(--c-border-soft)}
+figure[data-kind="示意"] .tl-block:last-child,figure[data-kind="互動"] .tl-block:last-child{border-right:0}
+figure[data-kind="示意"] .tl-label,figure[data-kind="互動"] .tl-label{font-size:.72rem;color:var(--c-main);font-weight:500;letter-spacing:.08em;margin-bottom:4px}
+figure[data-kind="示意"] .tl-title,figure[data-kind="互動"] .tl-title{font-size:.82rem;color:var(--c-text);font-weight:500;line-height:1.5}
+figure[data-kind="示意"] .tl-min,figure[data-kind="互動"] .tl-min{font-size:.7rem;color:var(--c-muted)}
+@media(prefers-reduced-motion:reduce){figure[data-kind="示意"] *,figure[data-kind="互動"] *{animation:none!important}}
+@media(max-width:600px){figure[data-kind="示意"] .timeline-bar,figure[data-kind="互動"] .timeline-bar{flex-direction:column}}
+@media(max-width:600px){figure[data-kind="示意"] .tl-block,figure[data-kind="互動"] .tl-block{border-right:0;border-bottom:1px solid var(--c-border-soft)}}
+@media(max-width:600px){figure[data-kind="示意"] .tl-block:last-child,figure[data-kind="互動"] .tl-block:last-child{border-bottom:0}}
+@media(max-width:600px){figure[data-kind="示意"] .subscene-header,figure[data-kind="互動"] .subscene-header{flex-direction:column;gap:10px}}</style>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('office-ai-cases_prefs_v1')||'{}'),r=document.documentElement;if(p.theme&&p.theme!=='light')r.setAttribute('data-theme',p.theme);if(p.font&&p.font!=='md')r.setAttribute('data-font',p.font);if(p.os&&p.os!=='all')r.setAttribute('data-os',p.os)}catch(e){}})()</script>
 </head>
 <body>
 <style id="_gs">
@@ -183,142 +632,70 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 </div>
 <script>
 (function(){const K='officeaicases_auth',H='14e9352ec44aabbaa6783a0769f726169b730c443f0ea2b1324672b0fc4bfdf8';if(localStorage.getItem(K)==='1')sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){var g=document.getElementById('_gate');if(g)g.style.display='none';return}async function _gc(){var v=document.getElementById('_gate-input').value,buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)),hex=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');if(hex===H){sessionStorage.setItem(K,'1');document.getElementById('_gate').style.display='none'}else{document.getElementById('_gate-err').textContent='密碼錯誤，請再試一次'}}window._gc=_gc;document.getElementById('_gate-input').addEventListener('keydown',function(e){if(e.key==='Enter')_gc()})})()</script>
-
 <a href="#main" class="skip-link">跳至主要內容</a>
-
-<header class="topbar">
-  <a href="https://skypai0326.github.io/courses/index.html" class="logo">弄一下工作室</a>
-  <div class="topbar-divider"></div>
-  <span class="topbar-sub">辦公室 AI 工具案例應用</span>
-  <div class="spacer"></div>
-  <span class="topbar-tag">CH 1-2</span>
-</header>
-<div class="progress-strip" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="prog"></div></div>
-
-<main id="main">
-
-<div class="page-hero">
-  <a href="index.html" class="back-link"><span aria-hidden="true">←</span> 返回課程總覽</a>
-  <div class="hero-eyebrow">(02)</div>
-  <h1 class="lesson-title">業務+財務雙合：行程 + 業績 + 費用</h1>
-  <p class="lesson-tagline">Block 2 · 75 min · 3 子場景 · 21 prompts<br>小李（業務副理兼財務代理）一個早上要做三件事：排下週行程、跑業績報表、審費用單。這次全部用 AI 跑，帶走 3 張投影片素材。</p>
-  <div class="outcomes">
-    <div class="outcomes-label">學習成果</div>
-    <div class="outcome-item">能用 7 套 prompts 把 30 筆拜訪記錄排成含優先級的行程表，並生成開場白素材</div>
-    <div class="outcome-item">能讓 AI 分析 50 筆業績、發現月度異常（含 4 月斷崖），並輸出可交主管的摘要</div>
-    <div class="outcome-item">能讓 AI 掃描 200 筆費用找出 7 個異常埋點，並驗證 AI 的計算規則是否可信</div>
-  </div>
+<header class="topbar"><a class="logo" href="https://skypai0326.github.io/courses/index.html">弄一下工作室</a><a class="sub" href="index.html">辦公室 AI 工具案例應用</a><span class="tag">第一章 · 1-2</span></header>
+<main data-正文="" id="main"><p data-kind="眉標">(02)</p><h1>業務+財務雙合：行程 + 業績 + 費用</h1><p data-kind="導言">Block 2 · 75 min · 3 子場景 · 21 prompts<br/>小李（業務副理兼財務代理）一個早上要做三件事：排下週行程、跑業績報表、審費用單。這次全部用 AI 跑，帶走 3 張投影片素材。</p><figure data-kind="示意"><div class="outcomes">
+<div class="outcomes-label">學習成果</div>
+<div class="outcome-item">能用 7 套 prompts 把 30 筆拜訪記錄排成含優先級的行程表，並生成開場白素材</div>
+<div class="outcome-item">能讓 AI 分析 50 筆業績、發現月度異常（含 4 月斷崖），並輸出可交主管的摘要</div>
+<div class="outcome-item">能讓 AI 掃描 200 筆費用找出 7 個異常埋點，並驗證 AI 的計算規則是否可信</div>
+</div></figure><p data-kind="眉標">(01) 課程導覽 · 5 min</p><h2>今天 75 分鐘要做什麼</h2><p data-kind="導言">場景設定</p><p data-kind="導言">小李是中部某傳產的業務副理，同時兼任財務代理。週一早上 9 點，他有三份東西要在中午前交出去：下週拜訪行程、2-4 月業績報告、4 月費用異常清單。以前要花半天，今天試著用 AI 在 75 分鐘內跑完。</p><figure data-kind="示意"><div class="timeline-bar">
+<div class="tl-block">
+<div class="tl-label">子場景 A</div>
+<div class="tl-title">行程規劃</div>
+<div class="tl-min">25 min</div>
 </div>
-
-<!-- 課程時間軸 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(01) 課程導覽 · 5 min</div>
-  <h2 class="section-heading">今天 75 分鐘要做什麼</h2>
-  <div class="intro-band">
-    <div class="intro-label">場景設定</div>
-    <div class="intro-text">小李是中部某傳產的業務副理，同時兼任財務代理。週一早上 9 點，他有三份東西要在中午前交出去：下週拜訪行程、2-4 月業績報告、4 月費用異常清單。以前要花半天，今天試著用 AI 在 75 分鐘內跑完。</div>
-  </div>
-  <div class="timeline-bar">
-    <div class="tl-block">
-      <div class="tl-label">子場景 A</div>
-      <div class="tl-title">行程規劃</div>
-      <div class="tl-min">25 min</div>
-    </div>
-    <div class="tl-block">
-      <div class="tl-label">子場景 B</div>
-      <div class="tl-title">業績分析</div>
-      <div class="tl-min">25 min</div>
-    </div>
-    <div class="tl-block">
-      <div class="tl-label">子場景 C</div>
-      <div class="tl-title">費用異常偵測</div>
-      <div class="tl-min">25 min</div>
-    </div>
-  </div>
-  <p class="body-text">每個子場景都有 5 段微結構（場景 5 min → 示範 5 min → 拆解 5 min → 上機 8 min → 驗證 2 min），7 套 prompts，以及 1 張投影片素材留給 CH2-2 用。</p>
-  <p class="body-text"><strong>帶走清單</strong>：visit-30.csv + sales-50.csv + expense-200.csv + 21 套 prompts + 3 張投影片素材 + 3 張結果驗證卡。</p>
-</section>
-
-<hr class="section-rule">
-
-<!-- 子場景 A：行程規劃 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(02) 子場景 A · 25 min</div>
-  <h2 class="section-heading">子場景 A：拜訪行程規劃</h2>
-
-  <div class="subscene-header">
-    <span class="subscene-badge">子場景 A</span>
-    <div class="subscene-info">
-      <div class="subscene-title">把 30 筆拜訪記錄排成下週最佳行程</div>
-      <div class="subscene-meta" style="margin-top:4px;font-size:.8rem;color:var(--c-muted)">教學設計說明：本案例以「地區」取代精確地址，降低操作複雜度；prompts 已內建 3 種排序規則，學員不需自行定義排序邏輯。</div>
-      <div class="subscene-meta">素材：<a href="assets/datasets/visit-30.csv" download target="_blank" rel="noopener" style="color:var(--c-main);font-weight:500">visit-30.csv ↓下載</a>（30 筆）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
-    </div>
-  </div>
-
-  <div class="micro-steps">
-    <div class="micro-step">
-      <div class="ms-label">場景設定<small>5 min</small></div>
-      <div class="ms-content">小李手上有 30 筆本週待拜訪記錄，欄位包含日期、地區、客戶狀態（跟進中 / 已成交 / 流失 / 潛在）和預估成交金額。任務：排出下週（05-18 至 05-22）最划算的行程——減少跨區移動、優先處理高機會客戶。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">示範操作<small>5 min</small></div>
-      <div class="ms-content">在任一主流 AI 工具跑 P1-2A-1（基礎版），觀察 AI 如何從 CSV 欄位中讀取日期和地區。接著換 P1-2A-2（進階版），對比輸出差異——加了角色設定和驗證要求後，結果有什麼不同？</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">Prompt 拆解<small>5 min</small></div>
-      <div class="ms-content">P1-2A-2 的 5 大骨架對照：角色（「有 10 年經驗的行程優化顧問」）→ 資料（30 筆 CSV）→ 任務（3 個排序規則）→ 輸出（表格格式）→ 驗證（共排 X 筆、跨區 X 次）。重點：「不要捏造新行程」這條防幻覺指令放在哪裡、為什麼放在任務段末尾。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">學員上機<small>8 min</small></div>
-      <div class="ms-content">跑 P1-2A-1 → P1-2A-2，觀察差異。有餘力的學員試跑 P1-2A-3 三種排序策略（依跟進中 / 依金額 / 依地區），直接看 prompt 語句如何改變行程輸出。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">結果驗證<small>2 min</small></div>
-      <div class="ms-content">對照驗證卡確認 AI 輸出可信後，跑 P1-2A-7 產出投影片素材，留給 CH2-2 組裝用。</div>
-    </div>
-  </div>
-
-  <!-- CSV 預覽 -->
-  <p class="body-text">以下為 visit-30.csv 前 10 筆預覽（完整 30 筆請從素材包取用）：</p>
-  <div class="csv-preview">
-    <div class="csv-preview-header">
-      <span class="csv-preview-label">VISIT-30.CSV</span>
-      <span class="csv-preview-meta">前 10 筆 / 共 30 筆 · 欄位 10 個</span>
-    </div>
-    <div class="csv-scroll">
-      <table class="csv-table">
-        <thead>
-          <tr><th>編號</th><th>日期</th><th>客戶</th><th>地區</th><th>聯絡人</th><th>職稱</th><th>拜訪目的</th><th>狀態</th><th>下次行動</th><th>預估金額(萬)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>V001</td><td>05-20</td><td>中華光電</td><td>新竹</td><td>許廠長</td><td>專員</td><td>售後服務</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
-          <tr><td>V002</td><td>05-23</td><td>日昇電器</td><td>桃園</td><td>劉處長</td><td>採購經理</td><td>長期合作洽談</td><td>已成交</td><td>簽約後關係維護</td><td>30</td></tr>
-          <tr><td>V003</td><td>05-18</td><td>安和五金</td><td>新北</td><td>蔡總監</td><td>採購經理</td><td>售後服務</td><td>跟進中</td><td>二次拜訪報價</td><td>120</td></tr>
-          <tr><td>V004</td><td>05-19</td><td>聯興食品</td><td>台中</td><td>蔡總監</td><td>專員</td><td>demo</td><td>已成交</td><td>簽約後關係維護</td><td>180</td></tr>
-          <tr><td>V005</td><td>05-25</td><td>一鳴電子</td><td>彰化</td><td>楊副總</td><td>總經理</td><td>demo</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
-          <tr><td>V006</td><td>05-20</td><td>美達工業</td><td>新北</td><td>楊副總</td><td>技術主管</td><td>客戶投訴處理</td><td>跟進中</td><td>確認規格</td><td>15</td></tr>
-          <tr><td>V007</td><td>05-26</td><td>聯興食品</td><td>新北</td><td>楊副總</td><td>副總</td><td>規格確認</td><td>跟進中</td><td>二次拜訪報價</td><td>350</td></tr>
-          <tr><td>V008</td><td>05-24</td><td>寶聯實業</td><td>台中</td><td>王經理</td><td>總經理</td><td>報價討論</td><td>重新接觸</td><td>了解現況+重新建立關係</td><td>180</td></tr>
-          <tr><td>V009</td><td>05-22</td><td>永泰企業</td><td>台北</td><td>蔡總監</td><td>廠長</td><td>報價討論</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
-          <tr><td>V010</td><td>05-19</td><td>寶聯實業</td><td>彰化</td><td>王經理</td><td>財務主管</td><td>新產品介紹</td><td>重新接觸</td><td>了解現況+重新建立關係</td><td>350</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="csv-more">…還有 20 筆（V011–V030），完整資料在素材包 <a href="assets/datasets/visit-30.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">visit-30.csv ↓下載</a></div>
-  </div>
-
-  <!-- 7 套 prompts A -->
-  <p class="body-text" style="margin-top:28px">7 套 prompts（P1-2A-1 至 P1-2A-7）：</p>
-  <div class="prompts-grid">
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-1</span>
-        <span class="prompt-purpose">基礎版行程規劃</span>
-        <span class="prompt-tag">入門</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa1">以下是我的拜訪記錄，共 30 筆：
+<div class="tl-block">
+<div class="tl-label">子場景 B</div>
+<div class="tl-title">業績分析</div>
+<div class="tl-min">25 min</div>
+</div>
+<div class="tl-block">
+<div class="tl-label">子場景 C</div>
+<div class="tl-title">費用異常偵測</div>
+<div class="tl-min">25 min</div>
+</div>
+</div></figure><p>每個子場景都有 5 段微結構（場景 5 min → 示範 5 min → 拆解 5 min → 上機 8 min → 驗證 2 min），7 套 prompts，以及 1 張投影片素材留給 CH2-2 用。</p><p><strong>帶走清單</strong>：visit-30.csv + sales-50.csv + expense-200.csv + 21 套 prompts + 3 張投影片素材 + 3 張結果驗證卡。</p><p data-kind="眉標">(02) 子場景 A · 25 min</p><h2>子場景 A：拜訪行程規劃</h2><figure data-kind="示意"><div class="subscene-header">
+<span class="subscene-badge">子場景 A</span>
+<div class="subscene-info">
+<div class="subscene-title">把 30 筆拜訪記錄排成下週最佳行程</div>
+<div class="subscene-meta" style="margin-top:4px;font-size:.8rem;color:var(--c-muted)">教學設計說明：本案例以「地區」取代精確地址，降低操作複雜度；prompts 已內建 3 種排序規則，學員不需自行定義排序邏輯。</div>
+<div class="subscene-meta">素材：<a download="" href="assets/datasets/visit-30.csv" rel="noopener" style="color:var(--c-main);font-weight:500" target="_blank">visit-30.csv ↓下載</a>（30 筆）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
+</div>
+</div></figure><section data-kind="步驟" data-label="1"><h3>場景設定5 min</h3><p>小李手上有 30 筆本週待拜訪記錄，欄位包含日期、地區、客戶狀態（跟進中 / 已成交 / 流失 / 潛在）和預估成交金額。任務：排出下週（05-18 至 05-22）最划算的行程——減少跨區移動、優先處理高機會客戶。</p></section><section data-kind="步驟" data-label="2"><h3>示範操作5 min</h3><p>在任一主流 AI 工具跑 P1-2A-1（基礎版），觀察 AI 如何從 CSV 欄位中讀取日期和地區。接著換 P1-2A-2（進階版），對比輸出差異——加了角色設定和驗證要求後，結果有什麼不同？</p></section><section data-kind="步驟" data-label="3"><h3>Prompt 拆解5 min</h3><p>P1-2A-2 的 5 大骨架對照：角色（「有 10 年經驗的行程優化顧問」）→ 資料（30 筆 CSV）→ 任務（3 個排序規則）→ 輸出（表格格式）→ 驗證（共排 X 筆、跨區 X 次）。重點：「不要捏造新行程」這條防幻覺指令放在哪裡、為什麼放在任務段末尾。</p></section><section data-kind="步驟" data-label="4"><h3>學員上機8 min</h3><p>跑 P1-2A-1 → P1-2A-2，觀察差異。有餘力的學員試跑 P1-2A-3 三種排序策略（依跟進中 / 依金額 / 依地區），直接看 prompt 語句如何改變行程輸出。</p></section><section data-kind="步驟" data-label="5"><h3>結果驗證2 min</h3><p>對照驗證卡確認 AI 輸出可信後，跑 P1-2A-7 產出投影片素材，留給 CH2-2 組裝用。</p></section><p>以下為 visit-30.csv 前 10 筆預覽（完整 30 筆請從素材包取用）：</p><figure data-kind="示意"><div class="csv-preview">
+<div class="csv-preview-header">
+<span class="csv-preview-label">VISIT-30.CSV</span>
+<span class="csv-preview-meta">前 10 筆 / 共 30 筆 · 欄位 10 個</span>
+</div>
+<div class="csv-scroll">
+<table class="csv-table">
+<thead>
+<tr><th>編號</th><th>日期</th><th>客戶</th><th>地區</th><th>聯絡人</th><th>職稱</th><th>拜訪目的</th><th>狀態</th><th>下次行動</th><th>預估金額(萬)</th></tr>
+</thead>
+<tbody>
+<tr><td>V001</td><td>05-20</td><td>中華光電</td><td>新竹</td><td>許廠長</td><td>專員</td><td>售後服務</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
+<tr><td>V002</td><td>05-23</td><td>日昇電器</td><td>桃園</td><td>劉處長</td><td>採購經理</td><td>長期合作洽談</td><td>已成交</td><td>簽約後關係維護</td><td>30</td></tr>
+<tr><td>V003</td><td>05-18</td><td>安和五金</td><td>新北</td><td>蔡總監</td><td>採購經理</td><td>售後服務</td><td>跟進中</td><td>二次拜訪報價</td><td>120</td></tr>
+<tr><td>V004</td><td>05-19</td><td>聯興食品</td><td>台中</td><td>蔡總監</td><td>專員</td><td>demo</td><td>已成交</td><td>簽約後關係維護</td><td>180</td></tr>
+<tr><td>V005</td><td>05-25</td><td>一鳴電子</td><td>彰化</td><td>楊副總</td><td>總經理</td><td>demo</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
+<tr><td>V006</td><td>05-20</td><td>美達工業</td><td>新北</td><td>楊副總</td><td>技術主管</td><td>客戶投訴處理</td><td>跟進中</td><td>確認規格</td><td>15</td></tr>
+<tr><td>V007</td><td>05-26</td><td>聯興食品</td><td>新北</td><td>楊副總</td><td>副總</td><td>規格確認</td><td>跟進中</td><td>二次拜訪報價</td><td>350</td></tr>
+<tr><td>V008</td><td>05-24</td><td>寶聯實業</td><td>台中</td><td>王經理</td><td>總經理</td><td>報價討論</td><td>重新接觸</td><td>了解現況+重新建立關係</td><td>180</td></tr>
+<tr><td>V009</td><td>05-22</td><td>永泰企業</td><td>台北</td><td>蔡總監</td><td>廠長</td><td>報價討論</td><td>流失</td><td>了解流失原因</td><td>—</td></tr>
+<tr><td>V010</td><td>05-19</td><td>寶聯實業</td><td>彰化</td><td>王經理</td><td>財務主管</td><td>新產品介紹</td><td>重新接觸</td><td>了解現況+重新建立關係</td><td>350</td></tr>
+</tbody>
+</table>
+</div>
+<div class="csv-more">…還有 20 筆（V011–V030），完整資料在素材包 <a download="" href="assets/datasets/visit-30.csv" rel="noopener" style="color:var(--c-main)" target="_blank">visit-30.csv ↓下載</a></div>
+</div></figure><p>7 套 prompts（P1-2A-1 至 P1-2A-7）：</p><figure data-kind="示意"><div class="prompts-grid">
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-1</span>
+<span class="prompt-purpose">基礎版行程規劃</span>
+<span class="prompt-tag">入門</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa1">以下是我的拜訪記錄，共 30 筆：
 
 [上傳 visit-30.csv，或貼上全文]
 
@@ -328,19 +705,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 週二：...
 （以此類推）
 
-注意：只排已在日期欄顯示為本週的拜訪，不要捏造新行程。<button class="prompt-copy-btn" onclick="copyPrompt('pa1',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「不要捏造新行程」是關鍵防幻覺指令，讓 AI 只做排程整理而非自行新增拜訪。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-2</span>
-        <span class="prompt-purpose">進階版：路線優化 + 優先級（5 骨架）</span>
-        <span class="prompt-tag">完整版</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa2">【角色】你是一位有 10 年經驗的業務行程優化顧問，熟悉台灣北中南地理分布。
+注意：只排已在日期欄顯示為本週的拜訪，不要捏造新行程。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「不要捏造新行程」是關鍵防幻覺指令，讓 AI 只做排程整理而非自行新增拜訪。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-2</span>
+<span class="prompt-purpose">進階版：路線優化 + 優先級（5 骨架）</span>
+<span class="prompt-tag">完整版</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa2">【角色】你是一位有 10 年經驗的業務行程優化顧問，熟悉台灣北中南地理分布。
 
 【資料】以下是業務小李的 30 筆拜訪記錄（CSV 格式）：
 
@@ -353,19 +729,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 【輸出格式】表格（欄位：日期 / 客戶 / 地區 / 優先級 / 拜訪目的 / 注意事項），每天不超過 3 筆
 
-【驗證要求】請在表格後說明：本週共排入 X 筆拜訪，其中「跟進中」X 筆，跨區移動次數：X 次<button class="prompt-copy-btn" onclick="copyPrompt('pa2',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>驗證要求讓你能立刻核對 AI 有沒有按規則排，而不是盲目信任輸出結果。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-3</span>
-        <span class="prompt-purpose">變奏版：三種排序策略（A / B / C 版本）</span>
-        <span class="prompt-tag">對比示範</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa3">【版本 A：依「跟進中」優先】
+【驗證要求】請在表格後說明：本週共排入 X 筆拜訪，其中「跟進中」X 筆，跨區移動次數：X 次</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>驗證要求讓你能立刻核對 AI 有沒有按規則排，而不是盲目信任輸出結果。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-3</span>
+<span class="prompt-purpose">變奏版：三種排序策略（A / B / C 版本）</span>
+<span class="prompt-tag">對比示範</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa3">【版本 A：依「跟進中」優先】
 以下是我的 30 筆拜訪記錄：
 [上傳 visit-30.csv，或貼上全文]
 請規劃下週（05-18 至 05-22）行程，排序規則：狀態為「跟進中」的客戶最優先排入，相同優先級時依日期排序。每天最多 3 筆，輸出格式：日期 / 客戶 / 狀態 / 下次行動。
@@ -382,19 +757,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 【版本 C：依地區批次】
 以下是我的 30 筆拜訪記錄：
 [上傳 visit-30.csv，或貼上全文]
-請規劃下週（05-18 至 05-22）行程，排序規則：同一天只排同一地區的客戶，優先填滿北部，再填中部，再填南部，每天最多 3 筆。輸出格式：日期 / 地區 / 客戶名稱 / 拜訪目的。<button class="prompt-copy-btn" onclick="copyPrompt('pa3',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>同樣資料、不同排序規則 = 不同行程。讓你直接看見 prompt 語句如何改變 AI 輸出，是「Prompt 有效性」最直觀的示範。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-4</span>
-        <span class="prompt-purpose">變奏版：30 秒開場白素材</span>
-        <span class="prompt-tag">話術生成</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa4">以下是我下週要拜訪的 5 個客戶（從拜訪記錄中選出）：
+請規劃下週（05-18 至 05-22）行程，排序規則：同一天只排同一地區的客戶，優先填滿北部，再填中部，再填南部，每天最多 3 筆。輸出格式：日期 / 地區 / 客戶名稱 / 拜訪目的。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>同樣資料、不同排序規則 = 不同行程。讓你直接看見 prompt 語句如何改變 AI 輸出，是「Prompt 有效性」最直觀的示範。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-4</span>
+<span class="prompt-purpose">變奏版：30 秒開場白素材</span>
+<span class="prompt-tag">話術生成</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa4">以下是我下週要拜訪的 5 個客戶（從拜訪記錄中選出）：
 
 | 客戶 | 地區 | 聯絡人 | 職稱 | 拜訪目的 | 狀態 |
 |------|------|--------|------|----------|------|
@@ -406,19 +780,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 針對狀態（跟進中 = 承接上次話題；已成交 = 感謝並開啟下一步）調整語氣
 - 每段不超過 60 字
 
-格式：[客戶名稱] — [開場白]<button class="prompt-copy-btn" onclick="copyPrompt('pa4',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>讓 AI 根據「狀態」欄位自動調整話術，示範 CSV 欄位資料可以直接成為 prompt 的條件邏輯。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-5</span>
-        <span class="prompt-purpose">變奏版：每筆拜訪 3 個關鍵問題</span>
-        <span class="prompt-tag">拜訪準備</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa5">以下是我下週要拜訪的 5 個客戶資料：
+格式：[客戶名稱] — [開場白]</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>讓 AI 根據「狀態」欄位自動調整話術，示範 CSV 欄位資料可以直接成為 prompt 的條件邏輯。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-5</span>
+<span class="prompt-purpose">變奏版：每筆拜訪 3 個關鍵問題</span>
+<span class="prompt-tag">拜訪準備</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa5">以下是我下週要拜訪的 5 個客戶資料：
 
 | 客戶 | 拜訪目的 | 狀態 | 下次行動 |
 |------|----------|------|----------|
@@ -434,19 +807,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 格式：[客戶名稱]
 1. [問題]
 2. [問題]
-3. [問題]<button class="prompt-copy-btn" onclick="copyPrompt('pa5',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>明確針對不同「狀態」給不同問題策略，讓 AI 輸出真正可用的個人化問題，而不是通用銷售問題清單。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-6</span>
-        <span class="prompt-purpose">風險檢查：排行程前先掃資料問題</span>
-        <span class="prompt-tag">資料品質</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa6">以下是我的 30 筆拜訪記錄：
+3. [問題]</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>明確針對不同「狀態」給不同問題策略，讓 AI 輸出真正可用的個人化問題，而不是通用銷售問題清單。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-6</span>
+<span class="prompt-purpose">風險檢查：排行程前先掃資料問題</span>
+<span class="prompt-tag">資料品質</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa6">以下是我的 30 筆拜訪記錄：
 
 [上傳 visit-30.csv，或貼上全文]
 
@@ -457,19 +829,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 3. 模糊備註：下次行動欄位只寫「待確認」「持續跟進」等無法執行的內容
 4. 遺漏金額：狀態為「跟進中」但預估成交金額欄位空白的筆數
 
-只列問題，不要幫我解決，格式：[問題類型] — [具體描述，引用客戶名稱和日期]<button class="prompt-copy-btn" onclick="copyPrompt('pa6',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>讓 AI 先自我審查資料，學員能看到 AI 的數據掃描能力，同時學習「讓 AI 先報問題再產出」的工作流。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2A-7</span>
-        <span class="prompt-purpose">投影片素材：本週行程重點（給 CH2-2 用）</span>
-        <span class="prompt-tag">投影片素材</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pa7">以下是我下週排好的 5 天行程（從前面的排程結果）：
+只列問題，不要幫我解決，格式：[問題類型] — [具體描述，引用客戶名稱和日期]</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>讓 AI 先自我審查資料，學員能看到 AI 的數據掃描能力，同時學習「讓 AI 先報問題再產出」的工作流。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2A-7</span>
+<span class="prompt-purpose">投影片素材：本週行程重點（給 CH2-2 用）</span>
+<span class="prompt-tag">投影片素材</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pa7">以下是我下週排好的 5 天行程（從前面的排程結果）：
 
 [貼上 P1-2A-2 的輸出結果，或直接貼 visit-30.csv 相關行]
 
@@ -481,124 +852,74 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 重點 3：[需要本週解決的最重要跟進事項]
 注意事項：[1 條，例：地區跳躍 / 時間衝突等風險]
 
-每條不超過 25 字，不要寫「持續關注」「積極推進」這類空話。<button class="prompt-copy-btn" onclick="copyPrompt('pa7',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>要求具體數字（拜訪數、金額）和具體行動，讓投影片素材能直接貼進去用，不需再手動改寫。</div>
-      </div>
-    </div>
+每條不超過 25 字，不要寫「持續關注」「積極推進」這類空話。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>要求具體數字（拜訪數、金額）和具體行動，讓投影片素材能直接貼進去用，不需再手動改寫。</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="slide-asset">
+<div class="slide-asset-label">投影片素材 A · 本週業務行程</div>
+<div class="slide-asset-body">
+<p>跑完 P1-2A-7 後，把 AI 輸出的內容整理成以下格式，留給 Block 4（CH2-2）組裝用：</p>
+<ul>
+<li>投影片標題：本週業務行程（2026-05-18 至 05-22）</li>
+<li>重點 1：共排 X 個拜訪，覆蓋 X 個地區</li>
+<li>重點 2：最重要潛在成交客戶 + 預估金額</li>
+<li>重點 3：本週最重要跟進事項（具體行動）</li>
+<li>注意事項：地區跳躍 / 時間衝突等風險（若有）</li>
+</ul>
+<p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">這份素材是「6-8 頁可貼進簡報的內容包」的第 1 張，不是直接下載的投影片檔。</p>
+</div>
+</div></figure><p data-kind="看到">結果驗證卡 A — 行程規劃（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說排了幾筆 vs 你親眼數 visit-30.csv 符合日期的行數一致？
+</p><p data-kind="看到">「跟進中」優先：AI 排入的第一天有包含「跟進中」狀態的客戶嗎？
+</p><p data-kind="看到">地區邏輯：同一天有沒有北部 + 南部同時出現的異常跨區排法？
+</p><p data-kind="看到">無捏造：AI 列的客戶名稱全部在 visit-30.csv 中找得到嗎？
 
-  </div><!-- end prompts-grid A -->
 
-  <!-- 投影片素材框 A -->
-  <div class="slide-asset">
-    <div class="slide-asset-label">投影片素材 A · 本週業務行程</div>
-    <div class="slide-asset-body">
-      <p>跑完 P1-2A-7 後，把 AI 輸出的內容整理成以下格式，留給 Block 4（CH2-2）組裝用：</p>
-      <ul>
-        <li>投影片標題：本週業務行程（2026-05-18 至 05-22）</li>
-        <li>重點 1：共排 X 個拜訪，覆蓋 X 個地區</li>
-        <li>重點 2：最重要潛在成交客戶 + 預估金額</li>
-        <li>重點 3：本週最重要跟進事項（具體行動）</li>
-        <li>注意事項：地區跳躍 / 時間衝突等風險（若有）</li>
-      </ul>
-      <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">這份素材是「6-8 頁可貼進簡報的內容包」的第 1 張，不是直接下載的投影片檔。</p>
-    </div>
-  </div>
 
-  <!-- 驗證卡 A -->
-  <div class="verify-card">
-    <div class="verify-card-label">結果驗證卡 A — 行程規劃（離場前 30 秒打勾）</div>
-    <div class="verify-list">
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>總筆數：AI 說排了幾筆 vs 你親眼數 visit-30.csv 符合日期的行數一致？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>「跟進中」優先：AI 排入的第一天有包含「跟進中」狀態的客戶嗎？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>地區邏輯：同一天有沒有北部 + 南部同時出現的異常跨區排法？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>無捏造：AI 列的客戶名稱全部在 visit-30.csv 中找得到嗎？</div>
-    </div>
-  </div>
 
-</section>
 
-<hr class="section-rule">
 
-<!-- 子場景 B：業績分析 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(03) 子場景 B · 25 min</div>
-  <h2 class="section-heading">子場景 B：業績報表分析</h2>
-
-  <div class="subscene-header">
-    <span class="subscene-badge">子場景 B</span>
-    <div class="subscene-info">
-      <div class="subscene-title">讓 AI 發現 4 月業績斷崖</div>
-      <div class="subscene-meta">素材：<a href="assets/datasets/sales-50.csv" download target="_blank" rel="noopener" style="color:var(--c-main);font-weight:500">sales-50.csv ↓下載</a>（50 筆，含 4 月斷崖埋點）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
-    </div>
-  </div>
-
-  <div class="teaching-point">
-    <div class="teaching-point-label">觀察重點 — 4 月業績斷崖</div>
-    <div class="teaching-point-body">sales-50.csv 中有一個明顯異常：2 月和 3 月訂單金額正常，但 4 月單筆金額明顯偏低（多筆訂單僅 3.0–4.8 萬，相比 2-3 月動輒 60–704 萬）。執行月度趨勢分析，AI 通常會指出「4 月異常」。看到 AI 點出異常後，第一件事是驗證它的計算方式，而不是直接相信結論。</div>
-  </div>
-
-  <div class="micro-steps">
-    <div class="micro-step">
-      <div class="ms-label">場景設定<small>5 min</small></div>
-      <div class="ms-content">小李要向主管報告 2-4 月業績概況，手上有 50 筆訂單（2-4 月）。他想知道：月度趨勢、業務員排名、產品排名，以及有沒有什麼異常要特別說明。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">示範操作<small>5 min</small></div>
-      <div class="ms-content">跑 P1-2B-1 基礎版，觀察 AI 的月度趨勢輸出。重點：AI 會不會自己點出「4 月業績明顯下滑」？若有，請注意 AI 是用什麼邏輯判斷「下滑」。若沒有，追問 P1-2B-6 讓 AI 自報計算方式。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">Prompt 拆解<small>5 min</small></div>
-      <div class="ms-content">P1-2B-2 的驗證要求：「總筆數 X 筆、總金額 X 萬、日期區間」——這三個數字可以用 Excel COUNTA + SUM + MIN/MAX 在 30 秒內驗證。這是整個業績分析最關鍵的防幻覺設計。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">學員上機<small>8 min</small></div>
-      <div class="ms-content">跑 P1-2B-1 → P1-2B-2，對比輸出差異。確認 AI 有沒有發現 4 月異常。接著跑 P1-2B-6（風險檢查），讓 AI 自報它的計算公式——這一步你會看到 AI 和試算表的差異。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">結果驗證<small>2 min</small></div>
-      <div class="ms-content">對照驗證卡，用試算表 SUM 函數確認 AI 的加總是否正確。跑 P1-2B-7 產出投影片素材。</div>
-    </div>
-  </div>
-
-  <!-- CSV 預覽 B -->
-  <p class="body-text">以下為 sales-50.csv 部分筆數預覽（特別標示 4 月訂單以便觀察趨勢）：</p>
-  <div class="csv-preview">
-    <div class="csv-preview-header">
-      <span class="csv-preview-label">SALES-50.CSV（摘要）</span>
-      <span class="csv-preview-meta">含 4 月斷崖埋點 · 欄位 10 個</span>
-    </div>
-    <div class="csv-scroll">
-      <table class="csv-table">
-        <thead>
-          <tr><th>訂單號</th><th>日期</th><th>客戶</th><th>業務員</th><th>產品</th><th>金額(萬)</th><th>備註</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>S0011</td><td>2026-02</td><td>合誠塑膠</td><td>小李</td><td>保固延長 H</td><td>640.0</td><td>急件</td></tr>
-          <tr><td>S0026</td><td>2026-03</td><td>台霖機械</td><td>小李</td><td>維修服務 F</td><td>704.0</td><td>—</td></tr>
-          <tr><td>S0035</td><td>2026-03</td><td>達豪資訊</td><td>大維</td><td>耗材 E</td><td>528.0</td><td>急件</td></tr>
-          <tr><td>S0039</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>東興倉儲</td><td>怡君</td><td>維修服務 F</td><td style="color:#245e8c;font-weight:500">21.0 ↓</td><td>急件</td></tr>
-          <tr><td>S0040</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>維新工業</td><td>阿明</td><td>工業機台 B</td><td style="color:#245e8c;font-weight:500">288.0</td><td>長期客戶</td></tr>
-          <tr><td>S0041</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>達豪資訊</td><td>阿明</td><td>維修服務 F</td><td style="color:#245e8c;font-weight:500">18.0 ↓</td><td>長期客戶</td></tr>
-          <tr><td>S0042</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>宏豐建材</td><td>怡君</td><td>零組件 D</td><td style="color:#245e8c;font-weight:500">12.0 ↓</td><td>合約續約</td></tr>
-          <tr><td>S0047</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>合誠塑膠</td><td>小李</td><td>耗材 E</td><td style="color:#245e8c;font-weight:500">24.0 ↓</td><td>急件</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="csv-more">完整 50 筆請從素材包取用 <a href="assets/datasets/sales-50.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">sales-50.csv ↓下載</a> · 4 月欄位標色為觀察重點示意</div>
-  </div>
-
-  <!-- 7 套 prompts B -->
-  <p class="body-text" style="margin-top:28px">7 套 prompts（P1-2B-1 至 P1-2B-7）：</p>
-  <div class="prompts-grid">
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-1</span>
-        <span class="prompt-purpose">基礎版業績分析</span>
-        <span class="prompt-tag">入門</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb1">以下是我們公司的業績資料，共 50 筆（CSV 格式）：
+</p><p data-kind="眉標">(03) 子場景 B · 25 min</p><h2>子場景 B：業績報表分析</h2><figure data-kind="示意"><div class="subscene-header">
+<span class="subscene-badge">子場景 B</span>
+<div class="subscene-info">
+<div class="subscene-title">讓 AI 發現 4 月業績斷崖</div>
+<div class="subscene-meta">素材：<a download="" href="assets/datasets/sales-50.csv" rel="noopener" style="color:var(--c-main);font-weight:500" target="_blank">sales-50.csv ↓下載</a>（50 筆，含 4 月斷崖埋點）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="teaching-point">
+<div class="teaching-point-label">觀察重點 — 4 月業績斷崖</div>
+<div class="teaching-point-body">sales-50.csv 中有一個明顯異常：2 月和 3 月訂單金額正常，但 4 月單筆金額明顯偏低（多筆訂單僅 3.0–4.8 萬，相比 2-3 月動輒 60–704 萬）。執行月度趨勢分析，AI 通常會指出「4 月異常」。看到 AI 點出異常後，第一件事是驗證它的計算方式，而不是直接相信結論。</div>
+</div></figure><section data-kind="步驟" data-label="6"><h3>場景設定5 min</h3><p>小李要向主管報告 2-4 月業績概況，手上有 50 筆訂單（2-4 月）。他想知道：月度趨勢、業務員排名、產品排名，以及有沒有什麼異常要特別說明。</p></section><section data-kind="步驟" data-label="7"><h3>示範操作5 min</h3><p>跑 P1-2B-1 基礎版，觀察 AI 的月度趨勢輸出。重點：AI 會不會自己點出「4 月業績明顯下滑」？若有，請注意 AI 是用什麼邏輯判斷「下滑」。若沒有，追問 P1-2B-6 讓 AI 自報計算方式。</p></section><section data-kind="步驟" data-label="8"><h3>Prompt 拆解5 min</h3><p>P1-2B-2 的驗證要求：「總筆數 X 筆、總金額 X 萬、日期區間」——這三個數字可以用 Excel COUNTA + SUM + MIN/MAX 在 30 秒內驗證。這是整個業績分析最關鍵的防幻覺設計。</p></section><section data-kind="步驟" data-label="9"><h3>學員上機8 min</h3><p>跑 P1-2B-1 → P1-2B-2，對比輸出差異。確認 AI 有沒有發現 4 月異常。接著跑 P1-2B-6（風險檢查），讓 AI 自報它的計算公式——這一步你會看到 AI 和試算表的差異。</p></section><section data-kind="步驟" data-label="10"><h3>結果驗證2 min</h3><p>對照驗證卡，用試算表 SUM 函數確認 AI 的加總是否正確。跑 P1-2B-7 產出投影片素材。</p></section><p>以下為 sales-50.csv 部分筆數預覽（特別標示 4 月訂單以便觀察趨勢）：</p><figure data-kind="示意"><div class="csv-preview">
+<div class="csv-preview-header">
+<span class="csv-preview-label">SALES-50.CSV（摘要）</span>
+<span class="csv-preview-meta">含 4 月斷崖埋點 · 欄位 10 個</span>
+</div>
+<div class="csv-scroll">
+<table class="csv-table">
+<thead>
+<tr><th>訂單號</th><th>日期</th><th>客戶</th><th>業務員</th><th>產品</th><th>金額(萬)</th><th>備註</th></tr>
+</thead>
+<tbody>
+<tr><td>S0011</td><td>2026-02</td><td>合誠塑膠</td><td>小李</td><td>保固延長 H</td><td>640.0</td><td>急件</td></tr>
+<tr><td>S0026</td><td>2026-03</td><td>台霖機械</td><td>小李</td><td>維修服務 F</td><td>704.0</td><td>—</td></tr>
+<tr><td>S0035</td><td>2026-03</td><td>達豪資訊</td><td>大維</td><td>耗材 E</td><td>528.0</td><td>急件</td></tr>
+<tr><td>S0039</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>東興倉儲</td><td>怡君</td><td>維修服務 F</td><td style="color:#245e8c;font-weight:500">21.0 ↓</td><td>急件</td></tr>
+<tr><td>S0040</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>維新工業</td><td>阿明</td><td>工業機台 B</td><td style="color:#245e8c;font-weight:500">288.0</td><td>長期客戶</td></tr>
+<tr><td>S0041</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>達豪資訊</td><td>阿明</td><td>維修服務 F</td><td style="color:#245e8c;font-weight:500">18.0 ↓</td><td>長期客戶</td></tr>
+<tr><td>S0042</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>宏豐建材</td><td>怡君</td><td>零組件 D</td><td style="color:#245e8c;font-weight:500">12.0 ↓</td><td>合約續約</td></tr>
+<tr><td>S0047</td><td style="color:#245e8c;font-weight:500">2026-04</td><td>合誠塑膠</td><td>小李</td><td>耗材 E</td><td style="color:#245e8c;font-weight:500">24.0 ↓</td><td>急件</td></tr>
+</tbody>
+</table>
+</div>
+<div class="csv-more">完整 50 筆請從素材包取用 <a download="" href="assets/datasets/sales-50.csv" rel="noopener" style="color:var(--c-main)" target="_blank">sales-50.csv ↓下載</a> · 4 月欄位標色為觀察重點示意</div>
+</div></figure><p>7 套 prompts（P1-2B-1 至 P1-2B-7）：</p><figure data-kind="示意"><div class="prompts-grid">
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-1</span>
+<span class="prompt-purpose">基礎版業績分析</span>
+<span class="prompt-tag">入門</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb1">以下是我們公司的業績資料，共 50 筆（CSV 格式）：
 
 [上傳 sales-50.csv，或貼上全文]
 
@@ -608,19 +929,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 3. 業績最高的 3 位業務員
 4. 業績最高的 3 個產品
 
-格式：條列式，每條有數字，不要只說「高」或「低」。<button class="prompt-copy-btn" onclick="copyPrompt('pb1',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>四個具體問題讓初學者立刻得到有意義的輸出，同時驗證 AI 能正確讀取 CSV 的數值欄位。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-2</span>
-        <span class="prompt-purpose">進階版：5 骨架完整分析（含驗證）</span>
-        <span class="prompt-tag">完整版</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb2">【角色】你是一位擅長業績數據分析的商業顧問，熟悉 B2B 業務管理。
+格式：條列式，每條有數字，不要只說「高」或「低」。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>四個具體問題讓初學者立刻得到有意義的輸出，同時驗證 AI 能正確讀取 CSV 的數值欄位。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-2</span>
+<span class="prompt-purpose">進階版：5 骨架完整分析（含驗證）</span>
+<span class="prompt-tag">完整版</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb2">【角色】你是一位擅長業績數據分析的商業顧問，熟悉 B2B 業務管理。
 
 【資料】以下是公司 2026 年 2-4 月的業績記錄，共 50 筆（CSV 格式）：
 
@@ -633,19 +953,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 【輸出格式】三個分析各用一個 Markdown 表格呈現，表格後加 1-2 句文字說明「最重要的發現」
 
-【驗證要求】請在最後列出：本次分析總筆數 X 筆、總金額 X 萬、日期區間 YYYY-MM-DD 至 YYYY-MM-DD<button class="prompt-copy-btn" onclick="copyPrompt('pb2',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>驗證要求讓你能立刻用試算表 COUNTA 和 SUM 函數比對，是最有效的幻覺防護。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-3</span>
-        <span class="prompt-purpose">變奏版：給主管的 1 頁精簡摘要</span>
-        <span class="prompt-tag">主管用</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb3">以下是我們 2-4 月的業績資料（50 筆）：
+【驗證要求】請在最後列出：本次分析總筆數 X 筆、總金額 X 萬、日期區間 YYYY-MM-DD 至 YYYY-MM-DD</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>驗證要求讓你能立刻用試算表 COUNTA 和 SUM 函數比對，是最有效的幻覺防護。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-3</span>
+<span class="prompt-purpose">變奏版：給主管的 1 頁精簡摘要</span>
+<span class="prompt-tag">主管用</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb3">以下是我們 2-4 月的業績資料（50 筆）：
 
 [上傳 sales-50.csv，或貼上全文]
 
@@ -657,19 +976,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 最強產品：[名稱] X 萬（X 筆）
 - 注意事項：[1-2 條，只說有數字依據的事，不說空話]
 
-整份不超過 150 字。<button class="prompt-copy-btn" onclick="copyPrompt('pb3',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「若資料無法計算則略去」是重要的防幻覺指令，讓 AI 在資料不足時直接略過而非捏造。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-4</span>
-        <span class="prompt-purpose">變奏版：業務員同儕比較</span>
-        <span class="prompt-tag">績效討論</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb4">以下是業務團隊 2-4 月的業績資料（50 筆）：
+整份不超過 150 字。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「若資料無法計算則略去」是重要的防幻覺指令，讓 AI 在資料不足時直接略過而非捏造。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-4</span>
+<span class="prompt-purpose">變奏版：業務員同儕比較</span>
+<span class="prompt-tag">績效討論</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb4">以下是業務團隊 2-4 月的業績資料（50 筆）：
 
 [上傳 sales-50.csv，或貼上全文]
 
@@ -684,19 +1002,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 筆數最多但金額偏低的業務員：[姓名]（說明可能原因）
 - 平均單筆金額最高的業務員：[姓名]（說明特徵）
 
-最後說明：這些數字的計算方式（每個欄位的公式）<button class="prompt-copy-btn" onclick="copyPrompt('pb4',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>最後的「計算方式說明」讓主管在拿這份報告討論前，先確認數字是否合理計算出來的。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-5</span>
-        <span class="prompt-purpose">變奏版：客戶集中度風險分析</span>
-        <span class="prompt-tag">風險評估</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb5">以下是我們的業績資料（50 筆）：
+最後說明：這些數字的計算方式（每個欄位的公式）</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>最後的「計算方式說明」讓主管在拿這份報告討論前，先確認數字是否合理計算出來的。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-5</span>
+<span class="prompt-purpose">變奏版：客戶集中度風險分析</span>
+<span class="prompt-tag">風險評估</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb5">以下是我們的業績資料（50 筆）：
 
 [上傳 sales-50.csv，或貼上全文]
 
@@ -707,38 +1024,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 3. 風險評估：若最大客戶流失，業績影響是多少萬？佔比多少？
 4. 建議：用 1 句話說明是否有客戶集中度風險（只根據數字，不要給「應該積極開發新客戶」這類空話建議）
 
-請在最後確認：分析用到的客戶筆數 X 筆，是否與原始資料一致。<button class="prompt-copy-btn" onclick="copyPrompt('pb5',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「只根據數字，不要給空話建議」這個限制讓 AI 輸出具體風險量化，而非通用管理建議。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-6</span>
-        <span class="prompt-purpose">風險檢查：讓 AI 自報計算透明度</span>
-        <span class="prompt-tag">驗證用</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb6">你剛才完成了業績分析，請做一個「計算透明度報告」：
+請在最後確認：分析用到的客戶筆數 X 筆，是否與原始資料一致。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「只根據數字，不要給空話建議」這個限制讓 AI 輸出具體風險量化，而非通用管理建議。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-6</span>
+<span class="prompt-purpose">風險檢查：讓 AI 自報計算透明度</span>
+<span class="prompt-tag">驗證用</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb6">你剛才完成了業績分析，請做一個「計算透明度報告」：
 
 1. 你在分析中用到的欄位（列出欄位名稱）
 2. 你取樣的總行數（不包含表頭，應為 50 筆，若你計算的不是 50 筆請說明原因）
 3. 每個數值計算的方式（例：總業績 = 金額欄所有數字加總）
 4. 你在計算中做過的假設（例：付款方式欄位空白的列如何處理）
 
-注意：這是驗證用途，請如實回報，不要簡化或略過。<button class="prompt-copy-btn" onclick="copyPrompt('pb6',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「不要簡化或略過」迫使 AI 做完整的計算說明，是整個業績分析案例的壓軸防幻覺步驟。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2B-7</span>
-        <span class="prompt-purpose">投影片素材：業績趨勢圖（給 CH2-2 用）</span>
-        <span class="prompt-tag">投影片素材</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pb7">以下是我們的業績資料（50 筆）：
+注意：這是驗證用途，請如實回報，不要簡化或略過。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「不要簡化或略過」迫使 AI 做完整的計算說明，是整個業績分析案例的壓軸防幻覺步驟。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2B-7</span>
+<span class="prompt-purpose">投影片素材：業績趨勢圖（給 CH2-2 用）</span>
+<span class="prompt-tag">投影片素材</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pb7">以下是我們的業績資料（50 筆）：
 
 [上傳 sales-50.csv，或貼上全文，或貼上 P1-2B-2 的月度趨勢分析結果]
 
@@ -752,122 +1067,72 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 建議圖表類型：折線圖（X 軸：月份，Y 軸：業績萬元）
 圖表資料點：[依月份列出 X 月 X 萬、Y 月 Y 萬……]
 
-注意：不要寫「趨勢良好」「需持續努力」這類空話，只寫數字和事實。<button class="prompt-copy-btn" onclick="copyPrompt('pb7',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>要求 AI 列出圖表資料點，讓你回去可以直接複製數字到 Excel/Google Sheets 畫折線圖。</div>
-      </div>
-    </div>
+注意：不要寫「趨勢良好」「需持續努力」這類空話，只寫數字和事實。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>要求 AI 列出圖表資料點，讓你回去可以直接複製數字到 Excel/Google Sheets 畫折線圖。</div>
+</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="slide-asset">
+<div class="slide-asset-label">投影片素材 B · 業績趨勢報告</div>
+<div class="slide-asset-body">
+<p>跑完 P1-2B-7 後，把 AI 輸出整理成以下結構，留給 CH2-2 組裝：</p>
+<ul>
+<li>投影片標題：業績趨勢報告（2026 Q1-Q2）</li>
+<li>總業績：X 萬（X 筆訂單）</li>
+<li>最佳月：X 月 X 萬 / 注意月：4 月（斷崖 → 說明原因）</li>
+<li>折線圖資料點：2 月 X 萬、3 月 X 萬、4 月 X 萬</li>
+</ul>
+<p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">「注意月」欄位中 AI 若自動點出 4 月斷崖，記錄 AI 的說法，和你自己用 SUM 算出的數字對比。</p>
+</div>
+</div></figure><p data-kind="看到">結果驗證卡 B — 業績分析（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說分析了幾筆 vs 你自己 COUNTA 試算表得到的 50 筆一致？
+</p><p data-kind="看到">加總金額：AI 的總業績 vs 你用試算表 SUM(金額欄) 得出的數字是否一致？
+</p><p data-kind="看到">4 月異常：AI 有沒有在月度趨勢中點出 4 月業績明顯低於 2-3 月？
+</p><p data-kind="看到">計算規則：跑完 P1-2B-6 後，AI 說的計算公式和你理解的邏輯一致嗎？
 
-  </div><!-- end prompts-grid B -->
 
-  <!-- 投影片素材框 B -->
-  <div class="slide-asset">
-    <div class="slide-asset-label">投影片素材 B · 業績趨勢報告</div>
-    <div class="slide-asset-body">
-      <p>跑完 P1-2B-7 後，把 AI 輸出整理成以下結構，留給 CH2-2 組裝：</p>
-      <ul>
-        <li>投影片標題：業績趨勢報告（2026 Q1-Q2）</li>
-        <li>總業績：X 萬（X 筆訂單）</li>
-        <li>最佳月：X 月 X 萬 / 注意月：4 月（斷崖 → 說明原因）</li>
-        <li>折線圖資料點：2 月 X 萬、3 月 X 萬、4 月 X 萬</li>
-      </ul>
-      <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">「注意月」欄位中 AI 若自動點出 4 月斷崖，記錄 AI 的說法，和你自己用 SUM 算出的數字對比。</p>
-    </div>
-  </div>
 
-  <!-- 驗證卡 B -->
-  <div class="verify-card">
-    <div class="verify-card-label">結果驗證卡 B — 業績分析（離場前 30 秒打勾）</div>
-    <div class="verify-list">
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>總筆數：AI 說分析了幾筆 vs 你自己 COUNTA 試算表得到的 50 筆一致？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>加總金額：AI 的總業績 vs 你用試算表 SUM(金額欄) 得出的數字是否一致？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>4 月異常：AI 有沒有在月度趨勢中點出 4 月業績明顯低於 2-3 月？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>計算規則：跑完 P1-2B-6 後，AI 說的計算公式和你理解的邏輯一致嗎？</div>
-    </div>
-  </div>
 
-</section>
 
-<hr class="section-rule">
 
-<!-- 子場景 C：費用異常偵測 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(04) 子場景 C · 25 min</div>
-  <h2 class="section-heading">子場景 C：費用異常偵測</h2>
-
-  <div class="subscene-header">
-    <span class="subscene-badge">子場景 C</span>
-    <div class="subscene-info">
-      <div class="subscene-title">讓 AI 從 200 筆費用中找出 7 個異常</div>
-      <div class="subscene-meta">素材：<a href="assets/datasets/expense-200.csv" download target="_blank" rel="noopener" style="color:var(--c-main);font-weight:500">expense-200.csv ↓下載</a>（200 筆，含 7 異常埋點）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
-    </div>
-  </div>
-
-  <div class="teaching-point">
-    <div class="teaching-point-label">觀察重點 — 費用異常 7 個埋點</div>
-    <div class="teaching-point-body">expense-200.csv 中包含 7 筆異常，涵蓋 6 種類型：「極小金額」（差旅費 NT$1）、「金額異常偏高」（設備類 NT$380,000）、「分類矛盾」（印表機分類為「文具」）、「整數異常」（NT$99,999 湊整）、「重複申請」（同申請人同日同類型同金額兩筆）、「時間異常」（週日業務餐敘）。觀察 AI 找到幾個，並比較 AI 找到的和你自己篩出的是否一致——兩者的差距是值得深入討論的發現。</div>
-  </div>
-
-  <div class="micro-steps">
-    <div class="micro-step">
-      <div class="ms-label">場景設定<small>5 min</small></div>
-      <div class="ms-content">小李今天兼任財務代理，要在中午前把 4 月 200 筆費用掃過一遍，找出需要追查的異常，整理成清單交給主管。以前要花 2-3 小時人工逐一檢查，今天用 AI 試試。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">示範操作<small>5 min</small></div>
-      <div class="ms-content">跑 P1-2C-1 基礎版，觀察 AI 找到哪些異常。⚠ 預期 P1-2C-1 會找到 50–120 筆（資料沒有問題，規則廣就是會這樣），學員不用驚訝。重點討論：AI 為什麼找這麼多？哪些是「過度解讀」？接著跑 P1-2C-2 進階版，對比加了量化規則後差異有多大——感受提示詞設定對 AI 判定結果的影響力。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">Prompt 拆解<small>5 min</small></div>
-      <div class="ms-content">P1-2C-2 的異常規則為何用「超過平均值 3 倍」而不是直接說「很大」——讓規則可量化才能讓 AI 執行，同時讓你事後可以重現和驗證。重點：「用於稽核底稿，請如實回報」這句話為何讓 AI 切換到精確模式（P1-2C-6）。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">學員上機<small>8 min</small></div>
-      <div class="ms-content">跑 P1-2C-1 → P1-2C-2，記錄 AI 找到的異常筆數。試跑 P1-2C-5（找分類矛盾），看看 AI 能識別「項目是 HP 印表機但分類是文具」這類資料輸入錯誤。</div>
-    </div>
-    <div class="micro-step">
-      <div class="ms-label">結果驗證<small>2 min</small></div>
-      <div class="ms-content">對照驗證卡確認 AI 找到的異常有依據。跑 P1-2C-7 產出投影片素材。</div>
-    </div>
-  </div>
-
-  <!-- CSV 預覽 C -->
-  <p class="body-text">以下為 expense-200.csv 選取示意（含 4 個異常埋點）：</p>
-  <div class="csv-preview">
-    <div class="csv-preview-header">
-      <span class="csv-preview-label">EXPENSE-200.CSV（選取示意）</span>
-      <span class="csv-preview-meta">共 200 筆 · 含 7 個異常埋點</span>
-    </div>
-    <div class="csv-scroll">
-      <table class="csv-table">
-        <thead>
-          <tr><th>編號</th><th>日期</th><th>部門</th><th>項目</th><th>分類</th><th>金額</th><th>申請人</th><th>憑證</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>E0001</td><td>05-07</td><td>倉儲</td><td>下午茶</td><td>餐敘</td><td>2,500</td><td>阿明</td><td>信用卡單</td></tr>
-          <tr><td>E0002</td><td>04-29</td><td>客服</td><td>郵資</td><td>其他</td><td>3,500</td><td>志強</td><td>收據</td></tr>
-          <tr><td>E0004</td><td>05-05</td><td>客服</td><td>網路月租</td><td>網路</td><td>4,500</td><td>阿明</td><td>發票</td></tr>
-          <tr><td>E0010</td><td>05-03</td><td>業務</td><td>便利商店午餐</td><td style="color:#245e8c;font-weight:500">差旅 ⚠</td><td style="color:#245e8c;font-weight:500">1 ⚠</td><td>志強</td><td>收據</td></tr>
-          <tr><td>E0021</td><td>04-22</td><td>倉儲</td><td>工業冷氣設備</td><td>設備</td><td style="color:#245e8c;font-weight:500">380,000 ⚠</td><td>文哲</td><td>發票</td></tr>
-          <tr><td>E0050</td><td>04-14</td><td>行政</td><td>HP 印表機</td><td style="color:#245e8c;font-weight:500">文具 ⚠</td><td>25,000</td><td>秀如</td><td>發票</td></tr>
-          <tr><td>E0063</td><td>05-08</td><td>財務</td><td>銀行手續費</td><td>其他</td><td style="color:#245e8c;font-weight:500">99,999 ⚠</td><td>怡君</td><td>轉帳證明</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="csv-more">⚠ 標色為部分異常埋點示意（極小金額 / 金額偏高 / 分類矛盾 / 整數異常）· 完整 200 筆請從素材包取用 <a href="assets/datasets/expense-200.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">expense-200.csv ↓下載</a></div>
-  </div>
-
-  <!-- 7 套 prompts C -->
-  <p class="body-text" style="margin-top:28px">7 套 prompts（P1-2C-1 至 P1-2C-7）：</p>
-  <div class="prompts-grid">
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-1</span>
-        <span class="prompt-purpose">基礎版費用異常偵測</span>
-        <span class="prompt-tag">入門</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc1">以下是公司的費用申請記錄，共 200 筆（CSV 格式）：
+</p><p data-kind="眉標">(04) 子場景 C · 25 min</p><h2>子場景 C：費用異常偵測</h2><figure data-kind="示意"><div class="subscene-header">
+<span class="subscene-badge">子場景 C</span>
+<div class="subscene-info">
+<div class="subscene-title">讓 AI 從 200 筆費用中找出 7 個異常</div>
+<div class="subscene-meta">素材：<a download="" href="assets/datasets/expense-200.csv" rel="noopener" style="color:var(--c-main);font-weight:500" target="_blank">expense-200.csv ↓下載</a>（200 筆，含 7 異常埋點）· 7 套 prompts · 產出：1 張投影片素材 + 1 張結果驗證卡</div>
+</div>
+</div></figure><figure data-kind="示意"><div class="teaching-point">
+<div class="teaching-point-label">觀察重點 — 費用異常 7 個埋點</div>
+<div class="teaching-point-body">expense-200.csv 中包含 7 筆異常，涵蓋 6 種類型：「極小金額」（差旅費 NT$1）、「金額異常偏高」（設備類 NT$380,000）、「分類矛盾」（印表機分類為「文具」）、「整數異常」（NT$99,999 湊整）、「重複申請」（同申請人同日同類型同金額兩筆）、「時間異常」（週日業務餐敘）。觀察 AI 找到幾個，並比較 AI 找到的和你自己篩出的是否一致——兩者的差距是值得深入討論的發現。</div>
+</div></figure><section data-kind="步驟" data-label="11"><h3>場景設定5 min</h3><p>小李今天兼任財務代理，要在中午前把 4 月 200 筆費用掃過一遍，找出需要追查的異常，整理成清單交給主管。以前要花 2-3 小時人工逐一檢查，今天用 AI 試試。</p></section><section data-kind="步驟" data-label="12"><h3>示範操作5 min</h3><p>跑 P1-2C-1 基礎版，觀察 AI 找到哪些異常。⚠ 預期 P1-2C-1 會找到 50–120 筆（資料沒有問題，規則廣就是會這樣），學員不用驚訝。重點討論：AI 為什麼找這麼多？哪些是「過度解讀」？接著跑 P1-2C-2 進階版，對比加了量化規則後差異有多大——感受提示詞設定對 AI 判定結果的影響力。</p></section><section data-kind="步驟" data-label="13"><h3>Prompt 拆解5 min</h3><p>P1-2C-2 的異常規則為何用「超過平均值 3 倍」而不是直接說「很大」——讓規則可量化才能讓 AI 執行，同時讓你事後可以重現和驗證。重點：「用於稽核底稿，請如實回報」這句話為何讓 AI 切換到精確模式（P1-2C-6）。</p></section><section data-kind="步驟" data-label="14"><h3>學員上機8 min</h3><p>跑 P1-2C-1 → P1-2C-2，記錄 AI 找到的異常筆數。試跑 P1-2C-5（找分類矛盾），看看 AI 能識別「項目是 HP 印表機但分類是文具」這類資料輸入錯誤。</p></section><section data-kind="步驟" data-label="15"><h3>結果驗證2 min</h3><p>對照驗證卡確認 AI 找到的異常有依據。跑 P1-2C-7 產出投影片素材。</p></section><p>以下為 expense-200.csv 選取示意（含 4 個異常埋點）：</p><figure data-kind="示意"><div class="csv-preview">
+<div class="csv-preview-header">
+<span class="csv-preview-label">EXPENSE-200.CSV（選取示意）</span>
+<span class="csv-preview-meta">共 200 筆 · 含 7 個異常埋點</span>
+</div>
+<div class="csv-scroll">
+<table class="csv-table">
+<thead>
+<tr><th>編號</th><th>日期</th><th>部門</th><th>項目</th><th>分類</th><th>金額</th><th>申請人</th><th>憑證</th></tr>
+</thead>
+<tbody>
+<tr><td>E0001</td><td>05-07</td><td>倉儲</td><td>下午茶</td><td>餐敘</td><td>2,500</td><td>阿明</td><td>信用卡單</td></tr>
+<tr><td>E0002</td><td>04-29</td><td>客服</td><td>郵資</td><td>其他</td><td>3,500</td><td>志強</td><td>收據</td></tr>
+<tr><td>E0004</td><td>05-05</td><td>客服</td><td>網路月租</td><td>網路</td><td>4,500</td><td>阿明</td><td>發票</td></tr>
+<tr><td>E0010</td><td>05-03</td><td>業務</td><td>便利商店午餐</td><td style="color:#245e8c;font-weight:500">差旅 ⚠</td><td style="color:#245e8c;font-weight:500">1 ⚠</td><td>志強</td><td>收據</td></tr>
+<tr><td>E0021</td><td>04-22</td><td>倉儲</td><td>工業冷氣設備</td><td>設備</td><td style="color:#245e8c;font-weight:500">380,000 ⚠</td><td>文哲</td><td>發票</td></tr>
+<tr><td>E0050</td><td>04-14</td><td>行政</td><td>HP 印表機</td><td style="color:#245e8c;font-weight:500">文具 ⚠</td><td>25,000</td><td>秀如</td><td>發票</td></tr>
+<tr><td>E0063</td><td>05-08</td><td>財務</td><td>銀行手續費</td><td>其他</td><td style="color:#245e8c;font-weight:500">99,999 ⚠</td><td>怡君</td><td>轉帳證明</td></tr>
+</tbody>
+</table>
+</div>
+<div class="csv-more">⚠ 標色為部分異常埋點示意（極小金額 / 金額偏高 / 分類矛盾 / 整數異常）· 完整 200 筆請從素材包取用 <a download="" href="assets/datasets/expense-200.csv" rel="noopener" style="color:var(--c-main)" target="_blank">expense-200.csv ↓下載</a></div>
+</div></figure><p>7 套 prompts（P1-2C-1 至 P1-2C-7）：</p><figure data-kind="示意"><div class="prompts-grid">
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-1</span>
+<span class="prompt-purpose">基礎版費用異常偵測</span>
+<span class="prompt-tag">入門</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc1">以下是公司的費用申請記錄，共 200 筆（CSV 格式）：
 
 [上傳 expense-200.csv，或貼上全文]
 
@@ -878,19 +1143,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 - 憑證類型與金額不搭配（例：大額費用用收據而非發票）
 
 請列出你找到的所有異常，每條格式：
-[編號] [日期] [申請人] — [異常類型] — [異常描述]<button class="prompt-copy-btn" onclick="copyPrompt('pc1',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>列出四種異常類型讓 AI 有明確的掃描方向，比「找出異常」這種空泛指令更容易得到有用的輸出。<br><strong>⚠ 預期結果：</strong>此版本規則較廣，AI 通常會找到 50–120 筆「疑似異常」，遠超資料中埋入的 7 筆——這是正常的，<strong>資料沒有問題，規則廣就是會這樣</strong>。課堂重點是觀察 AI 找了什麼、為何誤判，再跑 P1-2C-2 對比加了量化規則後的差異，直接感受提示詞設定對 AI 判定結果的影響力。<br><strong>200 筆注意：</strong>建議直接上傳 CSV 檔案（Gemini / ChatGPT free 支援上傳），或分兩段貼（前 100 筆先跑）。💰 ChatGPT Plus / Google AI Pro 可直接上傳 CSV 並精確計算。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-2</span>
-        <span class="prompt-purpose">進階版：分兩階段（主要 ①-⑥ + 輔助 ⑦）防 AI 走捷徑</span>
-        <span class="prompt-tag">完整版</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc2">（以下為教育訓練課程的模擬費用資料，資料純屬虛構，用於練習 AI 資料分析。）
+[編號] [日期] [申請人] — [異常類型] — [異常描述]</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>列出四種異常類型讓 AI 有明確的掃描方向，比「找出異常」這種空泛指令更容易得到有用的輸出。<br/><strong>⚠ 預期結果：</strong>此版本規則較廣，AI 通常會找到 50–120 筆「疑似異常」，遠超資料中埋入的 7 筆——這是正常的，<strong>資料沒有問題，規則廣就是會這樣</strong>。課堂重點是觀察 AI 找了什麼、為何誤判，再跑 P1-2C-2 對比加了量化規則後的差異，直接感受提示詞設定對 AI 判定結果的影響力。<br/><strong>200 筆注意：</strong>建議直接上傳 CSV 檔案（Gemini / ChatGPT free 支援上傳），或分兩段貼（前 100 筆先跑）。💰 ChatGPT Plus / Google AI Pro 可直接上傳 CSV 並精確計算。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-2</span>
+<span class="prompt-purpose">進階版：分兩階段（主要 ①-⑥ + 輔助 ⑦）防 AI 走捷徑</span>
+<span class="prompt-tag">完整版</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc2">（以下為教育訓練課程的模擬費用資料，資料純屬虛構，用於練習 AI 資料分析。）
 
 【角色】你是一位擅長財務稽核的分析師，專門偵測費用報帳的異常模式。
 
@@ -915,19 +1179,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 Block A：主要規則命中清單（Markdown 表格）— 異常編號 / 主要規則代號 / 日期 / 申請人 / 分類 / 金額 / 異常說明（只引用主要欄位，不引用備註）
 Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / 備註欄文字 / 備註是否補充強化判斷？(Yes/No)
 
-【驗證要求】1. 總筆數 2. 主要規則 ①-⑥ 各找到幾筆（允許單筆並列多碼如「①③」） 3. 分類平均值的計算方式（用了哪些欄位、扣除哪些 outlier） 4. 是否有「你覺得可疑但因規則門檻不到」未列入 Block A 的筆數？列出並說明<button class="prompt-copy-btn" onclick="copyPrompt('pc2',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>分兩階段（主要規則 ①-⑥ 先跑、輔助規則 ⑦ 後跑）避免 AI 走捷徑直接抄備註，逼 AI 真正用客觀欄位執行稽核邏輯。dataset 學員版備註已移除「異常」等答案提示。<br><strong>開頭情境說明行的用途（不是因為假資料才加）：</strong>AI 的安全過濾器可能把「財務稽核 + 偵測異常」的語意誤判為協助詐欺，直接拒絕回應（Gemini 實測會出現「這件事我幫不了你」）。在提示詞前端加一行說明使用情境，能讓 AI 切換到正確的判斷模式。真實工作中可改為：「以下是公司授權的內部稽核作業，資料來自財務部系統匯出。」這是與 AI 協作處理敏感財務任務時的實用技巧，不限於課程演練。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-3</span>
-        <span class="prompt-purpose">變奏版：專門找重複報帳</span>
-        <span class="prompt-tag">重複申請</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc3">以下是公司的費用申請記錄（200 筆）：
+【驗證要求】1. 總筆數 2. 主要規則 ①-⑥ 各找到幾筆（允許單筆並列多碼如「①③」） 3. 分類平均值的計算方式（用了哪些欄位、扣除哪些 outlier） 4. 是否有「你覺得可疑但因規則門檻不到」未列入 Block A 的筆數？列出並說明</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>分兩階段（主要規則 ①-⑥ 先跑、輔助規則 ⑦ 後跑）避免 AI 走捷徑直接抄備註，逼 AI 真正用客觀欄位執行稽核邏輯。dataset 學員版備註已移除「異常」等答案提示。<br/><strong>開頭情境說明行的用途（不是因為假資料才加）：</strong>AI 的安全過濾器可能把「財務稽核 + 偵測異常」的語意誤判為協助詐欺，直接拒絕回應（Gemini 實測會出現「這件事我幫不了你」）。在提示詞前端加一行說明使用情境，能讓 AI 切換到正確的判斷模式。真實工作中可改為：「以下是公司授權的內部稽核作業，資料來自財務部系統匯出。」這是與 AI 協作處理敏感財務任務時的實用技巧，不限於課程演練。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-3</span>
+<span class="prompt-purpose">變奏版：專門找重複報帳</span>
+<span class="prompt-tag">重複申請</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc3">以下是公司的費用申請記錄（200 筆）：
 
 [上傳 expense-200.csv，或貼上全文]
 
@@ -940,19 +1203,18 @@ Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / �
 - 相差金額：X 元（X%）
 - 間隔天數：X 天
 
-最後：共找到 X 組疑似重複報帳。<button class="prompt-copy-btn" onclick="copyPrompt('pc3',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>給出精確定義（15 天內 / 金額差 10% 以內 / 同分類）讓偵測邏輯可重現，你回去可以調整數字適應自己公司的規則。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-4</span>
-        <span class="prompt-purpose">變奏版：找超預算費用</span>
-        <span class="prompt-tag">預算管控</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc4">以下是公司 2026-04 至 05 月費用申請記錄（200 筆）：
+最後：共找到 X 組疑似重複報帳。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>給出精確定義（15 天內 / 金額差 10% 以內 / 同分類）讓偵測邏輯可重現，你回去可以調整數字適應自己公司的規則。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-4</span>
+<span class="prompt-purpose">變奏版：找超預算費用</span>
+<span class="prompt-tag">預算管控</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc4">以下是公司 2026-04 至 05 月費用申請記錄（200 筆）：
 
 [上傳 expense-200.csv，或貼上全文]
 
@@ -965,19 +1227,18 @@ Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / �
 - 其他：每人每月 1,000 元
 
 請找出「超過月均基準 1.5 倍以上」的申請人或部門，格式：
-[部門 / 申請人] — [分類] — 實際花費 X 元（基準 X 元，超出 X 倍）<button class="prompt-copy-btn" onclick="copyPrompt('pc4',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>你可以把「月均基準」換成自己公司的實際預算數字，這個 prompt 是最直接可帶走回辦公室用的版本。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-5</span>
-        <span class="prompt-purpose">變奏版：專門找分類矛盾</span>
-        <span class="prompt-tag">資料品質</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc5">以下是公司的費用申請記錄（200 筆）：
+[部門 / 申請人] — [分類] — 實際花費 X 元（基準 X 元，超出 X 倍）</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>你可以把「月均基準」換成自己公司的實際預算數字，這個 prompt 是最直接可帶走回辦公室用的版本。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-5</span>
+<span class="prompt-purpose">變奏版：專門找分類矛盾</span>
+<span class="prompt-tag">資料品質</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc5">以下是公司的費用申請記錄（200 筆）：
 
 [上傳 expense-200.csv，或貼上全文]
 
@@ -989,38 +1250,36 @@ Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / �
 請列出所有你發現的分類矛盾，格式：
 [編號] [申請人] — 項目「[項目名稱]」被分類為「[分類]」— 建議分類：[正確分類]
 
-最後：共找到 X 筆分類矛盾，其中 X 筆是可能的輸入錯誤，X 筆可能是故意錯分。<button class="prompt-copy-btn" onclick="copyPrompt('pc5',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「可能的輸入錯誤 vs 可能故意錯分」讓 AI 做初步的嚴重程度判斷，幫你決定哪些要優先追查。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-6</span>
-        <span class="prompt-purpose">風險檢查：讓 AI 自報計算規則和樣本筆數</span>
-        <span class="prompt-tag">稽核驗證</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc6">你剛才完成了費用異常偵測分析，請做「計算規則透明度報告」：
+最後：共找到 X 筆分類矛盾，其中 X 筆是可能的輸入錯誤，X 筆可能是故意錯分。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「可能的輸入錯誤 vs 可能故意錯分」讓 AI 做初步的嚴重程度判斷，幫你決定哪些要優先追查。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-6</span>
+<span class="prompt-purpose">風險檢查：讓 AI 自報計算規則和樣本筆數</span>
+<span class="prompt-tag">稽核驗證</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc6">你剛才完成了費用異常偵測分析，請做「計算規則透明度報告」：
 
 1. 你實際分析的總筆數（應為 200 筆，若不足請說明原因）
-2. 你定義「異常」時使用的每一條規則（盡可能精確，例如「金額 > 分類平均值 × 3」）
+2. 你定義「異常」時使用的每一條規則（盡可能精確，例如「金額 &gt; 分類平均值 × 3」）
 3. 你計算分類平均值時，是用全部 200 筆的加總除以筆數，還是有其他計算方式？
 4. 你判定「重複報帳」或「分類矛盾」時，是依照規則嚴格執行，還是有用到你自己的「常識判斷」？
 
-這份報告用於稽核底稿，請如實回報，不要簡化。<button class="prompt-copy-btn" onclick="copyPrompt('pc6',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「用於稽核底稿」讓 AI 切換到精確報告模式；問題 4 的「常識判斷」是讓你理解 AI 並非純規則引擎的關鍵教學點。</div>
-      </div>
-    </div>
-
-    <div class="prompt-card">
-      <div class="prompt-card-head">
-        <span class="prompt-id">P1-2C-7</span>
-        <span class="prompt-purpose">投影片素材：費用異常清單（給 CH2-2 用）</span>
-        <span class="prompt-tag">投影片素材</span>
-      </div>
-      <div class="prompt-body">
-        <div class="prompt-code" id="pc7">以下是剛才費用異常偵測的分析結果：
+這份報告用於稽核底稿，請如實回報，不要簡化。</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「用於稽核底稿」讓 AI 切換到精確報告模式；問題 4 的「常識判斷」是讓你理解 AI 並非純規則引擎的關鍵教學點。</div>
+</div>
+</div>
+<div class="prompt-card">
+<div class="prompt-card-head">
+<span class="prompt-id">P1-2C-7</span>
+<span class="prompt-purpose">投影片素材：費用異常清單（給 CH2-2 用）</span>
+<span class="prompt-tag">投影片素材</span>
+</div>
+<div class="prompt-body">
+<div class="prompt-code" id="pc7">以下是剛才費用異常偵測的分析結果：
 
 [貼上 P1-2C-2 或 P1-2C-1 的輸出結果]
 
@@ -1033,160 +1292,79 @@ Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / �
 - 最高風險異常：[描述最嚴重的 1 條，含金額]
 異常清單（最多 5 條，依嚴重程度排列）：
 | 類型 | 編號 | 申請人 | 金額 | 說明 |
-建議後續動作：[1 句話，具體說明下一步是什麼，不要寫「需進一步調查」這種空話]<button class="prompt-copy-btn" onclick="copyPrompt('pc7',this)">複製</button></div>
-        <div class="prompt-note"><strong>為何這樣寫：</strong>「最多 5 條，依嚴重程度排列」讓投影片保持精簡；「不要寫空話」的建議後續動作讓報告有行動導向。</div>
-      </div>
-    </div>
-
-  </div><!-- end prompts-grid C -->
-
-  <!-- 投影片素材框 C -->
-  <div class="slide-asset">
-    <div class="slide-asset-label">投影片素材 C · 費用異常清單</div>
-    <div class="slide-asset-body">
-      <p>跑完 P1-2C-7 後，把 AI 輸出整理成以下結構，留給 CH2-2 組裝：</p>
-      <ul>
-        <li>投影片標題：費用異常偵測報告（2026-04）</li>
-        <li>分析總筆數 200 筆，發現異常 X 筆（X% 異常率）</li>
-        <li>最高風險異常 1 條（含金額和編號）</li>
-        <li>異常清單最多 5 條（依嚴重程度排列）</li>
-        <li>建議後續動作（具體說明下一步）</li>
-      </ul>
-      <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">記錄 AI 找到的異常數量，課後和教師說的「7 個埋點」對比，看看 AI 找到幾個、漏了幾個。</p>
-    </div>
-  </div>
-
-  <!-- 驗證卡 C -->
-  <div class="verify-card">
-    <div class="verify-card-label">結果驗證卡 C — 費用異常偵測（離場前 30 秒打勾）</div>
-    <div class="verify-list">
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>總筆數：AI 說分析了幾筆 vs expense-200.csv 實際 200 筆是否一致？（AI 在大資料集容易只分析了前半段）</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>分類矛盾：AI 有沒有找到「HP 印表機→文具」和「視訊→會議」這類明顯矛盾？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>計數核對（P1-2C-5）：AI 說找到幾筆「視訊→會議」？用 Excel 篩選「項目=視訊」+「分類=會議」手動數——正確答案是 5 筆。若 AI 的列表與統計數字不一致，這就是「AI 能找問題但計數有時出錯」的教學點。</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>金額異常：AI 找到的異常金額有沒有明顯偏高（例如便當 18,000 元）？</div>
-      <div class="verify-item"><div class="verify-check" aria-hidden="true"></div>計算規則：跑完 P1-2C-6 後，AI 用的「分類平均值計算方式」合理嗎？你同意嗎？</div>
-    </div>
-  </div>
-
-</section>
-
-<hr class="section-rule">
-
-<!-- (05) 學員上機演練 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(05) 學員上機演練 · 30 min</div>
-  <h2 class="section-heading">自己跑一遍，帶走完整輸出</h2>
-
-  <div class="intro-band">
-    <div class="intro-label">演練原則</div>
-    <div class="intro-text">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</div>
-  </div>
-
-  <div class="practice-grid">
-    <div class="practice-item">
-      <div class="practice-item-header">
-        <div class="practice-order" aria-hidden="true">1</div>
-        <div class="practice-task">子場景 A：上傳 <a href="assets/datasets/visit-30.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">visit-30.csv ↓下載</a>，跑 P1-2A-1 或 P1-2A-2</div>
-      </div>
-      <div class="practice-desc">確認 AI 排出的行程是否依日期 + 地區分組。寫下：AI 說排了幾筆？有沒有出現不在 CSV 裡的行程（幻覺）？</div>
-      <div class="practice-time">建議用時：8 min</div>
-    </div>
-    <div class="practice-item">
-      <div class="practice-item-header">
-        <div class="practice-order" aria-hidden="true">2</div>
-        <div class="practice-task">子場景 B：上傳 <a href="assets/datasets/sales-50.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">sales-50.csv ↓下載</a>，跑 P1-2B-2（月度趨勢）</div>
-      </div>
-      <div class="practice-desc">跑完後確認：AI 有沒有發現 4 月業績異常下滑？如果沒有，試著問 AI「哪個月份業績最低？原因為何？」看它怎麼解讀這個設計過的埋點。</div>
-      <div class="practice-time">建議用時：8 min</div>
-    </div>
-    <div class="practice-item">
-      <div class="practice-item-header">
-        <div class="practice-order" aria-hidden="true">3</div>
-        <div class="practice-task">子場景 C：上傳 <a href="assets/datasets/expense-200.csv" download target="_blank" rel="noopener" style="color:var(--c-main)">expense-200.csv ↓下載</a>，跑 P1-2C-1 再跑 P1-2C-2</div>
-      </div>
-      <div class="practice-desc">兩個 prompt 連跑，感受「規則廣 vs 規則窄」對 AI 找出異常數量的影響。記下兩次各找到幾筆，這個落差就是提示詞設計的核心教學點。</div>
-      <div class="practice-time">建議用時：10 min</div>
-    </div>
-    <div class="practice-item">
-      <div class="practice-item-header">
-        <div class="practice-order" aria-hidden="true">4</div>
-        <div class="practice-task">整合輸出：跑 P1-2A-7 / P1-2B-7 / P1-2C-7，準備 CH2-2 素材</div>
-      </div>
-      <div class="practice-desc">把各子場景的輸出整理成投影片素材。這三份素材 CH2-2 壓軸案例會用到——現在整理好，待會直接拿來用。</div>
-      <div class="practice-time">建議用時：4 min</div>
-    </div>
-    <div class="practice-item">
-      <div class="practice-item-header">
-        <div class="practice-order" aria-hidden="true">5</div>
-        <div class="practice-task">進階挑戰：換成自己公司的資料</div>
-      </div>
-      <div class="practice-desc">如果你帶了自己的行程表、業績 CSV 或費用報表，試著套對應的 prompt 跑看看。欄位名稱不同時，在 prompt 開頭加一行「欄位說明：日期欄是 date、客戶欄是 client_name...」。</div>
-      <div class="practice-time">選做</div>
-    </div>
-  </div>
-
-  <div class="callout tip">
-    <div class="callout-icon" aria-hidden="true">🔍</div>
-    <div class="callout-body"><strong>自我檢查：</strong>三個子場景各至少跑完一個 prompt 再離場。驗證方向：A 的行程筆數對得上 CSV 的 30 行嗎？B 的月度趨勢 AI 有沒有標出 4 月異常？C 的兩版找到的異常筆數差距大嗎？</div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- 平台差異備註 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(06) 平台差異備註</div>
-  <h2 class="section-heading">平台差異備註</h2>
-  <p class="body-text">這份課程的 21 套 prompts 在任一主流 AI 工具都可以跑，以下是三個你在課堂中最常遇到的狀況：</p>
-  <div class="platform-notes">
-    <div class="platform-notes-head">平台差異備註（3 條）</div>
-    <div class="platform-row">
-      <div class="pf-key">檔案處理</div>
-      <div class="pf-val">三份 CSV 均建議直接上傳（Gemini free / ChatGPT free 均支援）；無法上傳時再貼全文。visit-30.csv / sales-50.csv 約 2,500–3,500 字元，直接貼文字時注意欄位排版可能跑版。expense-200.csv（200 筆，約 12,000 字元）若要貼全文，建議分前 100 筆和後 100 筆兩段跑。💰 ChatGPT Plus / Google AI Pro 對大型 CSV 的精確計算更穩定。</div>
-    </div>
-    <div class="platform-row">
-      <div class="pf-key">常見限制</div>
-      <div class="pf-val">ChatGPT free 大約每 5 小時有 10 則訊息限制，建議每個子場景控制在 3–4 則以內完成主要示範。Copilot Edge 整合 Microsoft 帳號後可提升訊息數。💰 M365 Copilot 授權：Excel / Word 內整合的 Copilot 需付費，但課堂示範用的是 copilot.microsoft.com，免費版即可。</div>
-    </div>
-    <div class="platform-row">
-      <div class="pf-key">跑不出時</div>
-      <div class="pf-val">若 AI 輸出太籠統（「分析結果正常」等空話），在 prompt 最後加一行：「請引用至少 3 個具體數字或編號作為依據」。若 AI 宣稱「無法計算」，試著先只貼 CSV 的前 10 筆確認 AI 能讀取格式，再換回完整資料。不同平台的輸出品質有差異屬正常，你在「找差異」這件事上本身就是一個很好的 prompt 練習。</div>
-    </div>
-  </div>
-</section>
-
-<hr class="section-rule">
-
-<!-- 常見錯誤 -->
-<section class="lesson-section">
-  <div class="section-eyebrow">(07) 常見錯誤</div>
-  <h2 class="section-heading">常見錯誤（Trouble-Shooting）</h2>
-  <div class="troubleshoot">
-    <div class="ts-item">
-      <div class="ts-q">問題 1：AI 的加總數字和我用 SUM 算出來的不一樣，差了幾百萬</div>
-      <div class="ts-a">這是文字模式下 AI 最常見的計算問題。AI 不是真的在「計算」，它是在「預測下一個 token」，遇到大量數字時容易出錯。解法有三：(1) 先跑 P1-2B-6 讓 AI 自報計算方式，確認它有沒有漏掉某幾筆；(2) 換用直接上傳 CSV 的方式（Gemini / ChatGPT 的檔案分析功能比貼文字更準確）；(3) 接受 AI 只做「定性分析 + 趨勢判斷」，加總驗證這件事永遠自己用試算表做。重要：AI 的月度趨勢判斷（哪個月高哪個月低）通常是對的，錯的通常是精確加總。</div>
-    </div>
-    <div class="ts-item">
-      <div class="ts-q">問題 2：費用異常偵測跑完，AI 說「本次分析了 200 筆，共找到 0 個異常」，但明明有問題</div>
-      <div class="ts-a">這是 AI 過於保守（不想誤判）或確實沒讀到後半段資料的問題。確認步驟：(1) 跑 P1-2C-6，看 AI 說它分析了幾筆——若低於 200，需要分段再跑；(2) 把 P1-2C-1 的例子從 4 種異常改成只問 1 種（例如只問「分類矛盾」），縮小問題範圍，讓 AI 更容易給出具體結果；(3) 試著在 prompt 結尾加「請特別注意分類欄位與項目名稱的邏輯一致性，即使只有 1 筆也要列出」。若以上都試過還是找不到，可能是 AI 的 context window 已達上限，需要換付費版或改用上傳 CSV 方式。</div>
-    </div>
-  </div>
-</section>
-
-<div class="nav-footer">
-  <a href="CH1-1.html" class="nav-btn nav-prev" aria-label="上一單元" data-nav-role="prev"><span aria-hidden="true">←</span> CH 1-1 週報生成</a>
-  <a href="CH2-1.html" class="nav-btn primary nav-next" aria-label="下一單元" data-nav-role="next">繼續做電商分析 · CH 2-1 <span aria-hidden="true">→</span></a>
+建議後續動作：[1 句話，具體說明下一步是什麼，不要寫「需進一步調查」這種空話]</div>
+<div class="prompt-note"><strong>為何這樣寫：</strong>「最多 5 條，依嚴重程度排列」讓投影片保持精簡；「不要寫空話」的建議後續動作讓報告有行動導向。</div>
 </div>
+</div>
+</div></figure><figure data-kind="示意"><div class="slide-asset">
+<div class="slide-asset-label">投影片素材 C · 費用異常清單</div>
+<div class="slide-asset-body">
+<p>跑完 P1-2C-7 後，把 AI 輸出整理成以下結構，留給 CH2-2 組裝：</p>
+<ul>
+<li>投影片標題：費用異常偵測報告（2026-04）</li>
+<li>分析總筆數 200 筆，發現異常 X 筆（X% 異常率）</li>
+<li>最高風險異常 1 條（含金額和編號）</li>
+<li>異常清單最多 5 條（依嚴重程度排列）</li>
+<li>建議後續動作（具體說明下一步）</li>
+</ul>
+<p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">記錄 AI 找到的異常數量，課後和教師說的「7 個埋點」對比，看看 AI 找到幾個、漏了幾個。</p>
+</div>
+</div></figure><p data-kind="看到">結果驗證卡 C — 費用異常偵測（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說分析了幾筆 vs expense-200.csv 實際 200 筆是否一致？（AI 在大資料集容易只分析了前半段）
+</p><p data-kind="看到">分類矛盾：AI 有沒有找到「HP 印表機→文具」和「視訊→會議」這類明顯矛盾？
+</p><p data-kind="看到">計數核對（P1-2C-5）：AI 說找到幾筆「視訊→會議」？用 Excel 篩選「項目=視訊」+「分類=會議」手動數——正確答案是 5 筆。若 AI 的列表與統計數字不一致，這就是「AI 能找問題但計數有時出錯」的教學點。
+</p><p data-kind="看到">金額異常：AI 找到的異常金額有沒有明顯偏高（例如便當 18,000 元）？
+</p><p data-kind="看到">計算規則：跑完 P1-2C-6 後，AI 用的「分類平均值計算方式」合理嗎？你同意嗎？
 
-</main>
 
-<footer class="footer">
-  <span class="footer-logo">弄一下工作室</span>
-  <div class="footer-div"></div>
-  <span class="footer-note">2026 春季</span>
-  <span class="footer-meta" data-platform-version="2026-05（ChatGPT GPT-5.5 free / Gemini 32K free / Copilot Edge free / Gemini Notebook free / Claude.ai free）" data-built-at="2026-05-14">本頁以 2026-05 版本製作，2026-05-14</span>
-</footer>
 
+
+
+
+</p><p data-kind="眉標">(05) 學員上機演練 · 30 min</p><h2>自己跑一遍，帶走完整輸出</h2><p data-kind="導言">演練原則</p><p data-kind="導言">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</p><figure data-kind="示意"><div class="practice-grid">
+<div class="practice-item">
+<div class="practice-item-header">
+<div aria-hidden="true" class="practice-order">1</div>
+<div class="practice-task">子場景 A：上傳 <a download="" href="assets/datasets/visit-30.csv" rel="noopener" style="color:var(--c-main)" target="_blank">visit-30.csv ↓下載</a>，跑 P1-2A-1 或 P1-2A-2</div>
+</div>
+<div class="practice-desc">確認 AI 排出的行程是否依日期 + 地區分組。寫下：AI 說排了幾筆？有沒有出現不在 CSV 裡的行程（幻覺）？</div>
+<div class="practice-time">建議用時：8 min</div>
+</div>
+<div class="practice-item">
+<div class="practice-item-header">
+<div aria-hidden="true" class="practice-order">2</div>
+<div class="practice-task">子場景 B：上傳 <a download="" href="assets/datasets/sales-50.csv" rel="noopener" style="color:var(--c-main)" target="_blank">sales-50.csv ↓下載</a>，跑 P1-2B-2（月度趨勢）</div>
+</div>
+<div class="practice-desc">跑完後確認：AI 有沒有發現 4 月業績異常下滑？如果沒有，試著問 AI「哪個月份業績最低？原因為何？」看它怎麼解讀這個設計過的埋點。</div>
+<div class="practice-time">建議用時：8 min</div>
+</div>
+<div class="practice-item">
+<div class="practice-item-header">
+<div aria-hidden="true" class="practice-order">3</div>
+<div class="practice-task">子場景 C：上傳 <a download="" href="assets/datasets/expense-200.csv" rel="noopener" style="color:var(--c-main)" target="_blank">expense-200.csv ↓下載</a>，跑 P1-2C-1 再跑 P1-2C-2</div>
+</div>
+<div class="practice-desc">兩個 prompt 連跑，感受「規則廣 vs 規則窄」對 AI 找出異常數量的影響。記下兩次各找到幾筆，這個落差就是提示詞設計的核心教學點。</div>
+<div class="practice-time">建議用時：10 min</div>
+</div>
+<div class="practice-item">
+<div class="practice-item-header">
+<div aria-hidden="true" class="practice-order">4</div>
+<div class="practice-task">整合輸出：跑 P1-2A-7 / P1-2B-7 / P1-2C-7，準備 CH2-2 素材</div>
+</div>
+<div class="practice-desc">把各子場景的輸出整理成投影片素材。這三份素材 CH2-2 壓軸案例會用到——現在整理好，待會直接拿來用。</div>
+<div class="practice-time">建議用時：4 min</div>
+</div>
+<div class="practice-item">
+<div class="practice-item-header">
+<div aria-hidden="true" class="practice-order">5</div>
+<div class="practice-task">進階挑戰：換成自己公司的資料</div>
+</div>
+<div class="practice-desc">如果你帶了自己的行程表、業績 CSV 或費用報表，試著套對應的 prompt 跑看看。欄位名稱不同時，在 prompt 開頭加一行「欄位說明：日期欄是 date、客戶欄是 client_name...」。</div>
+<div class="practice-time">選做</div>
+</div>
+</div></figure><section data-kind="重點"><section data-kind="重點"><p>🔍</p></section><section data-kind="重點"><p><strong>自我檢查：</strong>三個子場景各至少跑完一個 prompt 再離場。驗證方向：A 的行程筆數對得上 CSV 的 30 行嗎？B 的月度趨勢 AI 有沒有標出 4 月異常？C 的兩版找到的異常筆數差距大嗎？</p></section></section><p data-kind="眉標">(06) 平台差異備註</p><h2>平台差異備註</h2><p>這份課程的 21 套 prompts 在任一主流 AI 工具都可以跑，以下是三個你在課堂中最常遇到的狀況：</p><section data-kind="重點"><section data-kind="重點"><p>平台差異備註（3 條）</p></section><p>檔案處理</p><p>三份 CSV 均建議直接上傳（Gemini free / ChatGPT free 均支援）；無法上傳時再貼全文。visit-30.csv / sales-50.csv 約 2,500–3,500 字元，直接貼文字時注意欄位排版可能跑版。expense-200.csv（200 筆，約 12,000 字元）若要貼全文，建議分前 100 筆和後 100 筆兩段跑。💰 ChatGPT Plus / Google AI Pro 對大型 CSV 的精確計算更穩定。</p><p>常見限制</p><p>ChatGPT free 大約每 5 小時有 10 則訊息限制，建議每個子場景控制在 3–4 則以內完成主要示範。Copilot Edge 整合 Microsoft 帳號後可提升訊息數。💰 M365 Copilot 授權：Excel / Word 內整合的 Copilot 需付費，但課堂示範用的是 copilot.microsoft.com，免費版即可。</p><p>跑不出時</p><p>若 AI 輸出太籠統（「分析結果正常」等空話），在 prompt 最後加一行：「請引用至少 3 個具體數字或編號作為依據」。若 AI 宣稱「無法計算」，試著先只貼 CSV 的前 10 筆確認 AI 能讀取格式，再換回完整資料。不同平台的輸出品質有差異屬正常，你在「找差異」這件事上本身就是一個很好的 prompt 練習。</p></section><p data-kind="眉標">(07) 常見錯誤</p><h2>常見錯誤（Trouble-Shooting）</h2><details><summary>問題 1：AI 的加總數字和我用 SUM 算出來的不一樣，差了幾百萬</summary><p>這是文字模式下 AI 最常見的計算問題。AI 不是真的在「計算」，它是在「預測下一個 token」，遇到大量數字時容易出錯。解法有三：(1) 先跑 P1-2B-6 讓 AI 自報計算方式，確認它有沒有漏掉某幾筆；(2) 換用直接上傳 CSV 的方式（Gemini / ChatGPT 的檔案分析功能比貼文字更準確）；(3) 接受 AI 只做「定性分析 + 趨勢判斷」，加總驗證這件事永遠自己用試算表做。重要：AI 的月度趨勢判斷（哪個月高哪個月低）通常是對的，錯的通常是精確加總。</p></details><details><summary>問題 2：費用異常偵測跑完，AI 說「本次分析了 200 筆，共找到 0 個異常」，但明明有問題</summary><p>這是 AI 過於保守（不想誤判）或確實沒讀到後半段資料的問題。確認步驟：(1) 跑 P1-2C-6，看 AI 說它分析了幾筆——若低於 200，需要分段再跑；(2) 把 P1-2C-1 的例子從 4 種異常改成只問 1 種（例如只問「分類矛盾」），縮小問題範圍，讓 AI 更容易給出具體結果；(3) 試著在 prompt 結尾加「請特別注意分類欄位與項目名稱的邏輯一致性，即使只有 1 筆也要列出」。若以上都試過還是找不到，可能是 AI 的 context window 已達上限，需要換付費版或改用上傳 CSV 方式。</p></details></main>
+<nav class="nav" aria-label="上一節與下一節"><a href="CH1-1.html">← 上一節：週報生成</a><span class="nav-right"><a href="module1.html">回到第一章目錄</a><a class="primary" href="module2.html">下一章：第二章｜電商 + 簡報組裝 + Q&amp;A →</a></span></nav>
+<footer class="footer"><span>弄一下工作室 · 辦公室 AI 工具案例應用</span></footer>
+<div hidden aria-hidden="true" class="legacy-stubs"><div id="prog"></div><div class="progress-strip"></div></div>
 <script>
 /* 閱讀進度 */
 const fill=document.getElementById('prog');
@@ -1220,5 +1398,8 @@ function copyPrompt(id,btn){
   }
 }
 </script>
+<script src="assets/course-shell/map.js"></script>
+<script>window.__COURSE_SHELL=Object.assign({"course": "office-ai-cases", "storeKey": "office-ai-cases_progress_v1", "prefKey": "office-ai-cases_prefs_v1", "page": {"type": "lesson", "key": "CH1-2.html", "rel": "", "ch": 1, "les": 2, "label": "第一章 1-2：業務+財務雙合：行程 + 業績 + 費用"}},{map:window.__COURSE_MAP});</script>
+<script src="assets/course-shell/course-shell.js" defer></script>
 </body>
 </html>
