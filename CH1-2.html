@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -639,7 +641,7 @@ figure[data-kind="示意"] .tl-min,figure[data-kind="互動"] .tl-min{font-size:
 <div class="outcome-item">能用 7 套 prompts 把 30 筆拜訪記錄排成含優先級的行程表，並生成開場白素材</div>
 <div class="outcome-item">能讓 AI 分析 50 筆業績、發現月度異常（含 4 月斷崖），並輸出可交主管的摘要</div>
 <div class="outcome-item">能讓 AI 掃描 200 筆費用找出 7 個異常埋點，並驗證 AI 的計算規則是否可信</div>
-</div></figure><p data-kind="眉標">(01) 課程導覽 · 5 min</p><h2>今天 75 分鐘要做什麼</h2><p data-kind="導言">場景設定</p><p data-kind="導言">小李是中部某傳產的業務副理，同時兼任財務代理。週一早上 9 點，他有三份東西要在中午前交出去：下週拜訪行程、2-4 月業績報告、4 月費用異常清單。以前要花半天，今天試著用 AI 在 75 分鐘內跑完。</p><figure data-kind="示意"><div class="timeline-bar">
+</div></figure><p data-kind="眉標">(01) 課程導覽 · 5 min</p><h2>今天 75 分鐘要做什麼</h2><p data-kind="眉標">場景設定</p><p data-kind="導言">小李是中部某傳產的業務副理，同時兼任財務代理。週一早上 9 點，他有三份東西要在中午前交出去：下週拜訪行程、2-4 月業績報告、4 月費用異常清單。以前要花半天，今天試著用 AI 在 75 分鐘內跑完。</p><figure data-kind="示意"><div class="timeline-bar">
 <div class="tl-block">
 <div class="tl-label">子場景 A</div>
 <div class="tl-title">行程規劃</div>
@@ -869,17 +871,12 @@ figure[data-kind="示意"] .tl-min,figure[data-kind="互動"] .tl-min{font-size:
 </ul>
 <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">這份素材是「6-8 頁可貼進簡報的內容包」的第 1 張，不是直接下載的投影片檔。</p>
 </div>
-</div></figure><p data-kind="看到">結果驗證卡 A — 行程規劃（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說排了幾筆 vs 你親眼數 visit-30.csv 符合日期的行數一致？
-</p><p data-kind="看到">「跟進中」優先：AI 排入的第一天有包含「跟進中」狀態的客戶嗎？
-</p><p data-kind="看到">地區邏輯：同一天有沒有北部 + 南部同時出現的異常跨區排法？
-</p><p data-kind="看到">無捏造：AI 列的客戶名稱全部在 visit-30.csv 中找得到嗎？
+</div></figure><section data-kind="看到"><p><strong>結果驗證卡 A — 行程規劃（離場前 30 秒打勾）</strong></p><p>總筆數：AI 說排了幾筆 vs 你親眼數 visit-30.csv 符合日期的行數一致？
+</p><p>「跟進中」優先：AI 排入的第一天有包含「跟進中」狀態的客戶嗎？
+</p><p>地區邏輯：同一天有沒有北部 + 南部同時出現的異常跨區排法？
+</p><p>無捏造：AI 列的客戶名稱全部在 visit-30.csv 中找得到嗎？
 
-
-
-
-
-
-</p><p data-kind="眉標">(03) 子場景 B · 25 min</p><h2>子場景 B：業績報表分析</h2><figure data-kind="示意"><div class="subscene-header">
+</p></section><p data-kind="眉標">(03) 子場景 B · 25 min</p><h2>子場景 B：業績報表分析</h2><figure data-kind="示意"><div class="subscene-header">
 <span class="subscene-badge">子場景 B</span>
 <div class="subscene-info">
 <div class="subscene-title">讓 AI 發現 4 月業績斷崖</div>
@@ -1083,17 +1080,12 @@ figure[data-kind="示意"] .tl-min,figure[data-kind="互動"] .tl-min{font-size:
 </ul>
 <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">「注意月」欄位中 AI 若自動點出 4 月斷崖，記錄 AI 的說法，和你自己用 SUM 算出的數字對比。</p>
 </div>
-</div></figure><p data-kind="看到">結果驗證卡 B — 業績分析（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說分析了幾筆 vs 你自己 COUNTA 試算表得到的 50 筆一致？
-</p><p data-kind="看到">加總金額：AI 的總業績 vs 你用試算表 SUM(金額欄) 得出的數字是否一致？
-</p><p data-kind="看到">4 月異常：AI 有沒有在月度趨勢中點出 4 月業績明顯低於 2-3 月？
-</p><p data-kind="看到">計算規則：跑完 P1-2B-6 後，AI 說的計算公式和你理解的邏輯一致嗎？
+</div></figure><section data-kind="看到"><p><strong>結果驗證卡 B — 業績分析（離場前 30 秒打勾）</strong></p><p>總筆數：AI 說分析了幾筆 vs 你自己 COUNTA 試算表得到的 50 筆一致？
+</p><p>加總金額：AI 的總業績 vs 你用試算表 SUM(金額欄) 得出的數字是否一致？
+</p><p>4 月異常：AI 有沒有在月度趨勢中點出 4 月業績明顯低於 2-3 月？
+</p><p>計算規則：跑完 P1-2B-6 後，AI 說的計算公式和你理解的邏輯一致嗎？
 
-
-
-
-
-
-</p><p data-kind="眉標">(04) 子場景 C · 25 min</p><h2>子場景 C：費用異常偵測</h2><figure data-kind="示意"><div class="subscene-header">
+</p></section><p data-kind="眉標">(04) 子場景 C · 25 min</p><h2>子場景 C：費用異常偵測</h2><figure data-kind="示意"><div class="subscene-header">
 <span class="subscene-badge">子場景 C</span>
 <div class="subscene-info">
 <div class="subscene-title">讓 AI 從 200 筆費用中找出 7 個異常</div>
@@ -1309,18 +1301,13 @@ Block B：輔助規則交叉檢視 — 異常編號 / 對應的主要規則 / �
 </ul>
 <p style="margin-top:10px;font-size:.82rem;color:var(--c-muted)">記錄 AI 找到的異常數量，課後和教師說的「7 個埋點」對比，看看 AI 找到幾個、漏了幾個。</p>
 </div>
-</div></figure><p data-kind="看到">結果驗證卡 C — 費用異常偵測（離場前 30 秒打勾）</p><p data-kind="看到">總筆數：AI 說分析了幾筆 vs expense-200.csv 實際 200 筆是否一致？（AI 在大資料集容易只分析了前半段）
-</p><p data-kind="看到">分類矛盾：AI 有沒有找到「HP 印表機→文具」和「視訊→會議」這類明顯矛盾？
-</p><p data-kind="看到">計數核對（P1-2C-5）：AI 說找到幾筆「視訊→會議」？用 Excel 篩選「項目=視訊」+「分類=會議」手動數——正確答案是 5 筆。若 AI 的列表與統計數字不一致，這就是「AI 能找問題但計數有時出錯」的教學點。
-</p><p data-kind="看到">金額異常：AI 找到的異常金額有沒有明顯偏高（例如便當 18,000 元）？
-</p><p data-kind="看到">計算規則：跑完 P1-2C-6 後，AI 用的「分類平均值計算方式」合理嗎？你同意嗎？
+</div></figure><section data-kind="看到"><p><strong>結果驗證卡 C — 費用異常偵測（離場前 30 秒打勾）</strong></p><p>總筆數：AI 說分析了幾筆 vs expense-200.csv 實際 200 筆是否一致？（AI 在大資料集容易只分析了前半段）
+</p><p>分類矛盾：AI 有沒有找到「HP 印表機→文具」和「視訊→會議」這類明顯矛盾？
+</p><p>計數核對（P1-2C-5）：AI 說找到幾筆「視訊→會議」？用 Excel 篩選「項目=視訊」+「分類=會議」手動數——正確答案是 5 筆。若 AI 的列表與統計數字不一致，這就是「AI 能找問題但計數有時出錯」的教學點。
+</p><p>金額異常：AI 找到的異常金額有沒有明顯偏高（例如便當 18,000 元）？
+</p><p>計算規則：跑完 P1-2C-6 後，AI 用的「分類平均值計算方式」合理嗎？你同意嗎？
 
-
-
-
-
-
-</p><p data-kind="眉標">(05) 學員上機演練 · 30 min</p><h2>自己跑一遍，帶走完整輸出</h2><p data-kind="導言">演練原則</p><p data-kind="導言">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</p><figure data-kind="示意"><div class="practice-grid">
+</p></section><p data-kind="眉標">(05) 學員上機演練 · 30 min</p><h2>自己跑一遍，帶走完整輸出</h2><p data-kind="眉標">演練原則</p><p data-kind="導言">先套課程素材（必做），再試跑自己工作的資料（鼓勵）。遇到「AI 跑不出來」先看底下的常見錯誤，再試 wrapper 變通。</p><figure data-kind="示意"><div class="practice-grid">
 <div class="practice-item">
 <div class="practice-item-header">
 <div aria-hidden="true" class="practice-order">1</div>

@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -634,7 +636,7 @@ figure[data-kind="示意"] .toast.show,figure[data-kind="互動"] .toast.show{tr
 <div class="outcome-item">1 份 5-8 頁的完整簡報內容包（頁標題 + bullet + 圖表建議）</div>
 <div class="outcome-item">7 套 P2-2-x 提示詞：從基礎大綱到數字溯源驗證全覆蓋</div>
 <div class="outcome-item">組裝邏輯：7 張素材如何對應到簡報的哪一頁</div>
-</div></figure><p data-kind="眉標">(01) 場景設定 · 5 min</p><h2>怡君的主管說：「明天早上我要 8 頁簡報」</h2><p data-kind="導言">為什麼要學組裝，而不是一次重跑</p><p data-kind="導言">前 3 個案例已經把最費時的分析做完了——週報重點、業績趨勢、費用異常、電商商品矩陣，這些結論都有了。現在的問題在「怎麼把 7 張零散素材整理成一份有邏輯的簡報結構」。這個組裝工作，正是 AI 最擅長的。</p><p>怡君是電商營運經理，剛跑完三個部門的分析。主管臨時要求明天早上的月報會議要有一份簡報。她手邊有：</p><table>
+</div></figure><p data-kind="眉標">(01) 場景設定 · 5 min</p><h2>怡君的主管說：「明天早上我要 8 頁簡報」</h2><p data-kind="眉標">為什麼要學組裝，而不是一次重跑</p><p data-kind="導言">前 3 個案例已經把最費時的分析做完了——週報重點、業績趨勢、費用異常、電商商品矩陣，這些結論都有了。現在的問題在「怎麼把 7 張零散素材整理成一份有邏輯的簡報結構」。這個組裝工作，正是 AI 最擅長的。</p><p>怡君是電商營運經理，剛跑完三個部門的分析。主管臨時要求明天早上的月報會議要有一份簡報。她手邊有：</p><table>
 <thead>
 <tr>
 <th>素材編號</th>
@@ -941,7 +943,7 @@ figure[data-kind="示意"] .toast.show,figure[data-kind="互動"] .toast.show{tr
 - 或用公司的 PowerPoint 模板套入</pre>
 </div></figure><section data-kind="重點"><p>!
 <strong>5 大骨架快速對照（所有 prompt 都用同一個框架）</strong><br/>【角色】→ 告訴 AI 用什麼視角看問題 ／ 【資料】→ 餵入的素材 ／ 【任務】→ 要 AI 做的具體動作 ／ 【輸出格式】→ 輸出長什麼樣 ／ 【驗證要求】→ 讓 AI 自報可疑數字。缺少「驗證要求」時，AI 會預設不需要解釋推理，幻覺率明顯上升。
-</p></section><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>用你在前 3 案例累積的素材組裝</h2><p data-kind="導言">演練規則</p><p data-kind="導言">不需要先把 7 張素材全部跑完再開始。有幾份就用幾份。如果只有 CH1-1 和 CH2-1 的輸出，先用這兩份跑 P2-2-1，看看 AI 怎麼用有限素材填充大綱。</p><figure data-kind="示意"><div class="drill-card">
+</p></section><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>用你在前 3 案例累積的素材組裝</h2><p data-kind="眉標">演練規則</p><p data-kind="導言">不需要先把 7 張素材全部跑完再開始。有幾份就用幾份。如果只有 CH1-1 和 CH2-1 的輸出，先用這兩份跑 P2-2-1，看看 AI 怎麼用有限素材填充大綱。</p><figure data-kind="示意"><div class="drill-card">
 <div class="drill-header">
 <span class="drill-badge">必做</span>
 <span class="drill-section-ref">步驟 A：整理素材包</span>
@@ -1023,7 +1025,7 @@ figure[data-kind="示意"] .toast.show,figure[data-kind="互動"] .toast.show{tr
 <div class="drill-body">
 <div class="drill-task">同一份素材包，用 P2-2-3（主管版 · 5 頁精簡）和 P2-2-5（內部版 · 含 Action Items）分別跑一次，比較三個版本的差異。哪個版本最符合你下週要交的報告？</div>
 </div>
-</div></figure><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>離開前：30 秒打勾確認</h2><p data-kind="看到">結果驗證卡</p><p data-kind="看到">離場前 30 秒，把這 4 項打勾再帶走</p><p data-kind="看到">總筆數：AI 說的頁數 vs 你實際貼入的素材數量，大綱頁數在 5-8 頁之間？</p><p data-kind="看到">超過 8 頁通常代表 AI 沒有做資訊取捨，追問「請合併最相近的兩頁」</p><p data-kind="看到">加總金額：AI 引用的業績 / 費用數字，和你在 CH1-2 驗算的數字一致？</p><p data-kind="看到">若 AI 說業績 X 萬，打開 <a href="assets/datasets/sales-50.csv">sales-50.csv ↓下載</a> 用 SUM 驗一次再放進簡報</p><p data-kind="看到">前三大：AI 列的 Top SKU / Top 業務員，和你在 CH2-1 / CH1-2 看到的前三大一致？</p><p data-kind="看到">P2-2-6 的溯源報告有沒有把這幾筆標記為「引用」，而不是「推算」</p><p data-kind="看到">圖表單位：每個圖表建議都有標 X 軸 Y 軸，Y 軸有沒有單位（萬元、筆數、%）？</p><p data-kind="看到">沒有單位的圖表貼進簡報後，主管一定問「這個數字是什麼」——先補上</p><p>通過驗證卡後，你的內容包已經可以貼進任一簡報工具。接下來有三條路：</p><section data-kind="步驟" data-label="4"><h3>A Gemini slide generation</h3><p>（每日 20 份免費）<br/>
+</div></figure><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>離開前：30 秒打勾確認</h2><section data-kind="看到"><p><strong>結果驗證卡</strong></p><p data-kind="看到">離場前 30 秒，把這 4 項打勾再帶走</p><p data-kind="看到">總筆數：AI 說的頁數 vs 你實際貼入的素材數量，大綱頁數在 5-8 頁之間？</p><p data-kind="看到">超過 8 頁通常代表 AI 沒有做資訊取捨，追問「請合併最相近的兩頁」</p><p data-kind="看到">加總金額：AI 引用的業績 / 費用數字，和你在 CH1-2 驗算的數字一致？</p><p data-kind="看到">若 AI 說業績 X 萬，打開 <a href="assets/datasets/sales-50.csv">sales-50.csv ↓下載</a> 用 SUM 驗一次再放進簡報</p><p data-kind="看到">前三大：AI 列的 Top SKU / Top 業務員，和你在 CH2-1 / CH1-2 看到的前三大一致？</p><p data-kind="看到">P2-2-6 的溯源報告有沒有把這幾筆標記為「引用」，而不是「推算」</p><p data-kind="看到">圖表單位：每個圖表建議都有標 X 軸 Y 軸，Y 軸有沒有單位（萬元、筆數、%）？</p><p data-kind="看到">沒有單位的圖表貼進簡報後，主管一定問「這個數字是什麼」——先補上</p></section><p>通過驗證卡後，你的內容包已經可以貼進任一簡報工具。接下來有三條路：</p><section data-kind="步驟" data-label="4"><h3>A Gemini slide generation</h3><p>（每日 20 份免費）<br/>
         把 P2-2-7 的輸出直接貼進 Gemini，要求「把這份內容轉成投影片大綱」，然後用 Gemini Workspace 整合產出草稿。免費版每日上限 20 份，夠個人使用。
         注意：Gemini 生成的投影片是草稿，版面和字型需要自己調整。</p></section><section data-kind="步驟" data-label="5"><h3>B 💰 Canva Pro 或 Gamma Pro 美化</h3><p><br/>
         把內容包貼進 Canva 或 Gamma 的 AI 功能，選公司風格的模板，讓工具自動做版面排版。付費版有更多企業模板和匯出功能（見下方「付費功能必要情境」）。

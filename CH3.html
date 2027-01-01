@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -603,7 +605,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 <div class="outcome-item">能依任務性質（文字 / 數字 / 引用 / 推理）選用對應驗證方法</div>
 <div class="outcome-item">能辨識 4 種典型幻覺型態（補充型 / 推斷型 / 計算型 / 引用型）</div>
 <div class="outcome-item">能判斷哪些 AI 輸出可以直接交差、哪些必須人工複核</div>
-</div></figure><p data-kind="眉標">(01) · 5 MIN</p><h2>為什麼「快檢驗證卡」不夠</h2><p data-kind="導言">前 4 個案例的驗證卡只能擋住一半的幻覺</p><p data-kind="導言">前面每個案例結尾你用的「總筆數 / 加總 / 前三大 / 異常規則」4 欄打勾，是<strong>快檢用</strong>——10 秒可以做完，能擋住「明顯數量對不上」「主要事項漏掉」這類錯誤。但 AI 真正會踩你的坑往往更隱蔽：它<strong>看起來對</strong>、<strong>數字也對</strong>、<strong>結構也對</strong>，但細節是編的。這 60 分鐘要教你抓出這類「隱形幻覺」的方法。</p><p>幻覺分 5 種型態，每種需要不同的抓法：</p><table>
+</div></figure><p data-kind="眉標">(01) · 5 MIN</p><h2>為什麼「快檢驗證卡」不夠</h2><p data-kind="眉標">前 4 個案例的驗證卡只能擋住一半的幻覺</p><p data-kind="導言">前面每個案例結尾你用的「總筆數 / 加總 / 前三大 / 異常規則」4 欄打勾，是<strong>快檢用</strong>——10 秒可以做完，能擋住「明顯數量對不上」「主要事項漏掉」這類錯誤。但 AI 真正會踩你的坑往往更隱蔽：它<strong>看起來對</strong>、<strong>數字也對</strong>、<strong>結構也對</strong>，但細節是編的。這 60 分鐘要教你抓出這類「隱形幻覺」的方法。</p><p>幻覺分 5 種型態，每種需要不同的抓法：</p><table>
 <thead>
 <tr>
 <th>幻覺型態</th>
@@ -640,7 +642,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 </tbody>
 </table><section data-kind="重點"><p>★
 記住一件事：<strong>AI 幻覺不是「AI 笨」，是 AI 的本質</strong>。它預測「下一個最像的字」，當沒看過正確答案時，它會「補一個聽起來合理的字」。這是設計上的特性、不是 bug。所以驗證不是「萬一」要做、是「每次」都要做。
-</p></section><p data-kind="眉標">(02) · 20 MIN</p><h2>抓幻覺 4 招方法論</h2><p data-kind="導言">4 招 × 4 種幻覺型態</p><p data-kind="導言">每招針對 1-2 種幻覺型態。你不需要每次都用 4 招——而是看任務性質選 1-2 招用對地方就好。下面每招都有「適用情境 / 操作步驟 / 適用幻覺型態 / 限制」4 段。</p><figure data-kind="示意"><div class="method-grid">
+</p></section><p data-kind="眉標">(02) · 20 MIN</p><h2>抓幻覺 4 招方法論</h2><p data-kind="眉標">4 招 × 4 種幻覺型態</p><p data-kind="導言">每招針對 1-2 種幻覺型態。你不需要每次都用 4 招——而是看任務性質選 1-2 招用對地方就好。下面每招都有「適用情境 / 操作步驟 / 適用幻覺型態 / 限制」4 段。</p><figure data-kind="示意"><div class="method-grid">
 <div class="method-card">
 <div class="method-name">① 引用追蹤法</div>
 <div class="method-tag">CITATION TRACKING</div>
@@ -661,35 +663,41 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 <div class="method-tag">STRUCTURED PARTITION + COVERAGE CHECK</div>
 <div class="method-body"><strong>怎麼做</strong>：兩個動作一起做——<br/>(a) <strong>分區</strong>：把 AI 的輸出按「段落 / 欄位 / 條目」拆開，逐區用一句話判斷「這區的資料夠不夠支撐這結論」<br/>(b) <strong>覆蓋率</strong>：拿原始資料反推「我給 AI 的 N 條 / 筆裡，AI 提到了哪幾條？有沒有重要的沒被提？」例：「請列出你在週報中『未提及』的日誌條號，並對每條說明為什麼不提」<br/><br/><strong>抓哪種</strong>：補充型、推斷型、<strong>遺漏型</strong>（覆蓋率反推是唯一能抓遺漏型的方法）<br/><strong>限制</strong>：耗時。適合最終要交差的輸出，不適合每個 prompt 都做。</div>
 </div>
-</div></figure><p data-kind="範例">範例：用「引用追蹤法」抓週報幻覺</p><p data-kind="範例">❌ AI 原輸出：「本週完成 SKU ABC 分類報告、毛利分析、客製化包裝評估、Q2 預算初稿。」
+</div></figure><p data-kind="眉標">範例：用「引用追蹤法」抓週報幻覺</p><p data-kind="範例">❌ AI 原輸出：「本週完成 SKU ABC 分類報告、毛利分析、客製化包裝評估、Q2 預算初稿。」
 ✓ 追問 prompt：「請在每條主要成果後面附上『引自日誌第 X 條』，沒有對應條目的請刪掉。」
-</p><p data-kind="範例">→ AI 重新輸出時，「Q2 預算初稿」會被刪掉（日誌沒這條，AI 原本是「補充型幻覺」）。3 條剩下的成果都有對應日誌編號可核對。</p><p data-kind="範例">範例：用「數字三角驗證法」抓費用分析幻覺</p><p data-kind="範例">❌ AI 原輸出：「200 筆費用總額 1,234,567 元，異常 7 筆共 89,432 元。」
+</p><p data-kind="範例">→ AI 重新輸出時，「Q2 預算初稿」會被刪掉（日誌沒這條，AI 原本是「補充型幻覺」）。3 條剩下的成果都有對應日誌編號可核對。</p><p data-kind="眉標">範例：用「數字三角驗證法」抓費用分析幻覺</p><p data-kind="範例">❌ AI 原輸出：「200 筆費用總額 1,234,567 元，異常 7 筆共 89,432 元。」
 ✓ 追問 prompt：「請列出你計算總額的方式（逐筆相加 vs 分組相加 vs 平均×筆數）；再用第二種方式重算一次。兩次結果不一致請說明差異。」
 </p><p data-kind="範例">→ AI 若是用「估」的，兩次結果會差很多。若兩次一致但跟你 Excel 對不上，代表 AI 對某些欄位的判定（哪筆算費用、哪筆算退款）跟你不同——這是「規則認知差異」，不是計算錯。</p><section data-kind="重點"><p>◎
 <strong>選招原則</strong>：文字類輸出（週報 / 摘要 / 簡報文案）優先用 ①+④；數字類輸出（費用 / 業績 / 訂單分析）優先用 ②+③；引用法規 / 報告 / 人名的場景<strong>必用</strong> ②，且最後一定要自己 Google 核實一次。
-</p></section><p data-kind="眉標">(03) · 10 MIN</p><h2>結果驗證卡 v2（升級版）</h2><p data-kind="導言">v1 vs v2 的差別</p><p data-kind="導言">v1 是「4 欄打勾、10 秒快檢」（前 4 案例你用過的版本），v2 是「8 欄分區、3 分鐘細檢」——適合要交給主管、客戶、外部單位的最終輸出。v2 不是取代 v1，是「加交差版」。</p><p data-kind="看到">結果驗證卡 v2（最終交差前 3 分鐘檢核）</p><p data-kind="看到"><strong>1. 引用對應：</strong>每個結論能對應到原始資料的哪一段 / 第幾筆？無法對應的條目刪掉或追問來源。
-
-</p><p data-kind="看到"><strong>2. 數字一致：</strong>關鍵數字（金額 / 筆數 / 比例）至少 1 次反向驗算或對照原始檔。Excel 公式跑一次最穩。
-
-</p><p data-kind="看到"><strong>3. 邊界完整：</strong>AI 涵蓋的日期 / 範圍 / 對象與原始資料一致？有沒有少算半天、漏一個部門、跳一筆訂單？
-
-</p><p data-kind="看到"><strong>4. 推理可解：</strong>對「AI 推論出的結論」追問「為什麼這麼判斷」，看回答有沒有邏輯。沒邏輯 = 幻覺。
-
-</p><p data-kind="看到"><strong>5. 引用核實：</strong>AI 引用的法規 / 報告 / 人名 / 報導 / 網址，最少抽查 1 筆 Google 確認。沒查過絕不照貼。
-
-</p><p data-kind="看到"><strong>6. 空話檢核：</strong>輸出有沒有「持續推進」「積極處理」「相關單位協助」這類無資訊量字眼？有就追問「具體是什麼」。
-
-</p><p data-kind="看到"><strong>7. 機密漂白：</strong>要對外發送的版本，AI 有沒有意外把內部代號 / 客戶全名 / 員工本名 / 系統路徑寫進去？
-
-</p><p data-kind="看到"><strong>8. 立場核對：</strong>輸出語氣 / 結論 / 建議是不是你自己同意的？AI 幫你寫的不等於你會講的——你才是負責的人。
+</p></section><p data-kind="眉標">(03) · 10 MIN</p><h2>結果驗證卡 v2（升級版）</h2><p data-kind="眉標">v1 vs v2 的差別</p><p data-kind="導言">v1 是「4 欄打勾、10 秒快檢」（前 4 案例你用過的版本），v2 是「8 欄分區、3 分鐘細檢」——適合要交給主管、客戶、外部單位的最終輸出。v2 不是取代 v1，是「加交差版」。</p><section data-kind="看到"><p data-kind="看到">結果驗證卡 v2（最終交差前 3 分鐘檢核）</p><p><strong>1. 引用對應：</strong>每個結論能對應到原始資料的哪一段 / 第幾筆？無法對應的條目刪掉或追問來源。
 
 
-</p><section data-kind="重點"><p>📋
+</p><p><strong>2. 數字一致：</strong>關鍵數字（金額 / 筆數 / 比例）至少 1 次反向驗算或對照原始檔。Excel 公式跑一次最穩。
+
+
+</p><p><strong>3. 邊界完整：</strong>AI 涵蓋的日期 / 範圍 / 對象與原始資料一致？有沒有少算半天、漏一個部門、跳一筆訂單？
+
+
+</p><p><strong>4. 推理可解：</strong>對「AI 推論出的結論」追問「為什麼這麼判斷」，看回答有沒有邏輯。沒邏輯 = 幻覺。
+
+
+</p><p><strong>5. 引用核實：</strong>AI 引用的法規 / 報告 / 人名 / 報導 / 網址，最少抽查 1 筆 Google 確認。沒查過絕不照貼。
+
+
+</p><p><strong>6. 空話檢核：</strong>輸出有沒有「持續推進」「積極處理」「相關單位協助」這類無資訊量字眼？有就追問「具體是什麼」。
+
+
+</p><p><strong>7. 機密漂白：</strong>要對外發送的版本，AI 有沒有意外把內部代號 / 客戶全名 / 員工本名 / 系統路徑寫進去？
+
+
+</p><p><strong>8. 立場核對：</strong>輸出語氣 / 結論 / 建議是不是你自己同意的？AI 幫你寫的不等於你會講的——你才是負責的人。
+
+</p></section><section data-kind="重點"><p>📋
 <strong>什麼時候用 v1、什麼時候用 v2：</strong><br/>
     • <strong>v1（4 欄快檢）</strong>：自己看的、給同事討論的、給上司口頭報告的、不需要白紙黑字的<br/>
     • <strong>v2（8 欄細檢）</strong>：要寄出的信、要交的報告、要簡報的內容、要對外發布的文字、有客戶 / 法規 / 數字責任的場景<br/><br/>
 <strong>不要 v2 化每個輸出</strong>——3 分鐘的成本對快檢場景太貴；但對交差場景不做就是賭運氣。
-</p></section><p data-kind="眉標">(04) · 15 MIN</p><h2>4 個案例的真實幻覺實例</h2><p data-kind="導言">這 4 個都是 2025-2026 真實測試中抓到的</p><p data-kind="導言">下面 4 個案例對應前面 CH1-1 到 CH2-2 的 4 個案例。每個案例展示：AI 真實輸出 → 哪裡是幻覺 → 用哪招抓到 → 修正 prompt。這不是假設、是真的跑出來的。</p><figure data-kind="示意"><div class="hallucination-case">
+</p></section><p data-kind="眉標">(04) · 15 MIN</p><h2>4 個案例的真實幻覺實例</h2><p data-kind="眉標">這 4 個都是 2025-2026 真實測試中抓到的</p><p data-kind="導言">下面 4 個案例對應前面 CH1-1 到 CH2-2 的 4 個案例。每個案例展示：AI 真實輸出 → 哪裡是幻覺 → 用哪招抓到 → 修正 prompt。這不是假設、是真的跑出來的。</p><figure data-kind="示意"><div class="hallucination-case">
 <div class="hcase-tag">案例 ① · 週報幻覺</div>
 <div class="hcase-title">AI 把「未完成的事」寫成「已完成」</div>
 <div class="hcase-row"><strong>原始日誌：</strong>第 23 條寫「主管交辦 Q2 預算初稿，預計下週前完成」（明確說「下週前」）</div>
@@ -723,7 +731,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 <div class="hcase-row"><strong>修正 prompt：</strong>「嚴格規則：簡報中所有數字必須來自我提供的 7 份投影片素材；如果某頁缺數字，請寫『（無數據）』不要自己補。最後請列『本簡報引用的所有數字 + 來自哪份素材的第幾條』」</div>
 </div></figure><section data-kind="重點"><p>⚠
 <strong>這 4 個都不是極端例子</strong>——是「正常用 AI 工具的常見場景」會踩到的。隱形幻覺最危險的是它<strong>看起來對</strong>——數字也對、結構也對、只是「多了一句不該有的」或「比例估的不是算的」。沒走過驗證流程，你根本不會發現。
-</p></section><p data-kind="眉標">(05) · 10 MIN</p><h2>何時該停下、把事情交回給人</h2><p data-kind="導言">不是所有事都該 AI 做完</p><p data-kind="導言">驗證方法再強也有上限。下面 5 個情境你該<strong>主動停下</strong>，不要繼續壓榨 AI——這時候多花 30 分鐘人工處理，比之後被主管追問 3 小時划算。</p><table>
+</p></section><p data-kind="眉標">(05) · 10 MIN</p><h2>何時該停下、把事情交回給人</h2><p data-kind="眉標">不是所有事都該 AI 做完</p><p data-kind="導言">驗證方法再強也有上限。下面 5 個情境你該<strong>主動停下</strong>，不要繼續壓榨 AI——這時候多花 30 分鐘人工處理，比之後被主管追問 3 小時划算。</p><table>
 <thead>
 <tr>
 <th>情境</th>

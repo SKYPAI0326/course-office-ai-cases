@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -610,7 +612,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 <div class="outcome-item">能畫出工作流的「人機分工責任表」，明確誰負責哪段</div>
 <div class="outcome-item">能套用 3 種常見工作流模板（簡報製作 / 批次客訴回信 / 跨部門資料整合）</div>
 <div class="outcome-item">能判斷什麼時候該停手、把工作交回給人，而不是繼續壓榨 AI</div>
-</div></figure><p data-kind="眉標">(01) · 5 MIN</p><h2>為什麼「一個 prompt 解一切」不可行</h2><p data-kind="導言">前面 4 個案例的限制</p><p data-kind="導言">CH1-1 到 CH2-2 的案例都是「<strong>單任務 + 已備好資料 + 1 套 prompt</strong>」結構——這是為了讓你聚焦學「怎麼寫 prompt」。但回公司你會發現：真正的工作不是「給你一份 CSV 請寫週報」，而是「從零開始做一份季度業務簡報」——這牽涉<strong>資料蒐集 / 整理 / 分析 / 結論 / 排版 / 校對</strong>等多階段，每段需要不同的 AI 操作。</p><p>單 prompt 跑複雜任務會出 3 個問題：</p><table>
+</div></figure><p data-kind="眉標">(01) · 5 MIN</p><h2>為什麼「一個 prompt 解一切」不可行</h2><p data-kind="眉標">前面 4 個案例的限制</p><p data-kind="導言">CH1-1 到 CH2-2 的案例都是「<strong>單任務 + 已備好資料 + 1 套 prompt</strong>」結構——這是為了讓你聚焦學「怎麼寫 prompt」。但回公司你會發現：真正的工作不是「給你一份 CSV 請寫週報」，而是「從零開始做一份季度業務簡報」——這牽涉<strong>資料蒐集 / 整理 / 分析 / 結論 / 排版 / 校對</strong>等多階段，每段需要不同的 AI 操作。</p><p>單 prompt 跑複雜任務會出 3 個問題：</p><table>
 <thead>
 <tr>
 <th>問題</th>
@@ -637,7 +639,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 </tbody>
 </table><section data-kind="重點"><p>★
 <strong>核心原則</strong>：把複雜工作拆成「<strong>多個小任務 + 明確交棒點</strong>」，每段 AI 只做一件事、每段人都檢核一次。這比追求「一個超強 prompt 跑全部」可靠 10 倍。下面 4 步驟教你拆。
-</p></section><p data-kind="眉標">(02) · 15 MIN</p><h2>工作流拆解 4 步驟</h2><p data-kind="導言">這 4 步驟適用任何複雜工作</p><p data-kind="導言">不只 AI 任務適用——其實這就是「專案管理」的基礎邏輯。但有 AI 之後，第 4 步「交棒點識別」變成決定 AI 工作流成敗的關鍵。</p><figure data-kind="示意"><div class="step4-grid">
+</p></section><p data-kind="眉標">(02) · 15 MIN</p><h2>工作流拆解 4 步驟</h2><p data-kind="眉標">這 4 步驟適用任何複雜工作</p><p data-kind="導言">不只 AI 任務適用——其實這就是「專案管理」的基礎邏輯。但有 AI 之後，第 4 步「交棒點識別」變成決定 AI 工作流成敗的關鍵。</p><figure data-kind="示意"><div class="step4-grid">
 <div class="step4-card">
 <div class="step4-num">①</div>
 <div>
@@ -668,7 +670,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 </div>
 </div></figure><section data-kind="重點"><p>◎
 <strong>4 步驟順序不可以打亂</strong>。最常見的錯誤是「沒做①直接做②」（想到哪做到哪）、或「跳過④」（不標交棒點）。這 4 步驟跑下來大概 10-15 分鐘，可以省你後面 1-2 小時跟 AI 來回拉扯。
-</p></section><p data-kind="眉標">(03) · 25 MIN</p><h2>3 個完整工作流範例</h2><p data-kind="導言">這 3 個工作流回去可以直接套</p><p data-kind="導言">每個工作流都展示：<strong>成品定義 → 任務切片 → 依賴排序 → 交棒點</strong>。標 AI 的段是 AI 做、標 人 的段是你做。AI 段下方的 <code>code</code> 是建議的 prompt 主幹（你回去要自己填具體資料）。</p><figure data-kind="示意"><div class="flow-block">
+</p></section><p data-kind="眉標">(03) · 25 MIN</p><h2>3 個完整工作流範例</h2><p data-kind="眉標">這 3 個工作流回去可以直接套</p><p data-kind="導言">每個工作流都展示：<strong>成品定義 → 任務切片 → 依賴排序 → 交棒點</strong>。標 AI 的段是 AI 做、標 人 的段是你做。AI 段下方的 <code>code</code> 是建議的 prompt 主幹（你回去要自己填具體資料）。</p><figure data-kind="示意"><div class="flow-block">
 <div class="flow-head">
 <div class="flow-tag">工作流 A · 季度業務簡報</div>
 <div class="flow-name">從零做一份 8 頁季度業務簡報給 CEO</div>
@@ -780,7 +782,7 @@ figure[data-kind="示意"] td,figure[data-kind="互動"] td{padding:11px 12px;co
 </div></div>
 </div></figure><section data-kind="重點"><p>📋
 <strong>3 個工作流的共通結構</strong>：開頭一定是「人定規格 + 人準備資料」、中間是「AI 分階段做 + 人逐段檢核」、結尾是「人最終驗證 + 人對外負責」。<strong>AI 從來不該出現在工作流的第 1 步和最後 1 步</strong>——第 1 步是定義、最後 1 步是負責，這兩件事 AI 無法替你做。
-</p></section><p data-kind="眉標">(04) · 10 MIN</p><h2>人機分工責任表（who-does-what 矩陣）</h2><p data-kind="導言">8 類常見動作的分工建議</p><p data-kind="導言">下面這張表是「<strong>什麼動作該 AI、什麼該人</strong>」的速查表。回公司你可以拿這張表當原則套用，遇到新任務時先查這張表決定誰做什麼。</p><table>
+</p></section><p data-kind="眉標">(04) · 10 MIN</p><h2>人機分工責任表（who-does-what 矩陣）</h2><p data-kind="眉標">8 類常見動作的分工建議</p><p data-kind="導言">下面這張表是「<strong>什麼動作該 AI、什麼該人</strong>」的速查表。回公司你可以拿這張表當原則套用，遇到新任務時先查這張表決定誰做什麼。</p><table>
 <thead>
 <tr>
 <th>動作類型</th>

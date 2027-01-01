@@ -245,6 +245,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]{backgroun
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]::before{content:attr(data-label);float:left;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:.9rem;font-weight:700;line-height:1;margin:0 12px 0 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="步驟"]>h3{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-height:30px;font-size:1.1rem;line-height:1.55;margin:0 0 14px;color:var(--ink)}
 main:is([data-正文],:not([data-正文])) [data-kind="看到"]{background:var(--tint);border:1px solid var(--tint-line);border-left:3px solid var(--accent);border-radius:6px;padding:11px 16px;margin:14px 0 16px;font-size:.95rem;line-height:1.85}
+main:is([data-正文],:not([data-正文])) section[data-kind="看到"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"],main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 24px;margin:20px 0}
 main:is([data-正文],:not([data-正文])) section[data-kind="重點"]>:last-child,main:is([data-正文],:not([data-正文])) section[data-kind="讀完之後"]>:last-child{margin-bottom:0}
 main:is([data-正文],:not([data-正文])) [data-kind="範例"],main:is([data-正文],:not([data-正文])) blockquote{background:var(--surface);border-left:3px solid var(--ink);border-radius:0 6px 6px 0;padding:16px 20px;margin:20px 0;font-size:.95rem}
@@ -393,6 +394,7 @@ main:is([data-正文],:not([data-正文])) section[data-kind="步驟"].ux-collap
 .ux-sub-li.is-checked .ux-sub-box{background:var(--accent);border-color:var(--accent)}
 .ux-sub-li.is-checked .ux-sub-box::after{content:"✓"}
 .ux-check-summary{font-size:.82rem;font-weight:700;color:var(--accent-dark);margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--tint);border:1px solid var(--tint-line)}
+.ux-check-summary-block{display:inline-block;margin:4px 0 6px}
 
 /* 快捷鍵鍵帽與 Mac/Windows 強調模式 */
 kbd.ux-kbd{display:inline-block;padding:1px 6px;margin:0 2px;font-family:var(--mono);font-size:.84em;line-height:1.45;color:var(--kbd-ink);background:var(--kbd-bg);border:1px solid var(--kbd-line);border-bottom-width:2px;border-radius:4px;vertical-align:1px}
@@ -610,12 +612,12 @@ figure[data-kind="示意"] .trouble-a,figure[data-kind="互動"] .trouble-a{font
 <div class="outcome-item">能辨別 AI 輸出哪些地方需要人工確認（幻覺 / 漏看 / 捏造）</div>
 <div class="outcome-item">能跑出 3 種版本的週報（給主管 / 給同事 / 給自己）</div>
 <div class="outcome-item">帶走 7 套 prompt + 驗證卡，回辦公室直接套自己的日誌</div>
-</div></figure><p data-kind="眉標">(01) 場景設定 · 5 min</p><h2>場景設定</h2><p data-kind="導言">小李今天的麻煩</p><p data-kind="導言">小李，32 歲，中部某傳產電商部門的業務副理兼財務代理。每週五下午要交一份週報給主管，問題是他的工作日誌從週一到週五已經累積了 50 條，有客訴、有跨部門協作、有臨時插隊事件——要從這堆日誌裡挑出「值得寫進週報的事」，光是整理就花掉 45 分鐘。</p><p>今天你要跟著小李，用任一主流 AI 工具，把這 50 條日誌變成一份可以直接寄出的週報。</p><section data-kind="重點"><p>📋
+</div></figure><p data-kind="眉標">(01) 場景設定 · 5 min</p><h2>場景設定</h2><p data-kind="眉標">小李今天的麻煩</p><p data-kind="導言">小李，32 歲，中部某傳產電商部門的業務副理兼財務代理。每週五下午要交一份週報給主管，問題是他的工作日誌從週一到週五已經累積了 50 條，有客訴、有跨部門協作、有臨時插隊事件——要從這堆日誌裡挑出「值得寫進週報的事」，光是整理就花掉 45 分鐘。</p><p>今天你要跟著小李，用任一主流 AI 工具，把這 50 條日誌變成一份可以直接寄出的週報。</p><section data-kind="重點"><p>📋
 
 <strong>這堂課你會帶走：</strong><br/>
       50 條工作日誌原始檔（work-log-5day.txt）、7 套 prompt（3 主版 + 3 變奏 + 1 風險檢查）、完整 AI 輸出範例、1 張結果驗證卡、1 張投影片素材。全部免費版 AI 工具可跑，不需上傳檔案，貼文字即可。
     
-</p></section><p><strong>素材檔案</strong>：<a href="assets/datasets/work-log-5day.txt"><code>assets/datasets/work-log-5day.txt</code> ↓ 點此下載（新分頁開啟）</a>（5 天 × 10 條 = 50 條，含主管交辦 / 跨部門協作 / 客訴處理 / 自我學習 / 臨時插隊事件）</p><p data-kind="眉標">(02) 示範操作 · 15 min</p><h2>示範操作：P1-1-2 跑通過</h2><p data-kind="導言">操作步驟</p><p data-kind="導言">把 work-log-5day.txt 貼進任一主流 AI 工具，用 P1-1-2（5 骨架完整版）跑一次，先觀察「預期輸出長什麼樣子」。之後用同一份日誌換另一個平台對比，不評斷哪個比較好，自己判斷。</p><p>以下是把 work-log-5day.txt 貼進 AI 工具後，用 P1-1-2 跑出的<strong>預期輸出範例</strong>（各平台輸出略有差異，這是參考格式）：</p><section data-kind="重點"><p>📄
+</p></section><p><strong>素材檔案</strong>：<a href="assets/datasets/work-log-5day.txt"><code>assets/datasets/work-log-5day.txt</code> ↓ 點此下載（新分頁開啟）</a>（5 天 × 10 條 = 50 條，含主管交辦 / 跨部門協作 / 客訴處理 / 自我學習 / 臨時插隊事件）</p><p data-kind="眉標">(02) 示範操作 · 15 min</p><h2>示範操作：P1-1-2 跑通過</h2><p data-kind="眉標">操作步驟</p><p data-kind="導言">把 work-log-5day.txt 貼進任一主流 AI 工具，用 P1-1-2（5 骨架完整版）跑一次，先觀察「預期輸出長什麼樣子」。之後用同一份日誌換另一個平台對比，不評斷哪個比較好，自己判斷。</p><p>以下是把 work-log-5day.txt 貼進 AI 工具後，用 P1-1-2 跑出的<strong>預期輸出範例</strong>（各平台輸出略有差異，這是參考格式）：</p><section data-kind="重點"><p>📄
 
 <strong>AI 輸出範例（P1-1-2）</strong><br/><br/>
       主要成果：<br/>
@@ -632,7 +634,7 @@ figure[data-kind="示意"] .trouble-a,figure[data-kind="互動"] .trouble-a{font
       3. 供應商議價簡報資料整理（週四前）<br/><br/>
       本週報引用日誌 50 條，覆蓋日期 2026-05-04 至 2026-05-08
     
-</p></section><p>注意驗證行「本週報引用日誌 50 條，覆蓋日期 2026-05-04 至 2026-05-08」——這是 P1-1-2 的驗證要求強制讓 AI 自報的，用來快速確認 AI 有沒有漏看資料。</p><p data-kind="眉標">(03) Prompt 拆解 · 10 min</p><h2>7 套 Prompt 拆解</h2><p data-kind="導言">為什麼要拆解</p><p data-kind="導言">同樣的日誌，不同的 prompt 結構跑出完全不同的週報。這 10 分鐘的目的是讓你理解「每套 prompt 的骨架選擇」，你之後可以依自己的情況組合或改寫。</p><figure data-kind="示意"><div class="prompt-block">
+</p></section><p>注意驗證行「本週報引用日誌 50 條，覆蓋日期 2026-05-04 至 2026-05-08」——這是 P1-1-2 的驗證要求強制讓 AI 自報的，用來快速確認 AI 有沒有漏看資料。</p><p data-kind="眉標">(03) Prompt 拆解 · 10 min</p><h2>7 套 Prompt 拆解</h2><p data-kind="眉標">為什麼要拆解</p><p data-kind="導言">同樣的日誌，不同的 prompt 結構跑出完全不同的週報。這 10 分鐘的目的是讓你理解「每套 prompt 的骨架選擇」，你之後可以依自己的情況組合或改寫。</p><figure data-kind="示意"><div class="prompt-block">
 <div class="prompt-header">
 <span class="prompt-label">P1-1-1 · 基礎版週報</span>
 <span class="prompt-id">骨架：任務 + 輸出</span>
@@ -753,23 +755,25 @@ figure[data-kind="示意"] .trouble-a,figure[data-kind="互動"] .trouble-a{font
 
 注意：每條必須有「具體成果或數字」，不接受「持續推進中」「積極處理」這類空話。</div>
 <div class="prompt-why"><span>為何這樣寫：</span>明確要求「具體成果或數字」並列出禁用空話，跑出真正能貼進投影片的素材。這套輸出在 CH2-2 簡報組裝時會用到。</div>
-</div></figure><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>學員上機演練</h2><p data-kind="導言">你要做什麼</p><p data-kind="導言">打開任一主流 AI 工具（ChatGPT / Gemini / Copilot / Claude.ai，免費版即可），按下方步驟跑完 3 個 prompt。40 分鐘後你會有 3 份不同版本的週報，加上 1 份投影片素材。</p><section data-kind="步驟" data-label="1"><h3>取得素材</h3><p>下載或開啟 <a href="assets/datasets/work-log-5day.txt"><code>assets/datasets/work-log-5day.txt</code></a>（↓ 新分頁下載），全選複製。這是小李一週 50 條工作日誌，約 1,500 字，所有免費版 AI 的 context 都放得下。</p></section><section data-kind="步驟" data-label="2"><h3>先跑 P1-1-6 風險檢查（建議但可跳過）</h3><p>貼上 P1-1-6 的 prompt，把 <code>[貼上 work-log-5day.txt 全文]</code> 替換成實際內容，送出。看 AI 列出哪些「不確定事項」——這步讓你知道 AI 可能在哪裡出問題。</p></section><section data-kind="步驟" data-label="3"><h3>跑 P1-1-2（主版 — 最重要）</h3><p>貼上 P1-1-2 的完整 prompt，把日誌內容填入 <code>[資料]</code> 區塊。確認輸出最後有「本週報引用日誌 X 條」的驗證行。若沒有，追問：「請在輸出末尾加上你引用了幾條日誌、覆蓋哪幾天。」</p></section><section data-kind="步驟" data-label="4"><h3>跑 P1-1-3 精簡版（對比用）</h3><p>同一對話視窗或新視窗，用 P1-1-3 跑一次。比較兩版輸出：主版（200 字）和精簡版（100 字以內）的資訊取捨有何不同？ AI 把什麼留下、什麼砍掉？</p></section><section data-kind="步驟" data-label="5"><h3>跑 P1-1-7 投影片素材版</h3><p>用 P1-1-7 跑出「本週重點摘要」投影片素材，確認每條都有具體數字或成果（不接受「持續推進中」之類的空話）。把這份輸出存起來，CH2-2 簡報組裝時要用。</p></section><section data-kind="步驟" data-label="6"><h3>用自己的工作日誌試跑（鼓勵）</h3><p>時間允許的話，把你自己這週的工作日誌（哪怕只有 10-20 條）貼進去，用 P1-1-2 跑一次。遇到問題請參考底下的常見錯誤。</p></section><section data-kind="重點"><p>💡
+</div></figure><p data-kind="眉標">(04) 學員上機演練 · 40 min</p><h2>學員上機演練</h2><p data-kind="眉標">你要做什麼</p><p data-kind="導言">打開任一主流 AI 工具（ChatGPT / Gemini / Copilot / Claude.ai，免費版即可），按下方步驟跑完 3 個 prompt。40 分鐘後你會有 3 份不同版本的週報，加上 1 份投影片素材。</p><section data-kind="步驟" data-label="1"><h3>取得素材</h3><p>下載或開啟 <a href="assets/datasets/work-log-5day.txt"><code>assets/datasets/work-log-5day.txt</code></a>（↓ 新分頁下載），全選複製。這是小李一週 50 條工作日誌，約 1,500 字，所有免費版 AI 的 context 都放得下。</p></section><section data-kind="步驟" data-label="2"><h3>先跑 P1-1-6 風險檢查（建議但可跳過）</h3><p>貼上 P1-1-6 的 prompt，把 <code>[貼上 work-log-5day.txt 全文]</code> 替換成實際內容，送出。看 AI 列出哪些「不確定事項」——這步讓你知道 AI 可能在哪裡出問題。</p></section><section data-kind="步驟" data-label="3"><h3>跑 P1-1-2（主版 — 最重要）</h3><p>貼上 P1-1-2 的完整 prompt，把日誌內容填入 <code>[資料]</code> 區塊。確認輸出最後有「本週報引用日誌 X 條」的驗證行。若沒有，追問：「請在輸出末尾加上你引用了幾條日誌、覆蓋哪幾天。」</p></section><section data-kind="步驟" data-label="4"><h3>跑 P1-1-3 精簡版（對比用）</h3><p>同一對話視窗或新視窗，用 P1-1-3 跑一次。比較兩版輸出：主版（200 字）和精簡版（100 字以內）的資訊取捨有何不同？ AI 把什麼留下、什麼砍掉？</p></section><section data-kind="步驟" data-label="5"><h3>跑 P1-1-7 投影片素材版</h3><p>用 P1-1-7 跑出「本週重點摘要」投影片素材，確認每條都有具體數字或成果（不接受「持續推進中」之類的空話）。把這份輸出存起來，CH2-2 簡報組裝時要用。</p></section><section data-kind="步驟" data-label="6"><h3>用自己的工作日誌試跑（鼓勵）</h3><p>時間允許的話，把你自己這週的工作日誌（哪怕只有 10-20 條）貼進去，用 P1-1-2 跑一次。遇到問題請參考底下的常見錯誤。</p></section><section data-kind="重點"><p>💡
 
 <strong>免費版使用提醒：</strong>ChatGPT free 大約 5 小時有 10 則訊息上限；Gemini free 32K context；Copilot Edge free 無需登入即可用；Claude.ai free 每 5 小時重置一次訊息次數上限。建議 40 分鐘內完成，同一平台不要反覆新開對話。<br/>
 <strong>💰 ChatGPT Plus US$20/月</strong>：可解除每 5 小時 10 則的限制。<br/>
 <strong>💰 Google AI Pro US$19.99/月</strong>（原 Gemini Advanced）：1M context + Deep Research 功能。<br/>
 <strong>💰 M365 Copilot 授權</strong>：Word / Excel / Teams 內整合版需付費。
     
-</p></section><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>結果驗證卡 + 變奏 + 風險提醒</h2><p data-kind="導言">離場前 30 秒</p><p data-kind="導言">不管 AI 輸出看起來多合理，離場前用這張驗證卡打 4 個勾。這是本課每個案例的固定收尾動作。</p><p data-kind="看到">結果驗證卡（離場前 30 秒打勾）</p><p data-kind="看到"><strong>總筆數：</strong>AI 說「引用日誌 X 條」——你的 work-log-5day.txt 有 50 條，數字對得起來？
-
-</p><p data-kind="看到"><strong>加總金額：</strong>本案例日誌無金額欄位，改確認：AI 列出的成果件數是否與你眼睛掃描的重要事項大致吻合？
-
-</p><p data-kind="看到"><strong>前三大：</strong>AI 列的「本週主要成果」前三條——你覺得最重要的事有沒有在裡面？有沒有遺漏？
-
-</p><p data-kind="看到"><strong>異常規則：</strong>AI 把什麼歸類成「雜事」——你同意這個分類嗎？有沒有重要的事被降級成雜事？
+</p></section><p data-kind="眉標">(05) 結果驗證 + 變奏 · 5 min</p><h2>結果驗證卡 + 變奏 + 風險提醒</h2><p data-kind="眉標">離場前 30 秒</p><p data-kind="導言">不管 AI 輸出看起來多合理，離場前用這張驗證卡打 4 個勾。這是本課每個案例的固定收尾動作。</p><section data-kind="看到"><p data-kind="看到">結果驗證卡（離場前 30 秒打勾）</p><p><strong>總筆數：</strong>AI 說「引用日誌 X 條」——你的 work-log-5day.txt 有 50 條，數字對得起來？
 
 
-</p><p><strong>本案例可以做的變奏：</strong></p><section data-kind="重點"><p>🔄
+</p><p><strong>加總金額：</strong>本案例日誌無金額欄位，改確認：AI 列出的成果件數是否與你眼睛掃描的重要事項大致吻合？
+
+
+</p><p><strong>前三大：</strong>AI 列的「本週主要成果」前三條——你覺得最重要的事有沒有在裡面？有沒有遺漏？
+
+
+</p><p><strong>異常規則：</strong>AI 把什麼歸類成「雜事」——你同意這個分類嗎？有沒有重要的事被降級成雜事？
+
+</p></section><p><strong>本案例可以做的變奏：</strong></p><section data-kind="重點"><p>🔄
 
 <strong>對象變奏：</strong>P1-1-3（給主管精簡版）/ P1-1-4（給同事協作版）/ P1-1-5（給自己備忘版）<br/>
 <strong>場景變奏：</strong>把日誌換成你自己的工作日誌（即使只有 10 條也能跑）<br/>
